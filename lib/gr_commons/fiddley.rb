@@ -201,6 +201,7 @@ module GRCommons
       include Fiddley::Utils
 
       def initialize(type, num = 1)
+        @pointer_array = type == :string || type == :pointer
         if num.is_a?(Fiddle::Pointer)
           @ptr = num
           @size = @ptr.size
@@ -378,6 +379,8 @@ module GRCommons
 
         check_bounds(offset, len)
         bytes = idx.zero? && len == str.bytesize ? str : str.byteslice(idx, len)
+        # Keep the packed array's references alive across a full buffer copy.
+        @packed_array = bytes.dup if @pointer_array && len == @size
         @ptr[offset, len] = bytes
       end
 
@@ -387,7 +390,8 @@ module GRCommons
 
       def get_bytes(offset, len)
         check_bounds(offset, len)
-        @ptr[offset, len]
+        bytes = @ptr[offset, len]
+        @packed_array == bytes ? @packed_array.dup : bytes
       end
 
       def read_bytes(len)

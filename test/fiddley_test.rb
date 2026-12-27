@@ -70,6 +70,23 @@ class FiddleyTest < Test::Unit::TestCase
     assert_true null.null?
   end
 
+  def test_string_array_in_memory
+    values = ['one', nil, 'two']
+    pointer = MemoryPointer.new(:string, values.size)
+    pointer.write_bytes(Utils.array2str(:string, values))
+    assert_equal values, Utils.str2array(:string, pointer.read_bytes(pointer.size))
+  end
+
+  def test_pointer_array_in_memory
+    target = Fiddle::Pointer['target']
+    pointer = MemoryPointer.new(:pointer)
+    pointer.write_bytes(Utils.array2str(:pointer, [target]))
+    assert_same target, Utils.str2array(:pointer, pointer.read_bytes(pointer.size)).first
+
+    pointer.to_ptr[0, pointer.size] = [0].pack('J')
+    assert_true Utils.str2array(:pointer, pointer.read_bytes(pointer.size)).first.null?
+  end
+
   def test_signed_integer_accessors
     { 8 => [-2, 3], 16 => [-200, 300], 32 => [-20_000, 30_000],
       64 => [-2_000_000_000, 3_000_000_000] }.each do |bits, values|
