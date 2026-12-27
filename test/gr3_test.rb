@@ -96,6 +96,12 @@ class GR3Test < Test::Unit::TestCase
     GR3.deletemesh(mesh) if mesh
   end
 
+  def test_init_with_integer_attributes
+    GR3.terminate
+    attributes = [GR3::IA_FRAMEBUFFER_WIDTH, 128, GR3::IA_END_OF_LIST]
+    assert_equal 0, GR3.init(attributes)
+  end
+
   def test_indexed_mesh_lifecycle
     mesh = GR3.createindexedmesh(
       3, triangle_vertices, triangle_normals, triangle_colors, 3, [0, 1, 2]
