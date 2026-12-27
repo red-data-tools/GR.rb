@@ -52,6 +52,12 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal 'unknown type imaginary', error.message
   end
 
+  def test_size_t_array
+    values = [1, (1 << (Fiddle::SIZEOF_SIZE_T * 8)) - 1]
+    bytes = Utils.array2str(:size_t, values)
+    assert_equal values, Utils.str2array(:size_t, bytes)
+  end
+
   def test_signed_integer_accessors
     { 8 => [-2, 3], 16 => [-200, 300], 32 => [-20_000, 30_000],
       64 => [-2_000_000_000, 3_000_000_000] }.each do |bits, values|
@@ -101,6 +107,22 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal 'hell', pointer.read_string(4)
     pointer.write_string_length('world', 3)
     assert_equal 'wor', pointer.get_string(0, 3)
+  end
+
+  def test_write_bytes_with_multibyte_string
+    pointer = MemoryPointer.new(:char)
+    pointer.write_bytes('éxy', 2, 1)
+    assert_equal 'x', pointer.read_bytes(1)
+  end
+
+  def test_write_string_with_multibyte_string
+    pointer = MemoryPointer.new(:char, 4)
+    pointer.write_bytes('....')
+    pointer.write_string('éxy', 2)
+    assert_equal 'é..'.b, pointer.read_bytes(4)
+
+    pointer.write_string_length('êxy', 2)
+    assert_equal 'ê..'.b, pointer.read_bytes(4)
   end
 
   def test_pointer_wrapping

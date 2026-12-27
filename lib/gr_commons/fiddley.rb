@@ -17,7 +17,7 @@ module GRCommons
 
     module Utils
       # assumes short = 16bit, int = 32bit, long long = 64bit
-      SIZET_FORMAT = Fiddle::SIZEOF_VOIDP == Fiddle::SIZEOF_LONG ? 'l!' : 'q'
+      SIZET_FORMAT = Fiddle::SIZEOF_SIZE_T == Fiddle::SIZEOF_LONG ? 'L!*' : 'Q*'
       SIZET_TYPE = Fiddle::SIZEOF_VOIDP == Fiddle::SIZEOF_LONG ? 'unsigned long' : 'unsigned long long'
 
       module_function
@@ -352,9 +352,12 @@ module GRCommons
         __send__('get_array_of_float', 0, num)
       end
 
-      def put_bytes(offset, str, idx = 0, len = str.bytesize - idx)
+      def put_bytes(offset, str, idx = 0, len = nil)
         len ||= str.bytesize - idx
-        @ptr[offset, len] = str[idx, len]
+        bytes = str.byteslice(idx, len)
+        raise IndexError, 'string byte range out of bounds' unless bytes && bytes.bytesize == len
+
+        @ptr[offset, len] = bytes
       end
 
       def write_bytes(str, idx = 0, len = nil)
@@ -374,11 +377,11 @@ module GRCommons
       end
 
       def write_string(str, len = nil)
-        put_string(0, len ? str[0, len] : str)
+        put_string(0, len ? str.byteslice(0, len) : str)
       end
 
       def write_string_length(str, len)
-        put_string(0, str[0, len])
+        put_string(0, str.byteslice(0, len))
       end
 
       def get_string(offset, len = nil)
