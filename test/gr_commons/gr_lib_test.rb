@@ -36,7 +36,7 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
       GRCommons::GRLib.load_library(
         mod,
         pkg_name: 'gr',
-        lib_names: ['libGR.so'],
+        lib_names: ['libGR.so'].freeze,
         not_found_error: RuntimeError
       )
 
@@ -52,6 +52,17 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
                      'gr.rb',
                      File.expand_path('../../lib', __dir__)
                    )
+  end
+
+  def test_recursive_search_with_another_threads_chdir
+    lib_dir = File.expand_path('../../lib', __dir__)
+    Dir.mktmpdir do |dir|
+      Dir.chdir(dir) do
+        expected = File.join(lib_dir, 'gr.rb')
+        actual = Thread.new { GRCommons::GRLib.recursive_search('gr.rb', lib_dir) }.value
+        assert_equal expected, actual
+      end
+    end
   end
 
   def test_recursive_search_multiple_hit

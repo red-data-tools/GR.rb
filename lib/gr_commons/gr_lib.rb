@@ -67,11 +67,6 @@ module GRCommons
       # @param lib_names [Array] The actual file name of the shared library.
       # @param pkg_name [String] The package name to be used when searching with pkg-config
       def search(lib_names, pkg_name)
-        # FIXME: There may be a better way to do it...
-        def lib_names.map_find(&block)
-          lazy.map(&block).find { |path| path }
-        end
-
         # ENV['GRDIR']
         # Verify that the directory exists.
         grdir = get_grdir_from_env(lib_names)
@@ -84,15 +79,15 @@ module GRCommons
 
         # Search grdir
         if grdir
-          lib_path = lib_names.map_find do |lib_name|
+          lib_path = lib_names.lazy.map do |lib_name|
             recursive_search(lib_name, grdir)
-          end
+          end.find(&:itself)
         end
 
         # Search with pkg-config
-        lib_path ||= lib_names.map_find do |lib_name|
+        lib_path ||= lib_names.lazy.map do |lib_name|
           pkg_config_search(lib_name, pkg_name)
-        end
+        end.find(&:itself)
 
         # Windows + RubyInstaller
         if ruby_installer? && lib_path
@@ -110,12 +105,10 @@ module GRCommons
       # @return path [String, NilClass] Returns the first path found.
       #                                 If not found, nil is returned.
       def recursive_search(name, base_dir)
-        Dir.chdir(base_dir) do
-          paths = Dir["**/#{name}"].sort
-          warn "More than one file found: #{paths}" if paths.size > 1
-          path = paths.first
-          File.expand_path(path) if path
-        end
+        paths = Dir.glob("**/#{name}", base: base_dir).sort
+        warn "More than one file found: #{paths}" if paths.size > 1
+        path = paths.first
+        File.expand_path(path, base_dir) if path
       end
 
       # Use pkg-config to search for shared libraries
