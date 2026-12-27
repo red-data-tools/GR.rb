@@ -125,7 +125,12 @@ class GRTest < Test::Unit::TestCase
     end
 
     def test_inqnearestcolorfromrgb
-      omit_if Gem::Version.new(GR.version) < Gem::Version.new('0.73.30')
+      version = GR.version
+      if Gem::Version.correct?(version)
+        omit_if Gem::Version.new(version) < Gem::Version.new('0.73.30')
+      else
+        omit_unless GR::FFI.ffi_methods.include?('gr_inqnearestcolorfromrgb')
+      end
 
       assert_equal [2, 0.0], GR.inqnearestcolorfromrgb(1.0, 0.0, 0.0)
 

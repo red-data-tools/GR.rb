@@ -3,6 +3,7 @@
 require_relative '../test_helper'
 require_relative '../../lib/gr_commons/gr_commons'
 require 'fileutils'
+require 'stringio'
 require 'tmpdir'
 
 class GRCommonsGRLibTest < Test::Unit::TestCase
@@ -54,16 +55,24 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
   end
 
   def test_recursive_search_multiple_hit
-    stderr = $stderr.dup
-    require 'stringio'
-    $stderr = StringIO.new(s = String.new(''))
-    assert_kind_of String,
-                   GRCommons::GRLib.recursive_search(
-                     'ffi.rb',
-                     File.expand_path('../../', __dir__)
-                   )
-    assert_equal "More than one file found: [\"lib/gr/ffi.rb\", \"lib/gr3/ffi.rb\", \"lib/grm/ffi.rb\"]\n", s
-    $stderr = stderr
+    original_stderr = $stderr
+    warnings = StringIO.new
+    $stderr = warnings
+
+    Dir.mktmpdir do |dir|
+      paths = %w[first/ffi.rb second/nested/ffi.rb]
+      paths.each do |relative_path|
+        path = File.join(dir, relative_path)
+        FileUtils.mkdir_p(File.dirname(path))
+        FileUtils.touch(path)
+      end
+
+      result = GRCommons::GRLib.recursive_search('ffi.rb', dir)
+      assert_equal File.realpath(File.join(dir, paths.first)), File.realpath(result)
+      assert_equal "More than one file found: #{paths.inspect}\n", warnings.string
+    end
+  ensure
+    $stderr = original_stderr
   end
 
   def test_recursive_search_not_found
