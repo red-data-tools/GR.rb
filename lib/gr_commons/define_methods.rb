@@ -5,29 +5,23 @@ module GRCommons
   module DefineMethods
     private
 
-    def define_ffi_methods(ffi_module, prefix: '', default_type: :double)
+    # array_types maps native method names to array conversions by argument index.
+    def define_ffi_methods(ffi_module, prefix: '', default_type: :double, array_types: {})
       ffi_module.ffi_methods.each do |method|
-        # Use delete_prefix (Ruby >= 2.5)
-        method_name = method.to_s.sub(/^#{prefix}/, '')
-
-        # FIXME: Refactoring required
+        method_name = method.to_s.delete_prefix(prefix)
+        conversions = array_types.fetch(method.to_sym, {})
 
         define_method(method_name) do |*args|
-          args.map! do |arg|
-            case arg
-            when Array
-              GRCommonUtils.public_send(default_type, arg)
-            when ->(x) { defined?(Numo::NArray) && x.is_a?(Numo::NArray) }
-              GRCommonUtils.public_send(default_type, arg)
+          converted = args.map.with_index do |arg, index|
+            if arg.is_a?(Array) || GRCommonUtils.narray?(arg)
+              GRCommonUtils.public_send(conversions.fetch(index, default_type), arg)
+            elsif arg.respond_to?(:to_gr)
+              arg.to_gr
             else
-              if arg.respond_to?(:to_gr)
-                arg.to_gr
-              else
-                arg
-              end
+              arg
             end
           end
-          ffi_module.public_send(method, *args)
+          ffi_module.public_send(method, *converted)
         end
       end
     end

@@ -121,12 +121,9 @@ module GR3
   class << self
     # This method initializes the gr3 context.
     #
-    # @param attributes [Array, NArray, Fiddle::Pointer, nil] initialization attributes
-    # @return [Integer]
-    def init(attributes)
-      attributes = int(attributes) if attributes.is_a?(Array) || narray?(attributes)
-      super(attributes)
-    end
+    # @!method init(attributes)
+    #   @param attributes [Array, NArray, Fiddle::Pointer, nil] initialization attributes
+    #   @return [Integer]
 
     # @!method free
 
@@ -279,7 +276,6 @@ module GR3
     # @return [Integer]
     #
     def createindexedmesh(num_vertices, vertices, normals, colors, num_indices, indices)
-      indices = int(indices) if indices.is_a?(Array) || narray?(indices)
       inquiry_int do |mesh|
         super(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
       end
