@@ -102,8 +102,31 @@ class GRMTest < Test::Unit::TestCase
     end
 
     def test_array_integer
-      args = GRM::Args.new(x: [2, 9])
-      assert_equal [2, 9], read_integer_array(args, 'x', 2)
+      args = GRM::Args.new(z_dims: [2, 9])
+      assert_equal [2, 9], read_integer_array(args, 'z_dims', 2)
+    end
+
+    def test_integer_coordinates_use_double_arrays
+      args = GRM::Args.new(x: [1, 2], 'y' => [3, 4], z: Numo::Int32[5, 6])
+
+      assert_equal [1.0, 2.0], read_double_array(args, 'x', 2)
+      assert_equal [3.0, 4.0], read_double_array(args, 'y', 2)
+      assert_equal [5.0, 6.0], read_double_array(args, 'z', 2)
+    end
+
+    def test_integer_plot_options
+      args = GRM::Args.new(line_width: 3, 'marker_size' => 2, rotation: 45)
+      assert_equal 3.0, read_double(args, 'line_width')
+      assert_equal 2.0, read_double(args, 'marker_size')
+      assert_equal 45.0, read_double(args, 'rotation')
+    end
+
+    def test_integer_ranges_and_vectors
+      args = GRM::Args.new(x_lim: [0, 10], y_range: [-2, 3], u: Numo::Int32[0, 1], v: [-1, 2])
+      assert_equal [0.0, 10.0], read_double_array(args, 'x_lim', 2)
+      assert_equal [-2.0, 3.0], read_double_array(args, 'y_range', 2)
+      assert_equal [0.0, 1.0], read_double_array(args, 'u', 2)
+      assert_equal [-1.0, 2.0], read_double_array(args, 'v', 2)
     end
 
     def test_invalid_array_elements
@@ -209,6 +232,13 @@ class GRMTest < Test::Unit::TestCase
     end
 
     private
+
+    def read_double(args, key)
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_DOUBLE, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, key, 'd', :voidp, output), key
+        output[0, output.size].unpack1('d')
+      end
+    end
 
     def read_double_array(args, key, length)
       Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|

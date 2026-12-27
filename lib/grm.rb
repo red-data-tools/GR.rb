@@ -48,6 +48,16 @@ module GRM
   class Args
     # GRM's plot.cxx specifies the numeric formats in key_to_formats and
     # in the individual plot functions. Some keys accept several formats.
+    DOUBLE_KEYS = %w[
+      abs_height abs_width alpha aspect_ratio bar_width bin_width border_width char_height
+      connection_threshold d_max d_min edge_width isovalue line_width marker_size new_tick_value
+      rel_height rel_width rotation tick_length tick_width tilt transparency y_line_pos
+    ].freeze
+    DOUBLE_ARRAY_KEYS = %w[
+      bin_edges bins c_lim c_range cell color_rgb_values int_limits_high int_limits_low
+      marker_type r r_lim r_range spin_x spin_y spin_z subplot theta_data_lim theta_lim theta_range
+      u v viewport weights x x_lim x_range y y_lim y_range z z_lim z_range
+    ].freeze
     INTEGER_KEYS = %w[
       adjust_x_lim adjust_y_lim adjust_z_lim algorithm angle_ticks append_plots clear
       clip_negative col col_span colormap consecutive_colorbars downwards_cap_color draw_edges error_bar_color
@@ -126,6 +136,10 @@ module GRM
     private
 
     def push_number(key, value)
+      if DOUBLE_KEYS.include?(key)
+        return GRM.args_push(@args, key, 'd', :double, value.to_f)
+      end
+
       if value.is_a?(Integer) || INTEGER_KEYS.include?(key)
         GRM.args_push(@args, key, 'i', :int, checked_integer(key, value))
       else
@@ -196,6 +210,8 @@ module GRM
 
     def double_array?(key, values)
       return false if INTEGER_ARRAY_KEYS.include?(key)
+      return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key)
+
       !values.all?(Integer)
     end
 
