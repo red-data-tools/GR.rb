@@ -112,6 +112,14 @@ class GRMTest < Test::Unit::TestCase
       assert_raise(ArgumentError) { GRM::Args.new(labels: ['a', 2]) }
     end
 
+    def test_integer_arguments
+      args = GRM::Args.new(z_dims: [2.0, 3.0])
+      assert_equal [2, 3], read_integer_array(args, 'z_dims', 2)
+      assert_raise(ArgumentError) { GRM::Args.new(z_dims: [2, 3.5]) }
+      assert_raise(ArgumentError) { GRM::Args.new(num_bins: 2.5) }
+      assert_raise(RangeError) { GRM::Args.new(values: [2**31]) }
+    end
+
     def test_array_float
       args = GRM::Args.new(x: [2.9, -9.2])
       assert_equal [2.9, -9.2], read_double_array(args, 'x', 2)

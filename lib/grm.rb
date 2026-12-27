@@ -46,6 +46,23 @@ module GRM
   extend GRMBase
 
   class Args
+    # GRM's plot.cxx specifies the numeric formats in key_to_formats and
+    # in the individual plot functions. Some keys accept several formats.
+    INTEGER_KEYS = %w[
+      adjust_x_lim adjust_y_lim adjust_z_lim algorithm angle_ticks append_plots clear
+      clip_negative col col_span colormap consecutive_colorbars downwards_cap_color draw_edges error_bar_color
+      error_bar_style face_color fill_int_style fill_style fit_parents_height fit_parents_width font font_precision
+      hold_plots keep_aspect_ratio keep_radii_axes levels line_type location major_h marker_type num_bins
+      only_square_aspect_ratio plot_id r_log radius_kind resample_method row row_span scale scientific_format
+      series_id spin_style stairs subplot_id text_align_horizontal text_align_vertical theta_flip theta_log
+      tick_color tick_is_major tick_label_color timestamp transformation update upwards_cap_color use_gr3
+      use_grplot_changes world_coordinates x_bins x_flip x_grid x_ind x_log y_bins y_flip y_grid y_ind
+      y_log z_flip z_grid z_log
+    ].freeze
+    INTEGER_ARRAY_KEYS = %w[c_dims col col_span fit_parents_height fit_parents_width join_plots row row_span z_dims].freeze
+    INT_MAX = (1 << (8 * Fiddle::SIZEOF_INT - 1)) - 1
+    INT_RANGE = (-INT_MAX - 1..INT_MAX).freeze
+
     class << self
       def try_convert(value)
         case value
@@ -77,10 +94,8 @@ module GRM
       case value
       when String
         GRM.args_push(@args, key, 's', :const_string, value)
-      when Integer
-        GRM.args_push(@args, key, 'i', :int, value)
-      when Float
-        GRM.args_push(@args, key, 'd', :double, value)
+      when Integer, Float
+        push_number(key, value)
       when TrueClass, FalseClass
         GRM.args_push(@args, key, 'i', :int, value ? 1 : 0)
       when Array
@@ -109,6 +124,23 @@ module GRM
     end
 
     private
+
+    def push_number(key, value)
+      if value.is_a?(Integer) || INTEGER_KEYS.include?(key)
+        GRM.args_push(@args, key, 'i', :int, checked_integer(key, value))
+      else
+        GRM.args_push(@args, key, 'd', :double, value)
+      end
+    end
+
+    def checked_integer(key, value)
+      unless value.is_a?(Integer) || (value.is_a?(Float) && value.finite? && value == value.to_i)
+        raise ArgumentError, "Expected an integer for key '#{key}'"
+      end
+      raise RangeError, "Integer out of range for key '#{key}'" unless INT_RANGE.cover?(value)
+
+      value.to_i
+    end
 
     def push_array(key, values)
       raise ArgumentError, "Array value for key '#{key}' cannot be empty" if values.empty?
@@ -155,11 +187,21 @@ module GRM
     end
 
     def push_numbers(key, values)
-      if values.all?(Integer)
-        push_buffer(key, 'nI', values.size, values.pack('i*'))
-      else
+      if double_array?(key, values)
         push_buffer(key, 'nD', values.size, values.pack('d*'))
+      else
+        push_integers(key, values)
       end
+    end
+
+    def double_array?(key, values)
+      return false if INTEGER_ARRAY_KEYS.include?(key)
+      !values.all?(Integer)
+    end
+
+    def push_integers(key, values)
+      integers = values.map { |v| checked_integer(key, v) }
+      push_buffer(key, 'nI', integers.size, integers.pack('i*'))
     end
 
     def push_buffer(key, format, count, packed)
