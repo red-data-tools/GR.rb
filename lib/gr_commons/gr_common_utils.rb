@@ -97,31 +97,43 @@ module GRCommons
         yield(*pts)
         pts.zip(types).map { |pt, type| read_ffi_pointer(pt, type) }
       else
-        raise ArgumentError
+        raise ArgumentError, 'Expected a type, an array descriptor, or a list of descriptors'
       end
     end
 
-    def create_ffi_pointer(type)
-      case type
-      when Hash
-        typ = type.keys[0]
-        len = type.values[0]
-        Fiddley::MemoryPointer.new(typ, len)
-      else
-        Fiddley::MemoryPointer.new(type)
-      end
+    def create_ffi_pointer(descriptor)
+      type, count, = inquiry_type(descriptor)
+      Fiddley::MemoryPointer.new(type, count || 1)
     end
 
-    def read_ffi_pointer(pt, type)
-      case type
-      when Hash
-        typ = type.keys[0]
-        len = type.values[0]
-        pt.public_send("read_array_of_#{typ}", len)
-      else
-        pt.public_send("read_#{type}")
-      end
+    def read_ffi_pointer(pointer, descriptor)
+      _, count, reader = inquiry_type(descriptor)
+      count ? pointer.public_send(reader, count) : pointer.public_send(reader)
     end
+
+    def inquiry_type(descriptor)
+      if descriptor.is_a?(Hash)
+        unless descriptor.size == 1
+          raise ArgumentError, 'Expected one type and element count per array descriptor'
+        end
+
+        type, count = descriptor.first
+        unless count.is_a?(Integer) && count >= 0
+          raise ArgumentError, 'Expected a non-negative integer element count'
+        end
+        reader = "read_array_of_#{type}"
+      else
+        type = descriptor
+        reader = "read_#{type}"
+      end
+
+      unless type.is_a?(Symbol) && Fiddley::MemoryPointer.public_method_defined?(reader)
+        raise ArgumentError, "Unsupported inquiry descriptor: #{descriptor.inspect}"
+      end
+
+      [type, count, reader]
+    end
+    private_class_method :inquiry_type
 
     def narray?(data)
       defined?(Numo::NArray) && data.is_a?(Numo::NArray)

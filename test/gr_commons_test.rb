@@ -89,6 +89,21 @@ class GRCommonsTest < Test::Unit::TestCase
     assert_equal('abcd', pointer.read_bytes(4))
   end
 
+  def test_inquiry_rejects_invalid_descriptors_before_yielding
+    [{}, { int: 2, double: 3 }, { double: -1 }, { int: 1.5 }, :size_t, [:int, { pointer: 2 }]].each do |descriptor|
+      assert_raise(ArgumentError) do
+        @utils.send(:inquiry, descriptor) { flunk 'Invalid inquiry reached the block' }
+      end
+    end
+  end
+
+  def test_inquiry_with_empty_output_array
+    result = @utils.send(:inquiry, int: 0) do |pointer|
+      assert_equal 0, pointer.size
+    end
+    assert_equal [], result
+  end
+
   def test_inquiry_int
     a = 3
     b = @utils.send(:inquiry_int) do |pt|
