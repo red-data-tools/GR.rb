@@ -148,6 +148,16 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [2, 3], read_integer_array(args, 'c', 2)
     end
 
+    def test_polar_coordinates_and_bin_counts
+      args = GRM::Args.new(theta: [0, 1], r: [2, 3])
+      assert_equal [0.0, 1.0], read_double_array(args, 'theta', 2)
+      assert_equal [2.0, 3.0], read_double_array(args, 'r', 2)
+      args.push(:bin_counts, 1)
+      assert_equal [0, 1], read_integer_array(args, 'theta', 2)
+      args.push(:bin_counts, false)
+      assert_equal [0.0, 1.0], read_double_array(args, 'theta', 2)
+    end
+
     def test_series_color_data_follows_plot_kind
       scatter = GRM::Args.new(c: [2, 3])
       bars = GRM::Args.new(c: [4, 5])

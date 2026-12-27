@@ -105,6 +105,8 @@ module GRM
         value = value.to_a
       end
 
+      return push_bin_counts(value) if key == 'bin_counts'
+
       case value
       when String
         self.plot_kind = value.dup if key == 'kind'
@@ -136,6 +138,7 @@ module GRM
       @series_kind = nil
       @series = nil
       @integer_c = nil
+      @theta = nil
       @references.clear
     end
 
@@ -166,8 +169,22 @@ module GRM
       series.each_with_index { |child, i| child.plot_kind = kinds[i] || kinds.first }
     end
 
+    # GRM selects the integer format for theta by the presence of bin_counts.
+    def push_bin_counts(value)
+      if value == false || value == 0
+        GRM.args_remove(@args, 'bin_counts')
+        push_numbers('theta', @theta) if @theta
+        return 1
+      end
+
+      count = value == true ? 1 : checked_integer('bin_counts', value)
+      push_integers('theta', @theta) if @theta
+      GRM.args_push(@args, 'bin_counts', 'i', :int, count)
+    end
+
     def push_number(key, value)
       @integer_c = nil if key == 'c'
+      @theta = nil if key == 'theta'
       if DOUBLE_KEYS.include?(key)
         return GRM.args_push(@args, key, 'd', :double, value.to_f)
       end
@@ -197,8 +214,12 @@ module GRM
       when Integer, Float
         validate_numbers(key, values)
         result = push_numbers(key, values)
-        if key == 'c'
+        # A later kind or bin_counts can change the element type.
+        case key
+        when 'c'
           @integer_c = values.all?(Integer) ? values.dup : nil
+        when 'theta'
+          @theta = values.dup
         end
         result
       when String
@@ -252,6 +273,7 @@ module GRM
     end
 
     def double_array?(key, values)
+      return GRM.args_contains(@args, 'bin_counts') == 0 if key == 'theta'
       return false if INTEGER_ARRAY_KEYS.include?(key)
       return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key) || COLOR_KEYS.include?(key)
 
