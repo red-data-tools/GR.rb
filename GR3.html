@@ -1589,7 +1589,7 @@ Extend |  | GRCommons module |  | Extend
   
 
   
-    <span class="summary_desc"><div class='inline'><p>This method initializes the gr3 context.</p></div></span>
+    <span class="summary_desc"><div class='inline'></div></span>
   
 </li>
 
@@ -2290,7 +2290,7 @@ gr3_getpixmap_(), … without calling gr3_clear() and gr3_drawmesh() again.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 315</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 311</span>
 
 </pre>
     </td>
@@ -2338,7 +2338,7 @@ gr3_getpixmap_(), … without calling gr3_clear() and gr3_drawmesh() again.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 173</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 170</span>
 
 </pre>
     </td>
@@ -2386,7 +2386,7 @@ gr3_getpixmap_(), … without calling gr3_clear() and gr3_drawmesh() again.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 378</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 374</span>
 
 </pre>
     </td>
@@ -2525,18 +2525,16 @@ each triangle)</p></div>
       <pre class="lines">
 
 
+278
+279
+280
 281
-282
-283
-284
-285
-286</pre>
+282</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 281</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 278</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createindexedmesh'>createindexedmesh</span><span class='lparen'>(</span><span class='id identifier rubyid_num_vertices'>num_vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_num_indices'>num_indices</span><span class='comma'>,</span> <span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_indices'>indices</span> <span class='op'>=</span> <span class='id identifier rubyid_int'>int</span><span class='lparen'>(</span><span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_indices'>indices</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Array</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mesh'>mesh</span><span class='op'>|</span>
     <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_mesh'>mesh</span><span class='comma'>,</span> <span class='id identifier rubyid_num_vertices'>num_vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_num_indices'>num_indices</span><span class='comma'>,</span> <span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
@@ -2585,18 +2583,18 @@ When all inputs are Ruby buffers, GR3 copies the data.</p>
       <pre class="lines">
 
 
+251
+252
+253
 254
 255
 256
 257
 258
-259
-260
-261
-262</pre>
+259</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 254</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 251</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createindexedmesh_nocopy'>createindexedmesh_nocopy</span><span class='lparen'>(</span><span class='id identifier rubyid_num_vertices'>num_vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_num_indices'>num_indices</span><span class='comma'>,</span> <span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_ruby_mesh_buffers?'>ruby_mesh_buffers?</span><span class='lparen'>(</span><span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_indices'>indices</span><span class='rparen'>)</span>
@@ -2711,16 +2709,16 @@ Returns a mesh.</p>
       <pre class="lines">
 
 
+429
+430
+431
+432
 433
 434
-435
-436
-437
-438
-439</pre>
+435</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 433</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 429</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createisosurfacemesh'>createisosurfacemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_isolevel'>isolevel</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='id identifier rubyid__preprocess_createslicemesh'>_preprocess_createslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span><span class='rparen'>)</span>
@@ -2833,14 +2831,14 @@ white (1,1,1) if you want to change the color for each drawn mesh</p></div>
       <pre class="lines">
 
 
+239
+240
+241
 242
-243
-244
-245
-246</pre>
+243</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 242</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 239</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createmesh'>createmesh</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='comma'>,</span> <span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mesh'>mesh</span><span class='op'>|</span>
@@ -2891,18 +2889,18 @@ When all inputs are Ruby buffers, GR3 copies the data.</p>
       <pre class="lines">
 
 
+218
+219
+220
 221
 222
 223
 224
 225
-226
-227
-228
-229</pre>
+226</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 221</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 218</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createmesh_nocopy'>createmesh_nocopy</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='comma'>,</span> <span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_ruby_mesh_buffers?'>ruby_mesh_buffers?</span><span class='lparen'>(</span><span class='id identifier rubyid_vertices'>vertices</span><span class='comma'>,</span> <span class='id identifier rubyid_normals'>normals</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='rparen'>)</span>
@@ -3044,20 +3042,20 @@ Returns meshes for the yz-slice, the xz-slice and the xy-slice.</p>
       <pre class="lines">
 
 
+682
+683
+684
+685
 686
 687
 688
 689
 690
 691
-692
-693
-694
-695
-696</pre>
+692</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 686</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 682</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createslicemeshes'>createslicemeshes</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='lbracket'>[</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_all?'>all?</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:nil?</span><span class='rparen'>)</span>
@@ -3236,14 +3234,14 @@ a new mesh has to be created.</p>
       <pre class="lines">
 
 
-465
-466
-467
-468
-469</pre>
+461
+462
+463
+464
+465</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 465</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 461</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createsurfacemesh'>createsurfacemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_nx'>nx</span><span class='comma'>,</span> <span class='id identifier rubyid_ny'>ny</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_option'>option</span> <span class='op'>=</span> <span class='int'>0</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mesh'>mesh</span><span class='op'>|</span>
@@ -3389,14 +3387,14 @@ triangular tube</p></div>
       <pre class="lines">
 
 
-543
-544
-545
-546
-547</pre>
+539
+540
+541
+542
+543</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 543</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 539</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createtubemesh'>createtubemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='comma'>,</span> <span class='id identifier rubyid_points'>points</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_radii'>radii</span><span class='comma'>,</span> <span class='id identifier rubyid_num_steps'>num_steps</span> <span class='op'>=</span> <span class='int'>10</span><span class='comma'>,</span> <span class='id identifier rubyid_num_segments'>num_segments</span> <span class='op'>=</span> <span class='int'>20</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_uint'>inquiry_uint</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mesh'>mesh</span><span class='op'>|</span> <span class='comment'># mesh should be Int?
@@ -3501,17 +3499,17 @@ Returns a mesh for the yz-slice.</p>
       <pre class="lines">
 
 
+703
+704
+705
+706
 707
 708
 709
-710
-711
-712
-713
-714</pre>
+710</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 707</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 703</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createxslicemesh'>createxslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='id identifier rubyid__preprocess_createslicemesh'>_preprocess_createslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span><span class='rparen'>)</span>
@@ -3619,17 +3617,17 @@ Returns a mesh for the xz-slice.</p>
       <pre class="lines">
 
 
+722
+723
+724
+725
 726
 727
 728
-729
-730
-731
-732
-733</pre>
+729</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 726</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 722</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createyslicemesh'>createyslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='id identifier rubyid__preprocess_createslicemesh'>_preprocess_createslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span><span class='rparen'>)</span>
@@ -3737,17 +3735,17 @@ Returns a mesh for the xy-slice.</p>
       <pre class="lines">
 
 
+741
+742
+743
+744
 745
 746
 747
-748
-749
-750
-751
-752</pre>
+748</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 745</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 741</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_createzslicemesh'>createzslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='id identifier rubyid__preprocess_createslicemesh'>_preprocess_createslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span><span class='rparen'>)</span>
@@ -3809,7 +3807,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 307</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 303</span>
 
 </pre>
     </td>
@@ -3844,7 +3842,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 383</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 379</span>
 
 </pre>
     </td>
@@ -3870,7 +3868,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 392</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 388</span>
 
 </pre>
     </td>
@@ -3905,7 +3903,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 386</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 382</span>
 
 </pre>
     </td>
@@ -3931,7 +3929,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 381</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 377</span>
 
 </pre>
     </td>
@@ -3979,7 +3977,7 @@ calling this function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 212</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 209</span>
 
 </pre>
     </td>
@@ -4122,7 +4120,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 288</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 284</span>
 
 </pre>
     </td>
@@ -4265,7 +4263,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 471</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 467</span>
 
 </pre>
     </td>
@@ -4297,6 +4295,10 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+555
+556
+557
+558
 559
 560
 561
@@ -4343,14 +4345,10 @@ it will be multiplied with each vertex color</p></div>
 602
 603
 604
-605
-606
-607
-608
-609</pre>
+605</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 559</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 555</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawmolecule'>drawmolecule</span><span class='lparen'>(</span><span class='id identifier rubyid_positions'>positions</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_radii'>radii</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_spins'>spins</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                  <span class='id identifier rubyid_bond_radius'>bond_radius</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_bond_color'>bond_color</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_bond_delta'>bond_delta</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
@@ -4614,20 +4612,20 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+831
+832
+833
+834
 835
 836
 837
 838
 839
 840
-841
-842
-843
-844
-845</pre>
+841</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 835</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 831</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawslicemeshes'>drawslicemeshes</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                     <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_position'>position</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_direction'>direction</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_up'>up</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span>
@@ -4672,7 +4670,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 389</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 385</span>
 
 </pre>
     </td>
@@ -4704,16 +4702,16 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+546
+547
+548
+549
 550
 551
-552
-553
-554
-555
-556</pre>
+552</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 550</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 546</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawspins'>drawspins</span><span class='lparen'>(</span><span class='id identifier rubyid_positions'>positions</span><span class='comma'>,</span> <span class='id identifier rubyid_directions'>directions</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
               <span class='id identifier rubyid_cone_radius'>cone_radius</span> <span class='op'>=</span> <span class='float'>0.4</span><span class='comma'>,</span> <span class='id identifier rubyid_cylinder_radius'>cylinder_radius</span> <span class='op'>=</span> <span class='float'>0.2</span><span class='comma'>,</span>
@@ -4772,7 +4770,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 489</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 485</span>
 
 </pre>
     </td>
@@ -4912,12 +4910,12 @@ consists of, e.g. 3 would yield a triangular tube</p></div>
       <pre class="lines">
 
 
-524
-525
-526</pre>
+520
+521
+522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 524</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 520</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawtubemesh'>drawtubemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='comma'>,</span> <span class='id identifier rubyid_points'>points</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_radii'>radii</span><span class='comma'>,</span> <span class='id identifier rubyid_num_steps'>num_steps</span> <span class='op'>=</span> <span class='int'>10</span><span class='comma'>,</span> <span class='id identifier rubyid_num_segments'>num_segments</span> <span class='op'>=</span> <span class='int'>20</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_n'>n</span><span class='comma'>,</span> <span class='id identifier rubyid_points'>points</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='comma'>,</span> <span class='id identifier rubyid_radii'>radii</span><span class='comma'>,</span> <span class='id identifier rubyid_num_steps'>num_steps</span><span class='comma'>,</span> <span class='id identifier rubyid_num_segments'>num_segments</span><span class='rparen'>)</span>
@@ -5098,16 +5096,16 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+763
+764
+765
+766
 767
 768
-769
-770
-771
-772
-773</pre>
+769</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 767</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 763</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawxslicemesh'>drawxslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_x'>x</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                    <span class='id identifier rubyid_position'>position</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_direction'>direction</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_up'>up</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span>
@@ -5292,16 +5290,16 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+784
+785
+786
+787
 788
 789
-790
-791
-792
-793
-794</pre>
+790</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 788</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 784</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawyslicemesh'>drawyslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                    <span class='id identifier rubyid_position'>position</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_direction'>direction</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_up'>up</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span>
@@ -5486,16 +5484,16 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+805
+806
+807
+808
 809
 810
-811
-812
-813
-814
-815</pre>
+811</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 809</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 805</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawzslicemesh'>drawzslicemesh</span><span class='lparen'>(</span><span class='id identifier rubyid_grid'>grid</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_step'>step</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_offset'>offset</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span>
                    <span class='id identifier rubyid_position'>position</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_direction'>direction</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='id identifier rubyid_up'>up</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='int'>1</span><span class='comma'>,</span> <span class='int'>0</span><span class='rbracket'>]</span><span class='comma'>,</span>
@@ -5549,7 +5547,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 209</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 206</span>
 
 </pre>
     </td>
@@ -5575,7 +5573,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 131</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 128</span>
 
 </pre>
     </td>
@@ -5620,14 +5618,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-614
-615
-616
-617
-618</pre>
+610
+611
+612
+613
+614</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 614</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 610</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getalphamode'>getalphamode</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_mode'>mode</span><span class='op'>|</span>
@@ -5722,14 +5720,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-360
-361
-362
-363
-364</pre>
+356
+357
+358
+359
+360</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 360</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 356</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getcameraprojectionparameters'>getcameraprojectionparameters</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_vfov'>vfov</span><span class='comma'>,</span> <span class='id identifier rubyid_znear'>znear</span><span class='comma'>,</span> <span class='id identifier rubyid_zfar'>zfar</span><span class='op'>|</span>
@@ -5778,14 +5776,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-650
-651
-652
-653
-654</pre>
+646
+647
+648
+649
+650</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 650</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 646</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getclipping'>getclipping</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_xmin'>xmin</span><span class='comma'>,</span> <span class='id identifier rubyid_xmax'>xmax</span><span class='comma'>,</span> <span class='id identifier rubyid_ymin'>ymin</span><span class='comma'>,</span> <span class='id identifier rubyid_ymax'>ymax</span><span class='comma'>,</span> <span class='id identifier rubyid_zmin'>zmin</span><span class='comma'>,</span> <span class='id identifier rubyid_zmax'>zmax</span><span class='op'>|</span>
@@ -5843,7 +5841,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 140</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 137</span>
 
 </pre>
     </td>
@@ -5888,12 +5886,12 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-169
-170
-171</pre>
+166
+167
+168</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 169</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 166</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_geterrorstring'>geterrorstring</span><span class='lparen'>(</span><span class='op'>*</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -5940,15 +5938,15 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+199
+200
+201
 202
 203
-204
-205
-206
-207</pre>
+204</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 202</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 199</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getimage'>getimage</span><span class='lparen'>(</span><span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_use_alpha'>use_alpha</span> <span class='op'>=</span> <span class='kw'>true</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_bpp'>bpp</span> <span class='op'>=</span> <span class='id identifier rubyid_use_alpha'>use_alpha</span> <span class='op'>?</span> <span class='int'>4</span> <span class='op'>:</span> <span class='int'>3</span>
@@ -5998,14 +5996,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-639
-640
-641
-642
-643</pre>
+635
+636
+637
+638
+639</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 639</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 635</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getlightparameters'>getlightparameters</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='words_sep'> </span><span class='tstring_content'>float</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_ambient'>ambient</span><span class='comma'>,</span> <span class='id identifier rubyid_diffuse'>diffuse</span><span class='comma'>,</span> <span class='id identifier rubyid_specular'>specular</span><span class='comma'>,</span> <span class='id identifier rubyid_specular_power'>specular_power</span><span class='op'>|</span>
@@ -6054,6 +6052,10 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+619
+620
+621
+622
 623
 624
 625
@@ -6061,14 +6063,10 @@ it will be multiplied with each vertex color</p></div>
 627
 628
 629
-630
-631
-632
-633
-634</pre>
+630</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 623</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 619</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getlightsources'>getlightsources</span><span class='lparen'>(</span><span class='id identifier rubyid_max_num_lights'>max_num_lights</span> <span class='op'>=</span> <span class='int'>16</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_positions'>positions</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRCommons.html" title="GRCommons (module)">GRCommons</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="GRCommons/Fiddley.html" title="GRCommons::Fiddley (module)">Fiddley</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="GRCommons/Fiddley/MemoryPointer.html" title="GRCommons::Fiddley::MemoryPointer (class)">MemoryPointer</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="GRCommons/Fiddley/MemoryPointer.html#initialize-instance_method" title="GRCommons::Fiddley::MemoryPointer#initialize (method)">new</a></span></span><span class='lparen'>(</span><span class='symbol'>:float</span><span class='comma'>,</span> <span class='id identifier rubyid_max_num_lights'>max_num_lights</span> <span class='op'>*</span> <span class='int'>3</span><span class='rparen'>)</span>
@@ -6130,7 +6128,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 413</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 409</span>
 
 </pre>
     </td>
@@ -6180,12 +6178,12 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-161
-162
-163</pre>
+158
+159
+160</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 161</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 158</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getrenderpathstring'>getrenderpathstring</span><span class='lparen'>(</span><span class='op'>*</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -6235,7 +6233,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 658</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 654</span>
 
 </pre>
     </td>
@@ -6285,14 +6283,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-404
-405
-406
-407
-408</pre>
+400
+401
+402
+403
+404</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 404</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 400</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getviewmatrix'>getviewmatrix</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='label'>float:</span> <span class='int'>16</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_matrix'>matrix</span><span class='op'>|</span>
@@ -6315,7 +6313,7 @@ it will be multiplied with each vertex color</p></div>
   
 </h3><div class="docstring">
   <div class="discussion">
-    <p>This method initializes the gr3 context.</p>
+    
 
   </div>
 </div>
@@ -6359,18 +6357,12 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-126
-127
-128
-129</pre>
+</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 126</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 122</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_init'>init</span><span class='lparen'>(</span><span class='id identifier rubyid_attributes'>attributes</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_attributes'>attributes</span> <span class='op'>=</span> <span class='id identifier rubyid_int'>int</span><span class='lparen'>(</span><span class='id identifier rubyid_attributes'>attributes</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_attributes'>attributes</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Array</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_attributes'>attributes</span><span class='rparen'>)</span>
-  <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_attributes'>attributes</span><span class='rparen'>)</span>
-<span class='kw'>end</span></pre>
+</pre>
     </td>
   </tr>
 </table>
@@ -6466,16 +6458,16 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
+661
+662
+663
+664
 665
 666
-667
-668
-669
-670
-671</pre>
+667</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 665</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 661</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_isosurface'>isosurface</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_isovalue'>isovalue</span> <span class='op'>=</span> <span class='float'>0.5</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_strides'>strides</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span><span class='comma'>,</span> <span class='id identifier rubyid_ny'>ny</span><span class='comma'>,</span> <span class='id identifier rubyid_nz'>nz</span> <span class='op'>=</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_shape'>shape</span>
@@ -6526,14 +6518,14 @@ it will be multiplied with each vertex color</p></div>
       <pre class="lines">
 
 
-397
-398
-399
-400
-401</pre>
+393
+394
+395
+396
+397</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 397</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 393</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_selectid'>selectid</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_selection_id'>selection_id</span><span class='op'>|</span>
@@ -6563,7 +6555,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 611</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 607</span>
 
 </pre>
     </td>
@@ -6598,7 +6590,7 @@ it will be multiplied with each vertex color</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 375</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 371</span>
 
 </pre>
     </td>
@@ -6698,7 +6690,7 @@ It must be greater than 0 and less than 180.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 334</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 330</span>
 
 </pre>
     </td>
@@ -6724,7 +6716,7 @@ It must be greater than 0 and less than 180.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 647</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 643</span>
 
 </pre>
     </td>
@@ -6750,7 +6742,7 @@ It must be greater than 0 and less than 180.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 645</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 641</span>
 
 </pre>
     </td>
@@ -6832,7 +6824,7 @@ the light is always pointing into the same direction as the camera.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 366</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 362</span>
 
 </pre>
     </td>
@@ -6858,7 +6850,7 @@ the light is always pointing into the same direction as the camera.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 636</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 632</span>
 
 </pre>
     </td>
@@ -6884,7 +6876,7 @@ the light is always pointing into the same direction as the camera.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 620</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 616</span>
 
 </pre>
     </td>
@@ -6910,7 +6902,7 @@ the light is always pointing into the same direction as the camera.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 394</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 390</span>
 
 </pre>
     </td>
@@ -6964,7 +6956,7 @@ GR3_PROJECTION_PARALLEL or GR3_PROJECTION_ORTHOGRAPHIC</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 417</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 413</span>
 
 </pre>
     </td>
@@ -7030,7 +7022,7 @@ GR3_PROJECTION_PARALLEL or GR3_PROJECTION_ORTHOGRAPHIC</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 193</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 190</span>
 
 </pre>
     </td>
@@ -7056,7 +7048,7 @@ GR3_PROJECTION_PARALLEL or GR3_PROJECTION_ORTHOGRAPHIC</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 656</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 652</span>
 
 </pre>
     </td>
@@ -7109,7 +7101,7 @@ GR3_PROJECTION_PARALLEL or GR3_PROJECTION_ORTHOGRAPHIC</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 410</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 406</span>
 
 </pre>
     </td>
@@ -7202,15 +7194,15 @@ OPTION_COLORED_MESH and OPTION_Z_SHADED_MESH are supported.</p></div>
       <pre class="lines">
 
 
+499
+500
+501
+502
 503
-504
-505
-506
-507
-508</pre>
+504</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 503</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 499</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_surface'>surface</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_option'>option</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -7252,7 +7244,7 @@ loaded, except for context-independent variables, i.e. the logging callback.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 133</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 130</span>
 
 </pre>
     </td>
@@ -7290,7 +7282,7 @@ default framebuffer.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 179</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 176</span>
 
 </pre>
     </td>
@@ -7327,7 +7319,7 @@ default framebuffer.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 186</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 183</span>
 
 </pre>
     </td>
@@ -7350,18 +7342,18 @@ default framebuffer.</p>
       <pre class="lines">
 
 
+843
+844
+845
+846
 847
 848
 849
 850
-851
-852
-853
-854
-855</pre>
+851</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 847</span>
+      <pre class="code"><span class="info file"># File 'lib/gr3.rb', line 843</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_volume'>volume</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_algorithm'>algorithm</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_data'>data</span> <span class='op'>=</span> <span class='const'>Numo</span><span class='op'>::</span><span class='const'>DFloat</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span> <span class='const'>Array</span>
@@ -7382,7 +7374,7 @@ default framebuffer.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 16:20:25 2026 by
+  Generated on Sun Dec 27 16:24:59 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
