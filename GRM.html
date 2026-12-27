@@ -86,7 +86,7 @@
   <dl>
     <dt>Defined in:</dt>
     <dd>lib/grm.rb<span class="defines">,<br>
-  lib/grm/ffi.rb,<br> lib/grm/grmbase.rb,<br> lib/grm/version.rb,<br> lib/gr_commons/gr_logger.rb</span>
+  lib/grm/ffi.rb,<br> lib/grm/args.rb,<br> lib/grm/grmbase.rb,<br> lib/grm/version.rb,<br> lib/gr_commons/gr_logger.rb</span>
 
 </dd>
   </dl>
@@ -401,12 +401,12 @@
       <pre class="lines">
 
 
-350
-351
-352</pre>
+72
+73
+74</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 350</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 72</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_export'>export</span><span class='lparen'>(</span><span class='id identifier rubyid_file_path'>file_path</span><span class='comma'>,</span> <span class='id identifier rubyid_export_xml'>export_xml</span> <span class='op'>=</span> <span class='int'>0</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_file_path'>file_path</span><span class='comma'>,</span> <span class='id identifier rubyid_export_xml'>export_xml</span><span class='rparen'>)</span>
@@ -431,13 +431,13 @@
       <pre class="lines">
 
 
-325
-326
-327
-328</pre>
+47
+48
+49
+50</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 325</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 47</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_merge'>merge</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRM/Args.html" title="GRM::Args (class)">Args</a></span></span><span class='period'>.</span><span class='id identifier rubyid_try_convert'><span class='object_link'><a href="GRM/Args.html#try_convert-class_method" title="GRM::Args.try_convert (method)">try_convert</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span>
@@ -463,13 +463,13 @@
       <pre class="lines">
 
 
-330
-331
-332
-333</pre>
+52
+53
+54
+55</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 330</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 52</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_merge_extended'>merge_extended</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_hold'>hold</span> <span class='op'>=</span> <span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_identificator'>identificator</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRM/Args.html" title="GRM::Args (class)">Args</a></span></span><span class='period'>.</span><span class='id identifier rubyid_try_convert'><span class='object_link'><a href="GRM/Args.html#try_convert-class_method" title="GRM::Args.try_convert (method)">try_convert</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span>
@@ -495,13 +495,13 @@
       <pre class="lines">
 
 
-335
-336
-337
-338</pre>
+57
+58
+59
+60</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 335</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 57</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_merge_hold'>merge_hold</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRM/Args.html" title="GRM::Args (class)">Args</a></span></span><span class='period'>.</span><span class='id identifier rubyid_try_convert'><span class='object_link'><a href="GRM/Args.html#try_convert-class_method" title="GRM::Args.try_convert (method)">try_convert</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span>
@@ -527,13 +527,13 @@
       <pre class="lines">
 
 
-340
-341
-342
-343</pre>
+62
+63
+64
+65</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 340</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 62</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_merge_named'>merge_named</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_identificator'>identificator</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRM/Args.html" title="GRM::Args (class)">Args</a></span></span><span class='period'>.</span><span class='id identifier rubyid_try_convert'><span class='object_link'><a href="GRM/Args.html#try_convert-class_method" title="GRM::Args.try_convert (method)">try_convert</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span>
@@ -559,13 +559,13 @@
       <pre class="lines">
 
 
-345
-346
-347
-348</pre>
+67
+68
+69
+70</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 345</span>
+      <pre class="code"><span class="info file"># File 'lib/grm.rb', line 67</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_plot'>plot</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_args'>args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GRM/Args.html" title="GRM::Args (class)">Args</a></span></span><span class='period'>.</span><span class='id identifier rubyid_try_convert'><span class='object_link'><a href="GRM/Args.html#try_convert-class_method" title="GRM::Args.try_convert (method)">try_convert</a></span></span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span>
@@ -581,7 +581,7 @@
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 15:59:00 2026 by
+  Generated on Sun Dec 27 16:02:51 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
