@@ -167,6 +167,12 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [4, 5], read_integer_array(bars, 'c', 2)
     end
 
+    def test_annotation_coordinates
+      args = GRM::Args.new(x: 1, text: 'label', y: 2)
+      assert_equal 1.0, read_double(args, 'x')
+      assert_equal 2.0, read_double(args, 'y')
+    end
+
     def test_invalid_array_elements
       assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
       assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }

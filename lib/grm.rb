@@ -106,6 +106,7 @@ module GRM
       end
 
       return push_bin_counts(value) if key == 'bin_counts'
+      return push_annotation_text(value) if key == 'text' && value.is_a?(String)
 
       case value
       when String
@@ -182,10 +183,23 @@ module GRM
       GRM.args_push(@args, 'bin_counts', 'i', :int, count)
     end
 
+    # Interaction events use integer x/y. Annotations need doubles even
+    # when text is added after the coordinates.
+    def push_annotation_text(text)
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE) do |output|
+        %w[x y].each do |key|
+          next unless GRM.args_values(@args, key, 'i', :voidp, output) == 1
+
+          GRM.args_push(@args, key, 'd', :double, output[0, output.size].unpack1('i').to_f)
+        end
+      end
+      GRM.args_push(@args, 'text', 's', :const_string, text)
+    end
+
     def push_number(key, value)
       @integer_c = nil if key == 'c'
       @theta = nil if key == 'theta'
-      if DOUBLE_KEYS.include?(key)
+      if DOUBLE_KEYS.include?(key) || (%w[x y].include?(key) && GRM.args_contains(@args, 'text') == 1)
         return GRM.args_push(@args, key, 'd', :double, value.to_f)
       end
 
