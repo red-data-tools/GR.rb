@@ -14,9 +14,7 @@ module IRuby
   end
 end
 
-# Jupyter support is conditional on IRuby being available when the file is
-# evaluated, so reload it after installing the small test double above.
-load File.expand_path('../lib/gr_commons/jupyter_support.rb', __dir__)
+require_relative '../lib/gr_commons/jupyter_support'
 
 class JupyterSupportTest < Test::Unit::TestCase
   def setup
@@ -37,6 +35,12 @@ class JupyterSupportTest < Test::Unit::TestCase
   def test_extending_configures_svg_output
     assert_equal 'svg', ENV.fetch('GKS_WSTYPE')
     assert_match(%r{/plot-}, ENV.fetch('GKS_FILEPATH'))
+  end
+
+  def test_show_without_a_plot
+    assert_nil @host.show(false)
+    assert_nil @host.show
+    assert_empty IRuby.displays
   end
 
   def test_image_formats

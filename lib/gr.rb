@@ -72,7 +72,7 @@ module GR
   extend GRCommons::GRCommonUtils
 
   # Support for Jupyter Notebook / Lab.
-  extend GRCommons::JupyterSupport
+  extend GRCommons::JupyterSupport if defined?(IRuby) && IRuby.respond_to?(:display)
 
   # `double` is the default type in GR.
   # A Ruby array or NArray passed to GR method is automatically converted to

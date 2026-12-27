@@ -1,54 +1,54 @@
 # frozen_string_literal: true
 
 module GRCommons
-  # Jupyter Notebook and Jpyter Lab.
+  # Jupyter Notebook and JupyterLab output.
   module JupyterSupport
-    if defined?(IRuby) && IRuby.respond_to?(:display)
+    # Sets the environment variable when the module is extended.
+    def self.extended(_obj)
+      require 'tmpdir'
+      ENV['GKS_WSTYPE'] = 'svg'
+      ENV['GKS_FILEPATH'] = Dir::Tmpname.create('plot-') {}
+    end
 
-      # Sets the environment variable when the module is extended.
-      def self.extended(_obj)
-        require 'tmpdir'
-        ENV['GKS_WSTYPE'] = 'svg'
-        ENV['GKS_FILEPATH'] = Dir::Tmpname.create('plot-') {}
-      end
+    # Display your plot in Jupyter Notebook / Lab
+    def show(display = true)
+      emergencyclosegks
+      sleep 0.5
+      type = ENV['GKS_WSTYPE']
+      extension, mime = case type
+                        when 'svg' then ['svg', 'image/svg+xml']
+                        when 'png', '322', '140' then ['png', 'image/png']
+                        when 'jpg', '321', '144' then ['jpg', 'image/jpeg']
+                        when 'gif', '130' then ['gif', 'image/gif']
+                        when 'webm', 'ogg', 'mp4', 'mov' then [type, nil]
+                        end
+      filename = ENV['GKS_FILEPATH']
+      return unless extension && filename
 
-      # Display your plot in Jupyter Notebook / Lab
-      def show(display = true)
-        emergencyclosegks
-        sleep 0.5
-        type = ENV['GKS_WSTYPE']
-        case type
-        when 'svg'
-          data = File.read("#{ENV['GKS_FILEPATH']}.svg")
-          IRuby.display(data, mime: 'image/svg+xml') if display
-        when 'png', '322', '140'
-          data = File.read("#{ENV['GKS_FILEPATH']}.png")
-          IRuby.display(data, mime: 'image/png') if display
-        when 'jpg', '321', '144'
-          data = File.read("#{ENV['GKS_FILEPATH']}.jpg")
-          IRuby.display(data, mime: 'image/jpeg') if display
-        when 'gif', '130'
-          data = File.read("#{ENV['GKS_FILEPATH']}.gif")
-          IRuby.display(data, mime: 'image/gif') if display
-        when 'webm', 'ogg', 'mp4', 'mov'
-          require 'base64'
-          mimespec = if type == 'mov'
-                       'movie/quicktime'
-                     else
-                       "video/#{type}"
-                     end
-          data = File.binread("#{ENV['GKS_FILEPATH']}.#{type}")
-          if display
-            IRuby.display(
-              "<video autoplay controls><source type=\"#{mimespec}\" " \
-              "src=\"data:#{mimespec};base64,#{Base64.encode64(data)}\">" \
-              '</video>',
-              mime: 'text/html'
-            )
-          end
+      path = "#{filename}.#{extension}"
+      return unless File.file?(path)
+
+      if mime
+        data = File.read(path)
+        IRuby.display(data, mime: mime) if display
+      else
+        require 'base64'
+        mimespec = if type == 'mov'
+                     'movie/quicktime'
+                   else
+                     "video/#{type}"
+                   end
+        data = File.binread(path)
+        if display
+          IRuby.display(
+            "<video autoplay controls><source type=\"#{mimespec}\" " \
+            "src=\"data:#{mimespec};base64,#{Base64.encode64(data)}\">" \
+            '</video>',
+            mime: 'text/html'
+          )
         end
-        data unless display
       end
+      data unless display
     end
   end
 end
