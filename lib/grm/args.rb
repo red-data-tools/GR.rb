@@ -57,9 +57,8 @@ module GRM
       key = key.to_s if key.is_a?(Symbol)
 
       if defined?(Numo::NArray) && value.is_a?(Numo::NArray)
-        unless (1..2).cover?(value.ndim)
-          raise ArgumentError, "Numo::NArray with dimension > 2 is not supported for key '#{key}'"
-        end
+        raise ArgumentError, "Numo::NArray with dimension > 2 is not supported for key '#{key}'" unless (1..2).cover?(value.ndim)
+
         value = value.to_a
       end
 
@@ -161,7 +160,7 @@ module GRM
 
     # GRM selects the integer format for theta by the presence of bin_counts.
     def push_bin_counts(value)
-      if value == false || value == 0
+      if [false, 0].include?(value)
         GRM.args_remove(@args, 'bin_counts')
         write_numeric_array('theta', @theta_values) if @theta_values
         return 1
@@ -277,9 +276,7 @@ module GRM
     end
 
     def write_numeric_array(key, values)
-      if COLOR_KEYS.include?(key) && values.size != 3
-        raise ArgumentError, "Expected an RGB triplet for key '#{key}'"
-      end
+      raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key) && values.size != 3
 
       if double_array?(key, values)
         push_buffer(key, 'nD', values.size, values.pack('d*'))

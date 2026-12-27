@@ -480,8 +480,8 @@ paths = [
 
 def getcolorind(rgbmask)
   r = ((rgbmask >> 16) & 0xff) / 255.0
-  g = ((rgbmask >>  8) & 0xff) / 255.0
-  b = ((rgbmask >>  0) & 0xff) / 255.0
+  g = ((rgbmask >> 8) & 0xff) / 255.0
+  b = ((rgbmask >> 0) & 0xff) / 255.0
   GR.inqcolorfromrgb(r, g, b)
 end
 

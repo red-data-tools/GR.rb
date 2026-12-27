@@ -201,7 +201,7 @@ module GRCommons
       include Fiddley::Utils
 
       def initialize(type, num = 1)
-        @pointer_array = type == :string || type == :pointer
+        @pointer_array = %i[string pointer].include?(type)
         if num.is_a?(Fiddle::Pointer)
           @ptr = num
           @size = @ptr.size

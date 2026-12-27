@@ -18,8 +18,8 @@ y = [y0]
 θ = 0.007
 
 n.times do |i|
-  x <<  (sin(a * y[i]) + c * cos(a * x[i])) * cos(θ)
-  y <<  (sin(b * x[i]) + d * cos(b * y[i])) * cos(θ)
+  x << (sin(a * y[i]) + c * cos(a * x[i])) * cos(θ)
+  y << (sin(b * x[i]) + d * cos(b * y[i])) * cos(θ)
   θ += dθ
 end
 
