@@ -58,6 +58,18 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal values, Utils.str2array(:size_t, bytes)
   end
 
+  def test_pointer_array
+    pointer = Fiddle::Pointer['target']
+    bytes = Utils.array2str(:pointer, [pointer, nil])
+    assert_equal [pointer.to_i, 0], bytes.unpack('J*')
+    assert_same pointer, Utils.str2array(:pointer, bytes).first
+
+    target, null = Utils.str2array(:pointer, [pointer.to_i, 0].pack('J*'))
+    assert_kind_of Fiddle::Pointer, target
+    assert_equal pointer.to_i, target.to_i
+    assert_true null.null?
+  end
+
   def test_signed_integer_accessors
     { 8 => [-2, 3], 16 => [-200, 300], 32 => [-20_000, 30_000],
       64 => [-2_000_000_000, 3_000_000_000] }.each do |bits, values|

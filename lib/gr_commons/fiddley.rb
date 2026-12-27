@@ -86,8 +86,14 @@ module GRCommons
           str.unpack('f*')
         when :double
           str.unpack('d*')
-        when :string, :pointer
+        when :string
           str.unpack('p*')
+        when :pointer
+          pointers = str.instance_variable_get(:@fiddley_pointers) || []
+          str.unpack('J*').map.with_index do |address, index|
+            pointer = pointers[index]
+            pointer&.to_i == address ? pointer : Fiddle::Pointer.new(address)
+          end
         else
           raise "unknown type #{type}"
         end
@@ -130,8 +136,20 @@ module GRCommons
           arr.pack('f*')
         when :double
           arr.pack('d*')
-        when :string, :pointer
+        when :string
           arr.pack('p*')
+        when :pointer
+          pointers = arr.map do |value|
+            case value
+            when Fiddle::Pointer then value
+            when nil then Fiddle::NULL
+            else Fiddle::Pointer[value]
+            end
+          end
+          bytes = pointers.map(&:to_i).pack('J*')
+          # Keep the pointers and their backing memory alive while the buffer is in use.
+          bytes.instance_variable_set(:@fiddley_pointers, pointers)
+          bytes
         else
           raise "unknown type #{type}"
         end
