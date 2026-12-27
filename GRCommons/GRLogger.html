@@ -235,17 +235,17 @@ It will inspects the GR function call of the FFI module</p>
       <pre class="lines">
 
 
-52
 53
 54
-55</pre>
+55
+56</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_logger.rb', line 52</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_logger.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_out'>out</span> <span class='op'>=</span> <span class='gvar'>$stderr</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_out'>out</span><span class='comma'>,</span> <span class='label'>level:</span> <span class='symbol'>:info</span><span class='rparen'>)</span>
-  <span class='cvar'>@@logger</span> <span class='op'>||=</span> <span class='kw'>self</span>
+  <span class='cvar'>@@logger</span> <span class='op'>=</span> <span class='kw'>self</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -283,12 +283,12 @@ It will inspects the GR function call of the FFI module</p>
       <pre class="lines">
 
 
-48
 49
-50</pre>
+50
+51</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_logger.rb', line 48</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_logger.rb', line 49</span>
 
 <span class='kw'>def</span> <span class='kw'>self</span><span class='period'>.</span><span class='id identifier rubyid_logger'>logger</span>
   <span class='cvar'>@@logger</span> <span class='op'>||=</span> <span class='const'><span class='object_link'><a href="../GRCommons.html" title="GRCommons (module)">GRCommons</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="" title="GRCommons::GRLogger (class)">GRLogger</a></span></span><span class='period'>.</span><span class='id identifier rubyid_new'><span class='object_link'><a href="#initialize-instance_method" title="GRCommons::GRLogger#initialize (method)">new</a></span></span>
@@ -303,7 +303,7 @@ It will inspects the GR function call of the FFI module</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 16:10:17 2026 by
+  Generated on Sun Dec 27 16:20:26 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
