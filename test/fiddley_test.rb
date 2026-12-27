@@ -121,6 +121,22 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal 'wor', pointer.get_string(0, 3)
   end
 
+  def test_write_bytes_invalid_source_range
+    pointer = MemoryPointer.new(:char, 8)
+    pointer.write_bytes('........')
+    assert_raise(RangeError) { pointer.put_bytes(0, 'abc', -1, 1) }
+    assert_raise(RangeError) { pointer.write_bytes('abc', 2, 2) }
+    assert_equal '........', pointer.read_bytes(8)
+  end
+
+  def test_write_string_invalid_length
+    pointer = MemoryPointer.new(:char, 8)
+    assert_raise(RangeError) { pointer.write_string('abc', 4) }
+    assert_raise(RangeError) { pointer.write_string_length('abc', 4) }
+    assert_raise(IndexError) { pointer.write_string('abc', -1) }
+    assert_raise(IndexError) { pointer.write_string_length('abc', -1) }
+  end
+
   def test_write_bytes_with_multibyte_string
     pointer = MemoryPointer.new(:char)
     pointer.write_bytes('éxy', 2, 1)

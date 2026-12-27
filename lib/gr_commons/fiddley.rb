@@ -372,10 +372,10 @@ module GRCommons
 
       def put_bytes(offset, str, idx = 0, len = nil)
         len ||= str.bytesize - idx
-        bytes = str.byteslice(idx, len)
-        raise IndexError, 'string byte range out of bounds' unless bytes && bytes.bytesize == len
+        raise IndexError, 'negative byte length' if len.negative?
+        raise RangeError, 'string byte range out of bounds' if idx.negative? || idx + len > str.bytesize
 
-        @ptr[offset, len] = bytes
+        @ptr[offset, len] = str.byteslice(idx, len)
       end
 
       def write_bytes(str, idx = 0, len = nil)
@@ -399,11 +399,11 @@ module GRCommons
       end
 
       def write_string(str, len = nil)
-        write_bytes(len ? str.byteslice(0, len) : str)
+        write_bytes(str, 0, len)
       end
 
       def write_string_length(str, len)
-        write_bytes(str.byteslice(0, len))
+        write_bytes(str, 0, len)
       end
 
       def get_string(offset, len = nil)
