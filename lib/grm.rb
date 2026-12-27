@@ -58,6 +58,7 @@ module GRM
       marker_type r r_lim r_range spin_x spin_y spin_z subplot theta_data_lim theta_lim theta_range
       u v viewport weights x x_lim x_range y y_lim y_range z z_lim z_range
     ].freeze
+    COLOR_KEYS = %w[background_color bar_color border_color edge_color foreground_color line_color marker_color].freeze
     INTEGER_KEYS = %w[
       adjust_x_lim adjust_y_lim adjust_z_lim algorithm angle_ticks append_plots clear
       clip_negative col col_span colormap consecutive_colorbars downwards_cap_color draw_edges error_bar_color
@@ -140,7 +141,7 @@ module GRM
         return GRM.args_push(@args, key, 'd', :double, value.to_f)
       end
 
-      if value.is_a?(Integer) || INTEGER_KEYS.include?(key)
+      if value.is_a?(Integer) || INTEGER_KEYS.include?(key) || COLOR_KEYS.include?(key)
         GRM.args_push(@args, key, 'i', :int, checked_integer(key, value))
       else
         GRM.args_push(@args, key, 'd', :double, value)
@@ -167,6 +168,7 @@ module GRM
         push_numbers(key, values)
       when String
         raise ArgumentError, "Expected strings for key '#{key}'" unless values.all?(String)
+        raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key)
 
         @references.concat(values)
         push_buffer(key, 'nS', values.size, values.map { |v| Fiddle::Pointer[v].to_i }.pack('J*'))
@@ -201,6 +203,10 @@ module GRM
     end
 
     def push_numbers(key, values)
+      if COLOR_KEYS.include?(key) && values.size != 3
+        raise ArgumentError, "Expected an RGB triplet for key '#{key}'"
+      end
+
       if double_array?(key, values)
         push_buffer(key, 'nD', values.size, values.pack('d*'))
       else
@@ -210,7 +216,7 @@ module GRM
 
     def double_array?(key, values)
       return false if INTEGER_ARRAY_KEYS.include?(key)
-      return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key)
+      return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key) || COLOR_KEYS.include?(key)
 
       !values.all?(Integer)
     end

@@ -129,10 +129,21 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [-1.0, 2.0], read_double_array(args, 'v', 2)
     end
 
+    def test_color_index_and_rgb
+      args = GRM::Args.new(line_color: 2, marker_color: [1, 0, 0], border_color: [0, 1, 0])
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'line_color', 'i', :voidp, output)
+        assert_equal 2, output[0, output.size].unpack1('i')
+      end
+      assert_equal [1.0, 0.0, 0.0], read_double_array(args, 'marker_color', 3)
+      assert_equal [0.0, 1.0, 0.0], read_double_array(args, 'border_color', 3)
+    end
+
     def test_invalid_array_elements
       assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
       assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }
       assert_raise(ArgumentError) { GRM::Args.new(labels: ['a', 2]) }
+      assert_raise(ArgumentError) { GRM::Args.new(line_color: [1, 0]) }
     end
 
     def test_integer_arguments
