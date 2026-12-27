@@ -139,6 +139,24 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [0.0, 1.0, 0.0], read_double_array(args, 'border_color', 3)
     end
 
+    def test_image_data_and_color_indices
+      args = GRM::Args.new(c: [[1, 2], [3, 4]], kind: 'imshow')
+      assert_equal [1.0, 2.0, 3.0, 4.0], read_double_array(args, 'c', 4)
+      assert_equal [2, 2], read_integer_array(args, 'c_dims', 2)
+
+      args = GRM::Args.new(kind: 'barplot', c: [2, 3])
+      assert_equal [2, 3], read_integer_array(args, 'c', 2)
+    end
+
+    def test_series_color_data_follows_plot_kind
+      scatter = GRM::Args.new(c: [2, 3])
+      bars = GRM::Args.new(c: [4, 5])
+      args = GRM::Args.new(series: [scatter, bars])
+      args.push(:kind, %w[scatter barplot])
+      assert_equal [2.0, 3.0], read_double_array(scatter, 'c', 2)
+      assert_equal [4, 5], read_integer_array(bars, 'c', 2)
+    end
+
     def test_invalid_array_elements
       assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
       assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }

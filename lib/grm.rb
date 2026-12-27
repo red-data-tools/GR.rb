@@ -87,6 +87,9 @@ module GRM
       @args = GRM.args_new
       @args.free = FFI['grm_args_delete']
       @references = []
+      # Resolve the series format before packing c, regardless of keyword order.
+      @kind = (args[:kind] || args['kind'])&.dup
+      @series_kind = args[:series_kind] || args['series_kind']
       args.each do |key, value|
         push(key, value)
       end
@@ -104,6 +107,11 @@ module GRM
 
       case value
       when String
+        self.plot_kind = value.dup if key == 'kind'
+        if key == 'series_kind' && @series_kind != value
+          @series_kind = value.dup
+          push_numbers('c', @integer_c) if @integer_c
+        end
         GRM.args_push(@args, key, 's', :const_string, value)
       when Integer, Float
         push_number(key, value)
@@ -113,6 +121,7 @@ module GRM
         push_array(key, value)
       when Args, Hash
         child = value.is_a?(Args) ? value : Args.new(**value)
+        attach_series([child]) if key == 'series'
         @references << child
         GRM.args_push(@args, key, 'a', :voidp, child.address)
         child.to_gr.free = nil
@@ -123,6 +132,10 @@ module GRM
 
     def clear
       GRM.args_clear(@args)
+      @kind = nil
+      @series_kind = nil
+      @series = nil
+      @integer_c = nil
       @references.clear
     end
 
@@ -134,9 +147,27 @@ module GRM
       @args
     end
 
+    protected
+
+    # A series may already contain c when the parent plot supplies its kind.
+    def plot_kind=(kind)
+      return if @kind == kind
+
+      @kind = kind
+      push_numbers('c', @integer_c) if @integer_c
+      attach_series(@series) if @series
+    end
+
     private
 
+    def attach_series(series)
+      @series = series
+      kinds = Array(@kind)
+      series.each_with_index { |child, i| child.plot_kind = kinds[i] || kinds.first }
+    end
+
     def push_number(key, value)
+      @integer_c = nil if key == 'c'
       if DOUBLE_KEYS.include?(key)
         return GRM.args_push(@args, key, 'd', :double, value.to_f)
       end
@@ -165,11 +196,16 @@ module GRM
         push_matrix(key, values)
       when Integer, Float
         validate_numbers(key, values)
-        push_numbers(key, values)
+        result = push_numbers(key, values)
+        if key == 'c'
+          @integer_c = values.all?(Integer) ? values.dup : nil
+        end
+        result
       when String
         raise ArgumentError, "Expected strings for key '#{key}'" unless values.all?(String)
         raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key)
 
+        self.plot_kind = values.dup if key == 'kind'
         @references.concat(values)
         push_buffer(key, 'nS', values.size, values.map { |v| Fiddle::Pointer[v].to_i }.pack('J*'))
       when Args, Hash
@@ -178,6 +214,7 @@ module GRM
         end
 
         children = values.map { |v| v.is_a?(Args) ? v : Args.new(**v) }
+        attach_series(children) if key == 'series'
         @references.concat(children)
         push_buffer(key, 'nA', children.size, children.map(&:address).pack('J*'))
         children.each { |child| child.to_gr.free = nil }
@@ -217,6 +254,12 @@ module GRM
     def double_array?(key, values)
       return false if INTEGER_ARRAY_KEYS.include?(key)
       return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key) || COLOR_KEYS.include?(key)
+
+      # Bar and pie charts also accept integer color indices in c.
+      if key == 'c'
+        kind = @series_kind || Array(@kind).first
+        return true if %w[imshow isosurface volume scatter scatter3].include?(kind)
+      end
 
       !values.all?(Integer)
     end
