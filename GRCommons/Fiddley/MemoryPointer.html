@@ -253,7 +253,7 @@
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#put_bytes-instance_method" title="#put_bytes (instance method)">#<strong>put_bytes</strong>(offset, str, idx = 0, len = str.bytesize - idx)  &#x21d2; Object </a>
+      <a href="#put_bytes-instance_method" title="#put_bytes (instance method)">#<strong>put_bytes</strong>(offset, str, idx = 0, len = nil)  &#x21d2; Object </a>
     
 
     
@@ -616,12 +616,12 @@
       <pre class="lines">
 
 
-364
-365
-366</pre>
+367
+368
+369</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 364</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 367</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_bytes'>get_bytes</span><span class='lparen'>(</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
   <span class='ivar'>@ptr</span><span class='lbracket'>[</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span>
@@ -646,12 +646,12 @@
       <pre class="lines">
 
 
-384
-385
-386</pre>
+387
+388
+389</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 384</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 387</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_get_string'>get_string</span><span class='lparen'>(</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='ivar'>@ptr</span><span class='lbracket'>[</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>||</span> <span class='ivar'>@size</span> <span class='op'>-</span> <span class='id identifier rubyid_offset'>offset</span><span class='rbracket'>]</span>
@@ -664,13 +664,35 @@
       <div class="method_details ">
   <h3 class="signature " id="put_bytes-instance_method">
   
-    #<strong>put_bytes</strong>(offset, str, idx = 0, len = str.bytesize - idx)  &#x21d2; <tt>Object</tt> 
+    #<strong>put_bytes</strong>(offset, str, idx = 0, len = nil)  &#x21d2; <tt>Object</tt> 
   
 
   
 
   
-</h3><table class="source_code">
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>IndexError</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
@@ -679,14 +701,20 @@
 355
 356
 357
-358</pre>
+358
+359
+360
+361</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 355</span>
 
-<span class='kw'>def</span> <span class='id identifier rubyid_put_bytes'>put_bytes</span><span class='lparen'>(</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_idx'>idx</span> <span class='op'>=</span> <span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_bytesize'>bytesize</span> <span class='op'>-</span> <span class='id identifier rubyid_idx'>idx</span><span class='rparen'>)</span>
+<span class='kw'>def</span> <span class='id identifier rubyid_put_bytes'>put_bytes</span><span class='lparen'>(</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_idx'>idx</span> <span class='op'>=</span> <span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_len'>len</span> <span class='op'>||=</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_bytesize'>bytesize</span> <span class='op'>-</span> <span class='id identifier rubyid_idx'>idx</span>
-  <span class='ivar'>@ptr</span><span class='lbracket'>[</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_str'>str</span><span class='lbracket'>[</span><span class='id identifier rubyid_idx'>idx</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span>
+  <span class='id identifier rubyid_bytes'>bytes</span> <span class='op'>=</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_byteslice'>byteslice</span><span class='lparen'>(</span><span class='id identifier rubyid_idx'>idx</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>IndexError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>string byte range out of bounds</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_bytes'>bytes</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_bytes'>bytes</span><span class='period'>.</span><span class='id identifier rubyid_bytesize'>bytesize</span> <span class='op'>==</span> <span class='id identifier rubyid_len'>len</span>
+
+  <span class='ivar'>@ptr</span><span class='lbracket'>[</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_bytes'>bytes</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -708,12 +736,12 @@
       <pre class="lines">
 
 
-372
-373
-374</pre>
+375
+376
+377</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 372</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 375</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_put_string'>put_string</span><span class='lparen'>(</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
   <span class='ivar'>@ptr</span><span class='lbracket'>[</span><span class='id identifier rubyid_offset'>offset</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_bytesize'>bytesize</span><span class='rbracket'>]</span> <span class='op'>=</span> <span class='id identifier rubyid_str'>str</span>
@@ -738,12 +766,12 @@
       <pre class="lines">
 
 
-368
-369
-370</pre>
+371
+372
+373</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 368</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 371</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_bytes'>read_bytes</span><span class='lparen'>(</span><span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_get_bytes'>get_bytes</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
@@ -778,12 +806,12 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
       <pre class="lines">
 
 
-394
-395
-396</pre>
+397
+398
+399</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 394</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 397</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_pointer'>read_pointer</span>
   <span class='id identifier rubyid_to_ptr'>to_ptr</span><span class='period'>.</span><span class='id identifier rubyid_ptr'>ptr</span>
@@ -808,12 +836,12 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
       <pre class="lines">
 
 
-388
-389
-390</pre>
+391
+392
+393</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 388</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 391</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_string'>read_string</span><span class='lparen'>(</span><span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_get_string'>get_string</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
@@ -868,12 +896,12 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
       <pre class="lines">
 
 
-360
-361
-362</pre>
+363
+364
+365</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 360</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 363</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_write_bytes'>write_bytes</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_idx'>idx</span> <span class='op'>=</span> <span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_put_bytes'>put_bytes</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_idx'>idx</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
@@ -898,15 +926,15 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
       <pre class="lines">
 
 
-376
-377
-378</pre>
+379
+380
+381</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 376</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 379</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_write_string'>write_string</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_put_string'>put_string</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>?</span> <span class='id identifier rubyid_str'>str</span><span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span> <span class='op'>:</span> <span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_put_string'>put_string</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span> <span class='op'>?</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_byteslice'>byteslice</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span> <span class='op'>:</span> <span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -928,15 +956,15 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
       <pre class="lines">
 
 
-380
-381
-382</pre>
+383
+384
+385</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 380</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 383</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_write_string_length'>write_string_length</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span>
-  <span class='id identifier rubyid_put_string'>put_string</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='lbracket'>[</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rbracket'>]</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_put_string'>put_string</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_str'>str</span><span class='period'>.</span><span class='id identifier rubyid_byteslice'>byteslice</span><span class='lparen'>(</span><span class='int'>0</span><span class='comma'>,</span> <span class='id identifier rubyid_len'>len</span><span class='rparen'>)</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -948,7 +976,7 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 15:23:39 2026 by
+  Generated on Sun Dec 27 15:28:57 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
