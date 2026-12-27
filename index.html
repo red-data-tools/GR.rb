@@ -6,7 +6,7 @@
 <title>
   File: README
   
-    &mdash; Documentation by YARD 0.9.45
+    &mdash; Documentation by YARD 0.9.49
   
 </title>
 
@@ -172,6 +172,10 @@ If you want to use GR.rb non-interactively, eg., as part of a static site build,
 <p>Download the <a href="https://github.com/sciapp/gr/releases">latest release</a> and place it where you want. Then set environment variable <code>GRDIR</code>.</p>
 <pre class="code sh"><code class="sh">export GRDIR=&quot;your/path/to/gr&quot;
 </code></pre>
+<p>When using GR 0.73.30, update GRM plot arguments from <code>line_color_ind</code>,
+<code>marker_color_ind</code>, and <code>border_color_ind</code> to <code>line_color</code>, <code>marker_color</code>,
+and <code>border_color</code>. The new keys accept either an integer color index or an RGB
+triplet of floats. See the <a href="https://github.com/sciapp/gr/commit/bded302b4e5fa74cc0d7ddbfa8cc923ce8bab4d6">GRM color argument change</a>.</p>
 <p>macOS : See <a href="https://support.apple.com/en-us/HT202491">&quot;How to open apps from un-notarized or unidentified developers&quot;</a> in the Apple documentation.</p>
 <h3 id="Using_package_managers">Using package managers</h3>
 <p>The third party GR packages for Mac, Linux and Windows are available for advanced users. However, these packages are provided by OSS volunteers and may not be the latest version or support some features (such as video output). If you find any problem, please report the issue <a href="https://github.com/red-data-tools/GR.rb/issues">here</a>.</p>
@@ -210,9 +214,9 @@ If so, please feel free to contact us.
 <p>We would like to thank Josef Heinen, the creator of <a href="https://github.com/sciapp/gr">GR</a> and <a href="https://github.com/jheinen/GR.jl">GR.jl</a>, Florian Rhiem, the creator of <a href="https://github.com/sciapp/python-gr">python-gr</a>, and all <a href="https://github.com/sciapp/gr">GR</a> developers.</p></div></div>
 
       <div id="footer">
-  Generated on Tue Sep 22 13:20:04 2026 by
+  Generated on Sun Dec 27 14:58:44 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
-  0.9.45 (ruby-4.0.7).
+  0.9.49 (ruby-4.1.0).
 </div>
 
     </div>
