@@ -125,6 +125,25 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal 'ê..'.b, pointer.read_bytes(4)
   end
 
+  def test_read_string_stops_at_null
+    pointer = MemoryPointer.new(:char, 8)
+    pointer.write_bytes("abc\0tail")
+    assert_equal 'abc', pointer.read_string
+    assert_equal 'bc', pointer.get_string(1, 4)
+    assert_equal "abc\0t", pointer.read_string(5)
+  end
+
+  def test_put_string_writes_null
+    pointer = MemoryPointer.new(:char, 8)
+    pointer.write_bytes('........')
+    pointer.put_string(1, 'abc')
+    assert_equal ".abc\0...", pointer.read_bytes(8)
+    assert_raise(IndexError) { pointer.put_string(5, 'abc') }
+
+    pointer.write_string('x')
+    assert_equal "xabc\0...", pointer.read_bytes(8)
+  end
+
   def test_pointer_wrapping
     raw = Fiddle::Pointer.malloc(4, Fiddle::RUBY_FREE)
     pointer = MemoryPointer.new(:char, raw)

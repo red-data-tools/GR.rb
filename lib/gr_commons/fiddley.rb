@@ -373,23 +373,27 @@ module GRCommons
       end
 
       def put_string(offset, str)
-        @ptr[offset, str.bytesize] = str
+        bytes = str.b + "\0"
+        raise IndexError, 'string does not fit in pointer' if offset.negative? || offset + bytes.bytesize > @size
+
+        @ptr[offset, bytes.bytesize] = bytes
+        str
       end
 
       def write_string(str, len = nil)
-        put_string(0, len ? str.byteslice(0, len) : str)
+        write_bytes(len ? str.byteslice(0, len) : str)
       end
 
       def write_string_length(str, len)
-        put_string(0, str.byteslice(0, len))
+        write_bytes(str.byteslice(0, len))
       end
 
       def get_string(offset, len = nil)
-        @ptr[offset, len || @size - offset]
+        get_bytes(offset, len || @size - offset).partition("\0").first
       end
 
       def read_string(len = nil)
-        get_string(0, len)
+        len ? read_bytes(len) : get_string(0)
       end
 
       # added
