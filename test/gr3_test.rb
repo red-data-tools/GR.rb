@@ -111,6 +111,28 @@ class GR3Test < Test::Unit::TestCase
     GR3.deletemesh(mesh) if mesh
   end
 
+  def test_nocopy_mesh_with_ruby_buffers
+    mesh = GR3.createmesh_nocopy(3, triangle_vertices, triangle_normals, triangle_colors)
+    assert_kind_of Integer, mesh
+  ensure
+    GR3.deletemesh(mesh) if mesh
+  end
+
+  def test_nocopy_indexed_mesh_with_ruby_buffers
+    mesh = GR3.createindexedmesh_nocopy(
+      3, triangle_vertices, triangle_normals, triangle_colors, 3, Numo::Int32[0, 1, 2]
+    )
+    assert_kind_of Integer, mesh
+  ensure
+    GR3.deletemesh(mesh) if mesh
+  end
+
+  def test_nocopy_mesh_rejects_mixed_buffer_ownership
+    assert_raise(ArgumentError) do
+      GR3.createmesh_nocopy(3, Fiddle::NULL, triangle_normals, triangle_colors)
+    end
+  end
+
   def test_surface_mesh_lifecycle
     mesh = GR3.createsurfacemesh(2, 2, [0, 1], [0, 1], [0, 1, 1, 0])
     assert_kind_of Integer, mesh

@@ -214,8 +214,15 @@ module GR3
 
     # This function creates a mesh from vertex position, normal and color data.
     #
+    # Pass only native buffers that GR3 can free to transfer ownership.
+    # When all inputs are Ruby buffers, GR3 copies the data.
+    #
     # @return [Integer]
     def createmesh_nocopy(n, vertices, normals, colors)
+      if ruby_mesh_buffers?(vertices, normals, colors)
+        return createmesh(n, vertices, normals, colors)
+      end
+
       inquiry_int do |mesh|
         super(mesh, n, vertices, normals, colors)
       end
@@ -240,8 +247,15 @@ module GR3
 
     # This function creates a mesh from vertex position, normal and color data.
     #
+    # Pass only native buffers that GR3 can free to transfer ownership.
+    # When all inputs are Ruby buffers, GR3 copies the data.
+    #
     # @return [Integer]
     def createindexedmesh_nocopy(num_vertices, vertices, normals, colors, num_indices, indices)
+      if ruby_mesh_buffers?(vertices, normals, colors, indices)
+        return createindexedmesh(num_vertices, vertices, normals, colors, num_indices, indices)
+      end
+
       inquiry_int do |mesh|
         super(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
       end
@@ -841,6 +855,15 @@ module GR3
     end
 
     private
+
+    # GR3 frees the buffers passed to its no-copy functions.
+    def ruby_mesh_buffers?(*buffers)
+      ruby_owned = buffers.count { |buffer| buffer.is_a?(Array) || buffer.is_a?(String) || narray?(buffer) }
+      return false if ruby_owned.zero?
+      return true if ruby_owned == buffers.size
+
+      raise ArgumentError, 'Cannot mix Ruby buffers and native pointers when creating a mesh without copying'
+    end
 
     def _preprocess_createslicemesh(grid, step, offset)
       # TODO: raise error when grid is not narray
