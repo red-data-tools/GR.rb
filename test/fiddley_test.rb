@@ -77,6 +77,16 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal values, Utils.str2array(:string, pointer.read_bytes(pointer.size))
   end
 
+  def test_read_array_of_string
+    first = Fiddle::Pointer['one']
+    last = Fiddle::Pointer['two']
+    pointer = MemoryPointer.new(:string, 3)
+    pointer.write_bytes([first.to_i, 0, last.to_i].pack('J*'))
+    assert_equal ['one'], pointer.read_array_of_string
+    assert_equal ['one', nil, 'two'], pointer.read_array_of_string(3)
+    assert_raise(IndexError) { pointer.read_array_of_string(4) }
+  end
+
   def test_pointer_array_in_memory
     target = Fiddle::Pointer['target']
     pointer = MemoryPointer.new(:pointer)

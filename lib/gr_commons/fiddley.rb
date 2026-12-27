@@ -419,6 +419,14 @@ module GRCommons
         len ? read_bytes(len) : get_string(0)
       end
 
+      # Each non-NULL entry must point to a live, NUL-terminated C string.
+      def read_array_of_string(num = nil)
+        len = num ? num * Fiddle::SIZEOF_VOIDP : @size
+        pointers = str2array(:pointer, read_bytes(len))
+        pointers = pointers.take_while { |ptr| !ptr.null? } unless num
+        pointers.map { |ptr| ptr.null? ? nil : ptr.to_s }
+      end
+
       # added
       # NOTE: Return Fiddle::Pointer. Not MemoryPointer.
       def read_pointer
