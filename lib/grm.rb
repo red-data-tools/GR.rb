@@ -67,25 +67,11 @@ module GRM
     def push(key, value)
       key = key.to_s if key.is_a?(Symbol)
 
-      # Support Numo::NArray transparently when available
       if defined?(Numo::NArray) && value.is_a?(Numo::NArray)
-        shape = value.shape
-        case shape.length
-        when 1
-          # 1D NArray: delegate to existing Array handling
-          return push(key, value.to_a)
-        when 2
-          # 2D NArray: convert to nested Array and reuse 2D Array path
-          rows, cols = shape
-          nested = Array.new(rows) do |r|
-            Array.new(cols) do |c|
-              value[r, c]
-            end
-          end
-          return push(key, nested)
-        else
+        unless (1..2).cover?(value.ndim)
           raise ArgumentError, "Numo::NArray with dimension > 2 is not supported for key '#{key}'"
         end
+        value = value.to_a
       end
 
       case value
@@ -97,82 +83,15 @@ module GRM
         GRM.args_push(@args, key, 'd', :double, value)
       when TrueClass, FalseClass
         GRM.args_push(@args, key, 'i', :int, value ? 1 : 0)
-      when Args
-        @references << value
-        GRM.args_push(@args, key, 'a', :voidp, value.address)
-        value.to_gr.free = nil
       when Array
-        raise ArgumentError, "Array value for key '#{key}' cannot be empty" if value.empty?
-
-        # Handle 2D Array (Matrix): flatten and add dimensions
-        if value[0].is_a?(Array)
-          rows = value.size
-          cols = value[0].size
-          # Validate that all rows have the same length
-          unless value.all? { |row| row.size == cols }
-            raise ArgumentError, "All rows in 2D array for key '#{key}' must have the same length"
-          end
-
-          # Flatten in row-major order
-          flattened = value.flatten
-
-          push(key, flattened)
-          # GRM expects dims in [width, height] order (columns, rows)
-          push("#{key}_dims", [cols, rows])
-          return
-        end
-
-        case value[0]
-        when String
-          addresses = value.collect { |v| Fiddle::Pointer[v].to_i }
-          @references.concat(value)
-          packed = addresses.pack('J*')
-          @references << packed
-          GRM.args_push(@args, key, 'nS',
-                        :int, value.size,
-                        :voidp, packed)
-        when Integer, Float
-          if value.all? { |v| v.is_a?(Integer) }
-            packed = value.pack('i*')
-            @references << packed
-            GRM.args_push(@args, key, 'nI',
-                          :int, value.size,
-                          :voidp, packed)
-            return
-          end
-
-          packed = value.map(&:to_f).pack('d*')
-          @references << packed
-          GRM.args_push(@args, key, 'nD',
-                        :int, value.size,
-                        :voidp, packed)
-        when Args
-          @references.concat(value)
-          packed = value.collect(&:address).pack('J*')
-          @references << packed
-          GRM.args_push(@args, key, 'nA',
-                        :int, value.size,
-                        :voidp, packed)
-          value.each do |v|
-            v.to_gr.free = nil
-          end
-        else
-          vs = value.collect { |v| Args.new(**v) }
-          @references.concat(vs)
-          packed = vs.collect(&:address).pack('J*')
-          @references << packed
-          GRM.args_push(@args, key, 'nA',
-                        :int, value.size,
-                        :voidp, packed)
-          vs.each do |v|
-            v.to_gr.free = nil
-          end
-        end
+        push_array(key, value)
+      when Args, Hash
+        child = value.is_a?(Args) ? value : Args.new(**value)
+        @references << child
+        GRM.args_push(@args, key, 'a', :voidp, child.address)
+        child.to_gr.free = nil
       else
-        v = Args.new(**value)
-        @references << v
-        GRM.args_push(@args, key, 'a', :voidp, v.address)
-        v.to_gr.free = nil
+        raise TypeError, "Unsupported value for key '#{key}': #{value.class}"
       end
     end
 
@@ -187,6 +106,65 @@ module GRM
 
     def to_gr
       @args
+    end
+
+    private
+
+    def push_array(key, values)
+      raise ArgumentError, "Array value for key '#{key}' cannot be empty" if values.empty?
+
+      case values.first
+      when Array
+        push_matrix(key, values)
+      when Integer, Float
+        validate_numbers(key, values)
+        push_numbers(key, values)
+      when String
+        raise ArgumentError, "Expected strings for key '#{key}'" unless values.all?(String)
+
+        @references.concat(values)
+        push_buffer(key, 'nS', values.size, values.map { |v| Fiddle::Pointer[v].to_i }.pack('J*'))
+      when Args, Hash
+        unless values.all? { |v| v.is_a?(Args) || v.is_a?(Hash) }
+          raise ArgumentError, "Expected argument containers for key '#{key}'"
+        end
+
+        children = values.map { |v| v.is_a?(Args) ? v : Args.new(**v) }
+        @references.concat(children)
+        push_buffer(key, 'nA', children.size, children.map(&:address).pack('J*'))
+        children.each { |child| child.to_gr.free = nil }
+      else
+        raise ArgumentError, "Unsupported array elements for key '#{key}'"
+      end
+    end
+
+    def push_matrix(key, rows)
+      cols = rows.first.size
+      unless rows.all? { |row| row.is_a?(Array) && row.size == cols }
+        raise ArgumentError, "All rows in 2D array for key '#{key}' must have the same length"
+      end
+
+      push(key, rows.flatten(1))
+      push("#{key}_dims", [cols, rows.size])
+    end
+
+    def validate_numbers(key, values)
+      return if values.all? { |v| v.is_a?(Integer) || v.is_a?(Float) }
+
+      raise ArgumentError, "Expected numeric values for key '#{key}'"
+    end
+
+    def push_numbers(key, values)
+      if values.all?(Integer)
+        push_buffer(key, 'nI', values.size, values.pack('i*'))
+      else
+        push_buffer(key, 'nD', values.size, values.pack('d*'))
+      end
+    end
+
+    def push_buffer(key, format, count, packed)
+      @references << packed
+      GRM.args_push(@args, key, format, :int, count, :voidp, packed)
     end
   end
 

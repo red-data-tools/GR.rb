@@ -103,31 +103,23 @@ class GRMTest < Test::Unit::TestCase
 
     def test_array_integer
       args = GRM::Args.new(x: [2, 9])
-      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
-        GRM.args_values(args, 'x', 'I', :voidp, output)
-        address = output[0, output.size].unpack1('J')
-        assert_equal([2, 9], Fiddle::Pointer.read(address, Fiddle::SIZEOF_INT * 2).unpack('i*'))
-      end
+      assert_equal [2, 9], read_integer_array(args, 'x', 2)
+    end
+
+    def test_invalid_array_elements
+      assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
+      assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }
+      assert_raise(ArgumentError) { GRM::Args.new(labels: ['a', 2]) }
     end
 
     def test_array_float
       args = GRM::Args.new(x: [2.9, -9.2])
-      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
-        GRM.args_values(args, 'x', 'D', :voidp, output)
-        address = output[0, output.size].unpack1('J')
-        assert_equal([2.9, -9.2],
-                     Fiddle::Pointer.read(address, Fiddle::SIZEOF_DOUBLE * 2).unpack('d*'))
-      end
+      assert_equal [2.9, -9.2], read_double_array(args, 'x', 2)
     end
 
     def test_array_mixed_numeric
       args = GRM::Args.new(x: [2, 9.2])
-      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
-        GRM.args_values(args, 'x', 'D', :voidp, output)
-        address = output[0, output.size].unpack1('J')
-        assert_equal([2.0, 9.2],
-                     Fiddle::Pointer.read(address, Fiddle::SIZEOF_DOUBLE * 2).unpack('d*'))
-      end
+      assert_equal [2.0, 9.2], read_double_array(args, 'x', 2)
     end
 
     def test_array_args
@@ -210,9 +202,16 @@ class GRMTest < Test::Unit::TestCase
 
     private
 
+    def read_double_array(args, key, length)
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, key, 'D', :voidp, output), key
+        output.ptr[0, Fiddle::SIZEOF_DOUBLE * length].unpack('d*')
+      end
+    end
+
     def read_integer_array(args, key, length)
       Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
-        GRM.args_values(args, key, 'I', :voidp, output)
+        assert_equal 1, GRM.args_values(args, key, 'I', :voidp, output), key
         address = output[0, output.size].unpack1('J')
         Fiddle::Pointer.read(address, Fiddle::SIZEOF_INT * length).unpack('i*')
       end
