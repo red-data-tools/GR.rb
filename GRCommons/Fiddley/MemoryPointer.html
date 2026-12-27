@@ -530,7 +530,7 @@
       <pre class="code"><span class="info file"># File 'lib/gr_commons/fiddley.rb', line 203</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_num'>num</span> <span class='op'>=</span> <span class='int'>1</span><span class='rparen'>)</span>
-  <span class='ivar'>@pointer_array</span> <span class='op'>=</span> <span class='id identifier rubyid_type'>type</span> <span class='op'>==</span> <span class='symbol'>:string</span> <span class='op'>||</span> <span class='id identifier rubyid_type'>type</span> <span class='op'>==</span> <span class='symbol'>:pointer</span>
+  <span class='ivar'>@pointer_array</span> <span class='op'>=</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>string</span><span class='words_sep'> </span><span class='tstring_content'>pointer</span><span class='tstring_end'>]</span></span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_type'>type</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_num'>num</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>Pointer</span><span class='rparen'>)</span>
     <span class='ivar'>@ptr</span> <span class='op'>=</span> <span class='id identifier rubyid_num'>num</span>
     <span class='ivar'>@size</span> <span class='op'>=</span> <span class='ivar'>@ptr</span><span class='period'>.</span><span class='id identifier rubyid_size'>size</span>
@@ -1063,7 +1063,7 @@ NOTE: Return Fiddle::Pointer. Not MemoryPointer.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 16:02:51 2026 by
+  Generated on Sun Dec 27 16:04:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>

@@ -472,12 +472,12 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
+93
 94
-95
-96</pre>
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 94</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_address'>address</span>
   <span class='ivar'>@args</span><span class='period'>.</span><span class='id identifier rubyid_to_i'>to_i</span>
@@ -502,6 +502,7 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
+83
 84
 85
 86
@@ -509,11 +510,10 @@ A key may use different formats for a scalar and an array.</p>
 88
 89
 90
-91
-92</pre>
+91</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 84</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 83</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clear'>clear</span>
   <span class='const'><span class='object_link'><a href="../GRM.html" title="GRM (module)">GRM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_args_clear'>args_clear</span><span class='lparen'>(</span><span class='ivar'>@args</span><span class='rparen'>)</span>
@@ -569,8 +569,7 @@ A key may use different formats for a scalar and an array.</p>
 78
 79
 80
-81
-82</pre>
+81</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 56</span>
@@ -579,9 +578,8 @@ A key may use different formats for a scalar and an array.</p>
   <span class='id identifier rubyid_key'>key</span> <span class='op'>=</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span> <span class='kw'>if</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Symbol</span><span class='rparen'>)</span>
 
   <span class='kw'>if</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span>
-    <span class='kw'>unless</span> <span class='lparen'>(</span><span class='int'>1</span><span class='op'>..</span><span class='int'>2</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_cover?'>cover?</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_ndim'>ndim</span><span class='rparen'>)</span>
-      <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Numo::NArray with dimension &gt; 2 is not supported for key &#39;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_key'>key</span><span class='embexpr_end'>}</span><span class='tstring_content'>&#39;</span><span class='tstring_end'>&quot;</span></span>
-    <span class='kw'>end</span>
+    <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Numo::NArray with dimension &gt; 2 is not supported for key &#39;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_key'>key</span><span class='embexpr_end'>}</span><span class='tstring_content'>&#39;</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='lparen'>(</span><span class='int'>1</span><span class='op'>..</span><span class='int'>2</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_cover?'>cover?</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_ndim'>ndim</span><span class='rparen'>)</span>
+
     <span class='id identifier rubyid_value'>value</span> <span class='op'>=</span> <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span>
   <span class='kw'>end</span>
 
@@ -622,12 +620,12 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
+97
 98
-99
-100</pre>
+99</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 98</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 97</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_gr'>to_gr</span>
   <span class='ivar'>@args</span>
@@ -642,7 +640,7 @@ A key may use different formats for a scalar and an array.</p>
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 16:02:51 2026 by
+  Generated on Sun Dec 27 16:04:01 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
