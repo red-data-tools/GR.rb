@@ -54,8 +54,8 @@ module GRM
       rel_height rel_width rotation tick_length tick_width tilt transparency y_line_pos
     ].freeze
     DOUBLE_ARRAY_KEYS = %w[
-      bin_edges bins c_lim c_range cell color_rgb_values int_limits_high int_limits_low
-      marker_type r r_lim r_range spin_x spin_y spin_z subplot theta_data_lim theta_lim theta_range
+      absolute bin_edges bins c_lim c_range cell color_rgb_values int_limits_high int_limits_low
+      marker_type r r_lim r_range relative spin_x spin_y spin_z subplot theta_data_lim theta_lim theta_range
       u v viewport weights x x_lim x_range y y_lim y_range z z_lim z_range
     ].freeze
     COLOR_KEYS = %w[background_color bar_color border_color edge_color foreground_color line_color marker_color].freeze
@@ -262,6 +262,16 @@ module GRM
       cols = rows.first.size
       unless rows.all? { |row| row.is_a?(Array) && row.size == cols }
         raise ArgumentError, "All rows in 2D array for key '#{key}' must have the same length"
+      end
+
+      if %w[absolute relative].include?(key)
+        # Error bars take separate arrays for downward and upward errors.
+        raise ArgumentError, "Expected two arrays for key '#{key}'" unless rows.size == 2 && cols.positive?
+
+        rows.each { |row| validate_numbers(key, row) }
+        down, up = rows.map { |row| row.pack('d*') }
+        @references.push(down, up)
+        return GRM.args_push(@args, key, 'nDnD', :int, cols, :voidp, down, :int, cols, :voidp, up)
       end
 
       push(key, rows.flatten(1))

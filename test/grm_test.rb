@@ -173,6 +173,18 @@ class GRMTest < Test::Unit::TestCase
       assert_equal 2.0, read_double(args, 'y')
     end
 
+    def test_error_bar_arrays
+      args = GRM::Args.new(absolute: [[1, 2], [3, 4]], relative: [0, 1])
+      assert_equal [0.0, 1.0], read_double_array(args, 'relative', 2)
+      Fiddle::Pointer.malloc(2 * Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        down = output
+        up = output + Fiddle::SIZEOF_VOIDP
+        assert_equal 1, GRM.args_values(args, 'absolute', 'DD', :voidp, down, :voidp, up)
+        assert_equal [1.0, 2.0], down.ptr[0, 2 * Fiddle::SIZEOF_DOUBLE].unpack('d*')
+        assert_equal [3.0, 4.0], up.ptr[0, 2 * Fiddle::SIZEOF_DOUBLE].unpack('d*')
+      end
+    end
+
     def test_invalid_array_elements
       assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
       assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }
