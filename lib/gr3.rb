@@ -662,7 +662,7 @@ module GR3
       nx, ny, nz = data.shape
       color ||= [1.0, 1.0, 1.0]
       strides ||= [1, 1, 1]
-      strides = GRCommons::GRCommonUtils.int(strides)
+      strides = GRCommons::GRCommonUtils.checked_int(strides)
       super(nx, ny, nz, data, isovalue, color, strides)
     end
 

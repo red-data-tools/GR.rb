@@ -70,6 +70,22 @@ class GRCommonsTest < Test::Unit::TestCase
     end
   end
 
+  def test_checked_integer_arrays
+    assert_equal [0, 255], @utils.send(:uint8, [0, 255]).unpack('C*')
+    assert_equal [0, 65_535], @utils.send(:uint16, Numo::UInt16[0, 65_535]).unpack('S*')
+    assert_equal [-2**31, 2**31 - 1], @utils.send(:checked_int, Numo::Int64[-2**31, 2**31 - 1]).unpack('l*')
+
+    assert_raise(RangeError) { @utils.send(:uint8, [256]) }
+    assert_raise(RangeError) { @utils.send(:uint16, Numo::Int32[-1, 65_536]) }
+    assert_raise(RangeError) { @utils.send(:checked_int, [2**31]) }
+    assert_raise(ArgumentError) { @utils.send(:checked_int, [1.5]) }
+  end
+
+  def test_image_integer_packing_preserves_color_bits
+    assert_equal [0xffffffff], @utils.send(:uint, [-1]).unpack('L*')
+    assert_equal [0xffffffff], @utils.send(:int, [0xffffffff]).unpack('L*')
+  end
+
   def test_convert_bool_array
     data = [true, false]
     binary = GRCommons::Fiddley::Utils.array2str(:bool, data)

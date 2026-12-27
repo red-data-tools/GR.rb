@@ -20,22 +20,23 @@ module GRCommons
     # This constants is used in the test.
     SUPPORTED_TYPES = %i[uint8 uint16 int uint double float].freeze
 
-    # convert Ruby Array or NArray into packed string.
     def uint8(data)
-      if narray?(data)
-        Numo::UInt8.cast(data).to_binary
-      else
-        Fiddley::Utils.array2str(:uint8, data.to_a.flatten)
-      end
+      return data.to_binary if narray?(data) && data.is_a?(Numo::UInt8)
+
+      pack_checked_integers(data, :uint8, 0..0xff)
     end
 
-    # convert Ruby Array or NArray into packed string.
     def uint16(data)
-      if narray?(data)
-        Numo::UInt16.cast(data).to_binary
-      else
-        Fiddley::Utils.array2str(:uint16, data.to_a.flatten)
-      end
+      return data.to_binary if narray?(data) && data.is_a?(Numo::UInt16)
+
+      pack_checked_integers(data, :uint16, 0..0xffff)
+    end
+
+    # Use for indices and other integer values whose numeric value must be preserved.
+    def checked_int(data)
+      return data.to_binary if narray?(data) && data.is_a?(Numo::Int32)
+
+      pack_checked_integers(data, :int32, (-(2**31))...(2**31))
     end
 
     # convert Ruby Array or NArray into packed string.
@@ -73,6 +74,20 @@ module GRCommons
         Fiddley::Utils.array2str(:float, data.to_a.flatten)
       end
     end
+
+    def pack_checked_integers(data, type, range)
+      values = data.to_a.flatten
+      integers = values.map do |value|
+        unless value.is_a?(Integer) || (value.is_a?(Float) && value.finite? && value == value.to_i)
+          raise ArgumentError, "Expected an integer for #{type}: #{value.inspect}"
+        end
+        raise RangeError, "Value is out of range for #{type}: #{value}" unless range.cover?(value)
+
+        value.to_i
+      end
+      Fiddley::Utils.array2str(type, integers)
+    end
+    private_class_method :pack_checked_integers
 
     def inquiry_int(&block)
       inquiry(:int, &block)

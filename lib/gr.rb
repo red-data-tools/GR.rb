@@ -2545,7 +2545,7 @@ module GR
     def polygonmesh3d(px, py, pz, connections, colors)
       n_points = equal_length(px, py, pz)
       n_connections = colors.length
-      super(n_points, px, py, pz, n_connections, int(connections), int(colors))
+      super(n_points, px, py, pz, n_connections, checked_int(connections), int(colors))
     end
 
     # @return [Integer]

@@ -6,8 +6,8 @@ module GR3
     extend GRCommons::DefineMethods
 
     ARRAY_TYPES = {
-      gr3_init: { 0 => :int },
-      gr3_createindexedmesh: { 5 => :int }
+      gr3_init: { 0 => :checked_int },
+      gr3_createindexedmesh: { 6 => :checked_int }
     }.freeze
     private_constant :ARRAY_TYPES
 
