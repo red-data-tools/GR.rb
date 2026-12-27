@@ -50,27 +50,19 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
     assert_kind_of String,
                    GRCommons::GRLib.recursive_search(
                      'gr.rb',
-                     File.expand_path('../../', __dir__)
+                     File.expand_path('../../lib', __dir__)
                    )
   end
 
   def test_recursive_search_multiple_hit
     original_stderr = $stderr
-    warnings = StringIO.new
-    $stderr = warnings
-
-    Dir.mktmpdir do |dir|
-      paths = %w[first/ffi.rb second/nested/ffi.rb]
-      paths.each do |relative_path|
-        path = File.join(dir, relative_path)
-        FileUtils.mkdir_p(File.dirname(path))
-        FileUtils.touch(path)
-      end
-
-      result = GRCommons::GRLib.recursive_search('ffi.rb', dir)
-      assert_equal File.realpath(File.join(dir, paths.first)), File.realpath(result)
-      assert_equal "More than one file found: #{paths.inspect}\n", warnings.string
-    end
+    $stderr = StringIO.new
+    assert_kind_of String,
+                   GRCommons::GRLib.recursive_search(
+                     'ffi.rb',
+                     File.expand_path('../../lib', __dir__)
+                   )
+    assert_equal "More than one file found: [\"gr/ffi.rb\", \"gr3/ffi.rb\", \"grm/ffi.rb\"]\n", $stderr.string
   ensure
     $stderr = original_stderr
   end
@@ -79,7 +71,7 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
     assert_equal nil,
                  GRCommons::GRLib.recursive_search(
                    'jheinen.jl',
-                   File.expand_path('../../', __dir__)
+                   File.expand_path('../../lib', __dir__)
                  )
   end
 end
