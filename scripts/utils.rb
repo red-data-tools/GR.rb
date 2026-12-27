@@ -22,8 +22,11 @@ def strip_cpp_sections(source)
   end.join
 end
 
-def extract_api(file, prefix, c_only: false)
-  source = URI.open(file).read
+def extract_api(url, prefix, c_only: false)
+  uri = URI.parse(url)
+  raise ArgumentError, "Expected an HTTPS URL: #{url}" unless uri.is_a?(URI::HTTPS) && uri.host
+
+  source = uri.open(&:read)
   source = strip_cpp_sections(source) if c_only
 
   api = source
@@ -33,12 +36,12 @@ def extract_api(file, prefix, c_only: false)
         .map { _1.gsub(%r{//.*}, '') } # remove single line comments
         .join
         .gsub(%r{/\*.*?\*/}m, '')      # remove multi line comments
-        .tap { puts "count #{prefix} in #{file}: #{_1.scan(/#{prefix}/).size}".yellow }
+        .tap { puts "count #{prefix} in #{url}: #{_1.scan(/#{prefix}/).size}".yellow }
         .gsub(/ +/, ' ')
         .each_line(';', chomp: true)
         .grep(/#{prefix}/)
         .map { _1.gsub(/^.*#{prefix} (.*)$/, '\1') }
-        .tap { puts "#{file}: #{_1.size} lines".yellow }
+        .tap { puts "#{url}: #{_1.size} lines".yellow }
         .join("\n")
 
   "#{api.chomp}\n"

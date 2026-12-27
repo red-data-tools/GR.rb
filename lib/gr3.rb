@@ -637,10 +637,8 @@ module GR3
 
     # @!method setsurfaceoption
 
-    # @return [Integer]
-    def getsurfaceoption
-      super
-    end
+    # @!method getsurfaceoption
+    #   @return [Integer]
 
     # @param data [NArray] 3D narray array containing the voxel data
     # @param isovalue [Float] isovalue at which the surface will be created
