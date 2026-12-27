@@ -449,7 +449,23 @@ module GRCommons
       include Fiddley::Utils
 
       def initialize(ret, params, &blk)
-        super(type2type(ret), params.map { |e| type2type(e) }, &blk)
+        params = params.dup
+        super(type2type(ret), params.map { |type| type2type(type) }) do |*args|
+          params.each_with_index do |type, i|
+            value = args[i]
+            case type
+            when :bool
+              args[i] = !value.zero? if value.is_a?(Integer)
+            when :string
+              args[i] = value.null? ? nil : value.to_s if value.is_a?(Fiddle::Pointer)
+            end
+          end
+
+          result = blk.call(*args)
+          next result if ret != :bool || result.is_a?(Integer)
+
+          result ? 1 : 0
+        end
       end
     end
   end

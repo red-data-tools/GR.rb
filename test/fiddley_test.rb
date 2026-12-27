@@ -207,6 +207,27 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal target.to_i, holder.read_pointer.to_i
   end
 
+  def test_boolean_callback
+    values = []
+    function = GRCommons::Fiddley::Function.new(:bool, [:bool]) do |value|
+      values << value
+      !value
+    end
+    callback = Fiddle::Function.new(function, [Fiddle::TYPE_INT], Fiddle::TYPE_INT)
+    assert_equal 1, callback.call(0)
+    assert_equal 0, callback.call(-1)
+    assert_equal [false, true], values
+  end
+
+  def test_string_callback
+    values = []
+    function = GRCommons::Fiddley::Function.new(:void, [:string]) { |value| values << value }
+    callback = Fiddle::Function.new(function, [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOID)
+    callback.call('ruby')
+    callback.call(nil)
+    assert_equal ['ruby', nil], values
+  end
+
   def test_function_wraps_a_fiddle_closure
     function = GRCommons::Fiddley::Function.new(:int, [:int]) { |value| value + 1 }
     assert_equal 42, function.call(41)
