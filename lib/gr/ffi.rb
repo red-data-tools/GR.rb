@@ -217,6 +217,7 @@ module GR
     try_extern 'void gr_colorbar(void)'
     try_extern 'void gr_inqcolor(int, int *)'
     try_extern 'int gr_inqcolorfromrgb(double, double, double)'
+    try_extern 'int gr_inqnearestcolorfromrgb(double, double, double, int, int, double, double *)'
     try_extern 'void gr_hsvtorgb(double h, double s, double v, double *r, double *g, double *b)'
     try_extern 'double gr_tick(double, double)'
     try_extern 'int gr_validaterange(double, double)'

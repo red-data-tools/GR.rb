@@ -155,6 +155,11 @@ Download the [latest release](https://github.com/sciapp/gr/releases) and place i
 export GRDIR="your/path/to/gr"
 ```
 
+When using GR 0.73.30, update GRM plot arguments from `line_color_ind`,
+`marker_color_ind`, and `border_color_ind` to `line_color`, `marker_color`,
+and `border_color`. The new keys accept either an integer color index or an RGB
+triplet of floats. See the [GRM color argument change](https://github.com/sciapp/gr/commit/bded302b4e5fa74cc0d7ddbfa8cc923ce8bab4d6).
+
 macOS : See ["How to open apps from un-notarized or unidentified developers"](https://support.apple.com/en-us/HT202491) in the Apple documentation.
 
 ### Using package managers

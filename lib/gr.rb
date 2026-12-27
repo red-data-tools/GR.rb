@@ -1579,6 +1579,24 @@ module GR
     # @return [Integer]
     # @!method inqcolorfromrgb
 
+    if FFI.respond_to?(:gr_inqnearestcolorfromrgb)
+      # Find the nearest existing color to the given RGB values.
+      #
+      # @param r [Numeric] Red intensity from 0.0 to 1.0
+      # @param g [Numeric] Green intensity from 0.0 to 1.0
+      # @param b [Numeric] Blue intensity from 0.0 to 1.0
+      # @param excluded_range_min [Integer] First excluded color index
+      # @param excluded_range_max [Integer] Last excluded color index
+      #   A negative bound disables the exclusion.
+      # @param distance_max [Numeric] Maximum accepted distance, or NaN to disable this limit
+      # @return [Array(Integer, Float)] Color index and distance. The index is -1 if the distance exceeds the limit.
+      def inqnearestcolorfromrgb(r, g, b, excluded_range_min: -1, excluded_range_max: -1, distance_max: Float::NAN)
+        distance = create_ffi_pointer(:double)
+        index = super(r, g, b, excluded_range_min, excluded_range_max, distance_max, distance)
+        [index, distance.read_double]
+      end
+    end
+
     def hsvtorgb(h, s, v)
       inquiry %i[double double double] do |r, g, b|
         super(h, s, v, r, g, b)
