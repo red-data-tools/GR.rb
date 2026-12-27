@@ -113,7 +113,14 @@ module GRCommons
 
       # Use pkg-config to search for shared libraries
       def pkg_config_search(lib_name, pkg_name)
-        PKGConfig.variable(pkg_name, 'sopath')
+        sopath = PKGConfig.variable(pkg_name, 'sopath')
+        return sopath if sopath && File.file?(sopath)
+
+        libdir = PKGConfig.variable(pkg_name, 'libdir')
+        return if libdir.nil? || libdir.empty?
+
+        candidate = File.join(libdir, lib_name)
+        candidate if File.file?(candidate)
       rescue PackageConfig::NotFoundError => e
         warn "#{e.message} Cannot find #{lib_name}. "
       end
