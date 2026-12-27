@@ -172,6 +172,29 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal "xabc\0...", pointer.read_bytes(8)
   end
 
+  def test_pointer_read_bounds
+    pointer = MemoryPointer.new(:char, 4)
+    assert_raise(IndexError) { pointer.get_bytes(-1, 1) }
+    assert_raise(IndexError) { pointer.read_bytes(-1) }
+    assert_raise(IndexError) { pointer.get_string(2, 3) }
+    assert_raise(IndexError) { pointer.get_int32(1) }
+    assert_raise(IndexError) { pointer.read_array_of_float(2) }
+    assert_raise(IndexError) { MemoryPointer.new(:char).read_pointer }
+    assert_equal '', pointer.get_bytes(4, 0)
+  end
+
+  def test_pointer_write_bounds
+    assert_raise(ArgumentError) { MemoryPointer.new(:int, -1) }
+    pointer = MemoryPointer.new(:char, 4)
+    pointer.write_bytes('abcd')
+    assert_raise(IndexError) { pointer.put_bytes(-1, 'x') }
+    assert_raise(IndexError) { pointer.write_string('abcde') }
+    assert_raise(IndexError) { pointer.put_uint32(1, 1) }
+    assert_raise(IndexError) { pointer.write_double(1.0) }
+    assert_raise(IndexError) { pointer.write_array_of_int32([1, 2]) }
+    assert_equal 'abcd', pointer.read_bytes(4)
+  end
+
   def test_pointer_wrapping
     raw = Fiddle::Pointer.malloc(4, Fiddle::RUBY_FREE)
     pointer = MemoryPointer.new(:char, raw)

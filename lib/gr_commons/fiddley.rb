@@ -205,6 +205,8 @@ module GRCommons
           @ptr = num
           @size = @ptr.size
         else
+          raise ArgumentError, 'negative element count' if num.negative?
+
           @size = type2size(type) * num
           @ptr = Fiddle::Pointer.malloc(@size, Fiddle::RUBY_FREE)
         end
@@ -224,7 +226,7 @@ module GRCommons
         bytes = bits / 8
 
         define_method("put_int#{bits}") do |offset, val|
-          @ptr[offset, bytes] = [val].pack(form)
+          put_bytes(offset, [val].pack(form))
         end
 
         define_method("write_int#{bits}") do |val|
@@ -240,7 +242,7 @@ module GRCommons
         end
 
         define_method("get_int#{bits}") do |offset|
-          @ptr[offset, bytes].unpack1(form)
+          get_bytes(offset, bytes).unpack1(form)
         end
 
         define_method("read_int#{bits}") do
@@ -248,7 +250,7 @@ module GRCommons
         end
 
         define_method("get_array_of_int#{bits}") do |offset, num|
-          @ptr[offset, bytes * num].unpack("#{form}*")
+          get_bytes(offset, bytes * num).unpack("#{form}*")
         end
 
         define_method("read_array_of_int#{bits}") do |num|
@@ -258,7 +260,7 @@ module GRCommons
         form2 = form.upcase
 
         define_method("put_uint#{bits}") do |offset, val|
-          @ptr[offset, bytes] = [val].pack(form2)
+          put_bytes(offset, [val].pack(form2))
         end
 
         define_method("write_uint#{bits}") do |val|
@@ -274,7 +276,7 @@ module GRCommons
         end
 
         define_method("get_uint#{bits}") do |offset|
-          @ptr[offset, bytes].unpack1(form2)
+          get_bytes(offset, bytes).unpack1(form2)
         end
 
         define_method("read_uint#{bits}") do
@@ -282,7 +284,7 @@ module GRCommons
         end
 
         define_method("get_array_of_uint#{bits}") do |offset, num|
-          @ptr[offset, bytes * num].unpack("#{form2}*")
+          get_bytes(offset, bytes * num).unpack("#{form2}*")
         end
 
         define_method("read_array_of_uint#{bits}") do |num|
@@ -292,12 +294,12 @@ module GRCommons
 
       # added
       define_method('put_double') do |offset, val|
-        @ptr[offset, 8] = [val].pack('d')
+        put_bytes(offset, [val].pack('d'))
       end
 
       # added
       define_method('put_float') do |offset, val|
-        @ptr[offset, 4] = [val].pack('f')
+        put_bytes(offset, [val].pack('f'))
       end
 
       # added
@@ -332,7 +334,7 @@ module GRCommons
 
       # added
       define_method('get_double') do |offset|
-        @ptr[offset, 8].unpack1('d')
+        get_bytes(offset, 8).unpack1('d')
       end
 
       # added
@@ -342,7 +344,7 @@ module GRCommons
 
       # added
       define_method('get_float') do |offset|
-        @ptr[offset, 4].unpack1('f')
+        get_bytes(offset, 4).unpack1('f')
       end
 
       # added
@@ -352,12 +354,12 @@ module GRCommons
 
       # added
       define_method('get_array_of_double') do |offset, num|
-        @ptr[offset, 8 * num].unpack('d*')
+        get_bytes(offset, 8 * num).unpack('d*')
       end
 
       # added
       define_method('get_array_of_float') do |offset, num|
-        @ptr[offset, 4 * num].unpack('f*')
+        get_bytes(offset, 4 * num).unpack('f*')
       end
 
       # added
@@ -372,10 +374,11 @@ module GRCommons
 
       def put_bytes(offset, str, idx = 0, len = nil)
         len ||= str.bytesize - idx
-        raise IndexError, 'negative byte length' if len.negative?
         raise RangeError, 'string byte range out of bounds' if idx.negative? || idx + len > str.bytesize
 
-        @ptr[offset, len] = str.byteslice(idx, len)
+        check_bounds(offset, len)
+        bytes = idx.zero? && len == str.bytesize ? str : str.byteslice(idx, len)
+        @ptr[offset, len] = bytes
       end
 
       def write_bytes(str, idx = 0, len = nil)
@@ -383,6 +386,7 @@ module GRCommons
       end
 
       def get_bytes(offset, len)
+        check_bounds(offset, len)
         @ptr[offset, len]
       end
 
@@ -391,10 +395,7 @@ module GRCommons
       end
 
       def put_string(offset, str)
-        bytes = str.b + "\0"
-        raise IndexError, 'string does not fit in pointer' if offset.negative? || offset + bytes.bytesize > @size
-
-        @ptr[offset, bytes.bytesize] = bytes
+        put_bytes(offset, str.b + "\0")
         str
       end
 
@@ -417,6 +418,7 @@ module GRCommons
       # added
       # NOTE: Return Fiddle::Pointer. Not MemoryPointer.
       def read_pointer
+        check_bounds(0, Fiddle::SIZEOF_VOIDP)
         to_ptr.ptr
       end
 
@@ -433,6 +435,14 @@ module GRCommons
       alias read_uint read_uint32
       alias write_array_of_uint write_array_of_uint32 # added
       alias read_array_of_uint read_array_of_uint32 # added
+
+      private
+
+      def check_bounds(offset, len)
+        return if offset >= 0 && len >= 0 && offset + len <= @size
+
+        raise IndexError, "offset #{offset} and length #{len} exceed pointer bounds (#{@size} bytes)"
+      end
     end
 
     class Function < Fiddle::Closure::BlockCaller
