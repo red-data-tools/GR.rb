@@ -5,6 +5,7 @@
 # It should not be loaded when gr_commons/gr_commons is loaded.
 
 require 'logger'
+require 'pp'
 
 module GRCommons
   # Convenience class methods
@@ -51,7 +52,7 @@ module GRCommons
 
     def initialize(out = $stderr)
       super(out, level: :info)
-      @@logger ||= self
+      @@logger = self
     end
   end
 end
