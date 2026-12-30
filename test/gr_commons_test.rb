@@ -125,7 +125,7 @@ class GRCommonsTest < Test::Unit::TestCase
   end
 
   def test_inquiry_rejects_invalid_descriptors_before_yielding
-    [{}, { int: 2, double: 3 }, { double: -1 }, { int: 1.5 }, :size_t, [:int, { pointer: 2 }]].each do |descriptor|
+    [{}, { int: 2, double: 3 }, { double: -1 }, { int: 1.5 }, :size_t, :bytes, [:int, { pointer: 2 }]].each do |descriptor|
       assert_raise(ArgumentError) do
         @utils.send(:inquiry, descriptor) { flunk 'Invalid inquiry reached the block' }
       end

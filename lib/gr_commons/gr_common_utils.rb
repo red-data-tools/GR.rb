@@ -20,6 +20,9 @@ module GRCommons
     # This constants is used in the test.
     SUPPORTED_TYPES = %i[uint8 uint16 int uint double float].freeze
 
+    INQUIRY_TYPES = %i[int8 uint8 int16 uint16 int32 uint32 int64 uint64 int uint float double string pointer].freeze
+    private_constant :INQUIRY_TYPES
+
     def uint8(data)
       return data.to_host.to_binary if narray?(data) && data.is_a?(Numo::UInt8)
 
@@ -146,7 +149,7 @@ module GRCommons
         reader = "read_#{type}"
       end
 
-      unless type.is_a?(Symbol) && Fiddley::MemoryPointer.public_method_defined?(reader)
+      unless INQUIRY_TYPES.include?(type) && Fiddley::MemoryPointer.public_method_defined?(reader)
         raise ArgumentError, "Unsupported inquiry descriptor: #{descriptor.inspect}"
       end
 
