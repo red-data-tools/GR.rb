@@ -346,11 +346,9 @@ module GR
     def nonuniformcellarray(x, y, dimx, dimy, color)
       raise ArgumentError unless x.length == dimx + 1 && y.length == dimy + 1
 
-      nx = dimx == x.length ? -dimx : dimx
-      ny = dimy == y.length ? -dimy : dimy
       colors = int(color)
       check_buffer_size(colors, dimx * dimy, Fiddle::SIZEOF_INT, 'color')
-      super(x, y, nx, ny, 1, 1, dimx, dimy, colors)
+      super(x, y, dimx, dimy, 1, 1, dimx, dimy, colors)
     end
 
     # Display a two dimensional color index array mapped to a disk using polar
