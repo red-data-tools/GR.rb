@@ -207,6 +207,15 @@ class GRMTest < Test::Unit::TestCase
       end
     end
 
+    def test_asymmetric_error_bars_plot_without_a_dimensions_key
+      args = GRM::Args.new(kind: 'line', x: [1, 2], y: [4, 6], error: [[0.2, 0.4], [0.3, 0.5]])
+
+      assert_equal 0, GRM.args_contains(args, 'error_dims')
+      assert_equal 1, GRM.plot(args)
+    ensure
+      GRM.finalize
+    end
+
     def test_invalid_array_elements
       assert_raise(ArgumentError) { GRM::Args.new(y: [1, 'oops', 2]) }
       assert_raise(ArgumentError) { GRM::Args.new(x: [1.0, nil]) }

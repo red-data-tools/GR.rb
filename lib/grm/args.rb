@@ -283,7 +283,7 @@ module GRM
         raise ArgumentError, "All rows in 2D array for key '#{key}' must have the same length"
       end
 
-      return push_error_bar_arrays(key, rows, cols) if %w[absolute relative].include?(key)
+      return push_error_bar_arrays(key, rows, cols) if %w[absolute error relative].include?(key)
 
       push(key, rows.flatten(1))
       push("#{key}_dims", [cols, rows.size])
