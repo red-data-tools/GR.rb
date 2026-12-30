@@ -206,7 +206,9 @@ module GRCommons
           @ptr = num
           @size = @ptr.size
         else
-          raise ArgumentError, 'negative element count' if num.negative?
+          unless num.is_a?(Integer) && num >= 0
+            raise ArgumentError, 'Expected a non-negative integer element count'
+          end
 
           @size = type2size(type) * num
           @ptr = Fiddle::Pointer.malloc(@size, Fiddle::RUBY_FREE)
@@ -374,10 +376,14 @@ module GRCommons
       end
 
       def put_bytes(offset, str, idx = 0, len = nil)
-        len ||= str.bytesize - idx
-        raise RangeError, 'string byte range out of bounds' if idx.negative? || idx + len > str.bytesize
+        unless idx.is_a?(Integer) && idx.between?(0, str.bytesize)
+          raise RangeError, 'string byte offset out of bounds'
+        end
 
+        len = str.bytesize - idx if len.nil?
         check_bounds(offset, len)
+        raise RangeError, 'string byte range out of bounds' if idx + len > str.bytesize
+
         bytes = idx.zero? && len == str.bytesize ? str : str.byteslice(idx, len)
         # Keep the packed array's references alive across a full buffer copy.
         @packed_array = bytes.dup if @pointer_array && len == @size
@@ -451,6 +457,10 @@ module GRCommons
       private
 
       def check_bounds(offset, len)
+        unless offset.is_a?(Integer) && len.is_a?(Integer)
+          raise TypeError, 'Expected an integer byte offset and length'
+        end
+
         return if offset >= 0 && len >= 0 && offset + len <= @size
 
         raise IndexError, "offset #{offset} and length #{len} exceed pointer bounds (#{@size} bytes)"

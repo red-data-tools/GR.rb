@@ -222,6 +222,17 @@ class FiddleyTest < Test::Unit::TestCase
     assert_equal 'abcd', pointer.read_bytes(4)
   end
 
+  def test_pointer_rejects_fractional_counts_and_byte_ranges
+    assert_raise(ArgumentError) { MemoryPointer.new(:int, 1.5) }
+    pointer = MemoryPointer.new(:int, 2)
+    pointer.write_array_of_int([1, 2])
+    assert_raise(TypeError) { pointer.read_array_of_int(1.5) }
+    assert_raise(TypeError) { pointer.get_bytes(1.5, 1) }
+    assert_raise(TypeError) { pointer.write_bytes('test', 0, 1.5) }
+    assert_raise(RangeError) { pointer.write_bytes('test', 0.5) }
+    assert_equal [1, 2], pointer.read_array_of_int(2)
+  end
+
   def test_pointer_wrapping
     raw = Fiddle::Pointer.malloc(4, Fiddle::RUBY_FREE)
     pointer = MemoryPointer.new(:char, raw)
