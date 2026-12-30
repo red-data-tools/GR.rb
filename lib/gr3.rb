@@ -549,8 +549,15 @@ module GR3
     def drawspins(positions, directions, colors = nil,
                   cone_radius = 0.4, cylinder_radius = 0.2,
                   cone_height = 1.0, cylinder_height = 1.0)
-      n = positions.length
-      colors = [1] * n * 3 if colors.nil?
+      positions = Numo::SFloat.cast(positions)
+      directions = Numo::SFloat.cast(directions)
+      n, remainder = positions.size.divmod(3)
+      colors = colors.nil? ? Numo::SFloat.ones(n, 3) : Numo::SFloat.cast(colors)
+      unless remainder.zero? && directions.size == positions.size && colors.size == positions.size
+        raise ArgumentError, 'Expected three position, direction, and color components per spin'
+      end
+      return if n.zero?
+
       super(n, positions, directions, colors, cone_radius, cylinder_radius, cone_height, cylinder_height)
     end
 

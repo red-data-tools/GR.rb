@@ -215,6 +215,26 @@ class GR3Test < Test::Unit::TestCase
     )
   end
 
+  def test_drawspins_counts_vectors_in_flat_nested_and_numo_arrays
+    positions = [[-1, 0, 0], [1, 0, 0]]
+    directions = [[0, 0, 1], [0, 0, 1]]
+    counts = []
+    draw = ->(n, p, d, c, *) { counts << [n, p.bytesize, d.bytesize, c.bytesize] }
+
+    with_ffi_stub(:gr3_drawspins, draw) do
+      GR3.drawspins(positions, directions)
+      GR3.drawspins(positions.flatten, directions.flatten)
+      GR3.drawspins(Numo::SFloat.cast(positions), Numo::SFloat.cast(directions))
+      GR3.drawmolecule(positions, nil, nil, directions, nil, nil, nil, false)
+    end
+
+    assert_equal [[2, 24, 24, 24]] * 4, counts
+    assert_raise(ArgumentError) { GR3.drawspins([0, 0], [0, 0, 1]) }
+    assert_raise(ArgumentError) { GR3.drawspins(positions, [0, 0, 1]) }
+    assert_raise(ArgumentError) { GR3.drawspins(positions, directions, [1, 1, 1]) }
+    assert_nil GR3.drawspins(positions, directions)
+  end
+
   def test_slice_preprocessing_defaults
     values = GR3.send(:_preprocess_createslicemesh, voxel_grid, nil, nil)
     converted, nx, ny, nz, stride_x, stride_y, stride_z, *geometry = values
@@ -242,6 +262,17 @@ class GR3Test < Test::Unit::TestCase
   end
 
   private
+
+  def with_ffi_stub(name, replacement)
+    singleton = GR3::FFI.singleton_class
+    original = singleton.instance_method(name)
+    singleton.remove_method(name)
+    singleton.define_method(name, replacement)
+    yield
+  ensure
+    singleton.remove_method(name)
+    singleton.define_method(name, original)
+  end
 
   def triangle_vertices
     [0, 0, 0, 1, 0, 0, 0, 1, 0]
