@@ -514,7 +514,7 @@
       <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 36</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_checked_int'>checked_int</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>Int32</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>Int32</span><span class='rparen'>)</span>
 
   <span class='id identifier rubyid_pack_checked_integers'>pack_checked_integers</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='symbol'>:int32</span><span class='comma'>,</span> <span class='lparen'>(</span><span class='op'>-</span><span class='lparen'>(</span><span class='int'>2</span><span class='op'>**</span><span class='int'>31</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='op'>...</span><span class='lparen'>(</span><span class='int'>2</span><span class='op'>**</span><span class='int'>31</span><span class='rparen'>)</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
@@ -538,13 +538,13 @@
       <pre class="lines">
 
 
-119
 120
 121
-122</pre>
+122
+123</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 119</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 120</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_create_ffi_pointer'>create_ffi_pointer</span><span class='lparen'>(</span><span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_type'>type</span><span class='comma'>,</span> <span class='id identifier rubyid_count'>count</span><span class='comma'>,</span> <span class='op'>=</span> <span class='id identifier rubyid_inquiry_type'>inquiry_type</span><span class='lparen'>(</span><span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span>
@@ -592,7 +592,7 @@
 
 <span class='kw'>def</span> <span class='id identifier rubyid_double'>double</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>DFloat</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
+    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>DFloat</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
   <span class='kw'>else</span>
     <span class='const'><span class='object_link'><a href="Fiddley.html" title="GRCommons::Fiddley (module)">Fiddley</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Fiddley/Utils.html" title="GRCommons::Fiddley::Utils (module)">Utils</a></span></span><span class='period'>.</span><span class='id identifier rubyid_array2str'><span class='object_link'><a href="Fiddley/Utils.html#array2str-class_method" title="GRCommons::Fiddley::Utils.array2str (method)">array2str</a></span></span><span class='lparen'>(</span><span class='symbol'>:double</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_flatten'>flatten</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
@@ -681,7 +681,7 @@
 
 <span class='kw'>def</span> <span class='id identifier rubyid_float'>float</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>SFloat</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
+    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>SFloat</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
   <span class='kw'>else</span>
     <span class='const'><span class='object_link'><a href="Fiddley.html" title="GRCommons::Fiddley (module)">Fiddley</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Fiddley/Utils.html" title="GRCommons::Fiddley::Utils (module)">Utils</a></span></span><span class='period'>.</span><span class='id identifier rubyid_array2str'><span class='object_link'><a href="Fiddley/Utils.html#array2str-class_method" title="GRCommons::Fiddley::Utils.array2str (method)">array2str</a></span></span><span class='lparen'>(</span><span class='symbol'>:float</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_flatten'>flatten</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
@@ -706,7 +706,6 @@
       <pre class="lines">
 
 
-104
 105
 106
 107
@@ -719,10 +718,11 @@
 114
 115
 116
-117</pre>
+117
+118</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 104</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 105</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='id identifier rubyid_types'>types</span><span class='rparen'>)</span>
   <span class='kw'>case</span> <span class='id identifier rubyid_types'>types</span>
@@ -758,12 +758,12 @@
       <pre class="lines">
 
 
-100
 101
-102</pre>
+102
+103</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 100</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 101</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquiry_double'>inquiry_double</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='symbol'>:double</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
@@ -788,12 +788,12 @@
       <pre class="lines">
 
 
-92
 93
-94</pre>
+94
+95</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 92</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 93</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquiry_int'>inquiry_int</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='symbol'>:int</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
@@ -818,12 +818,12 @@
       <pre class="lines">
 
 
-96
 97
-98</pre>
+98
+99</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 96</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 97</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inquiry_uint'>inquiry_uint</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='symbol'>:uint</span><span class='comma'>,</span> <span class='op'>&amp;</span><span class='id identifier rubyid_block'>block</span><span class='rparen'>)</span>
@@ -870,7 +870,7 @@
 
 <span class='kw'>def</span> <span class='id identifier rubyid_int'>int</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>Int32</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
+    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>Int32</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
   <span class='kw'>else</span>
     <span class='const'><span class='object_link'><a href="Fiddley.html" title="GRCommons::Fiddley (module)">Fiddley</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Fiddley/Utils.html" title="GRCommons::Fiddley::Utils (module)">Utils</a></span></span><span class='period'>.</span><span class='id identifier rubyid_array2str'><span class='object_link'><a href="Fiddley/Utils.html#array2str-class_method" title="GRCommons::Fiddley::Utils.array2str (method)">array2str</a></span></span><span class='lparen'>(</span><span class='symbol'>:int32</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_flatten'>flatten</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
@@ -917,12 +917,12 @@
       <pre class="lines">
 
 
-153
 154
-155</pre>
+155
+156</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 153</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 154</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span>
@@ -947,13 +947,13 @@
       <pre class="lines">
 
 
-124
 125
 126
-127</pre>
+127
+128</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 124</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 125</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_read_ffi_pointer'>read_ffi_pointer</span><span class='lparen'>(</span><span class='id identifier rubyid_pointer'>pointer</span><span class='comma'>,</span> <span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span>
   <span class='id identifier rubyid__'>_</span><span class='comma'>,</span> <span class='id identifier rubyid_count'>count</span><span class='comma'>,</span> <span class='id identifier rubyid_reader'>reader</span> <span class='op'>=</span> <span class='id identifier rubyid_inquiry_type'>inquiry_type</span><span class='lparen'>(</span><span class='id identifier rubyid_descriptor'>descriptor</span><span class='rparen'>)</span>
@@ -1001,7 +1001,7 @@
 
 <span class='kw'>def</span> <span class='id identifier rubyid_uint'>uint</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
   <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt32</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
+    <span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt32</span><span class='period'>.</span><span class='id identifier rubyid_cast'>cast</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span>
   <span class='kw'>else</span>
     <span class='const'><span class='object_link'><a href="Fiddley.html" title="GRCommons::Fiddley (module)">Fiddley</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="Fiddley/Utils.html" title="GRCommons::Fiddley::Utils (module)">Utils</a></span></span><span class='period'>.</span><span class='id identifier rubyid_array2str'><span class='object_link'><a href="Fiddley/Utils.html#array2str-class_method" title="GRCommons::Fiddley::Utils.array2str (method)">array2str</a></span></span><span class='lparen'>(</span><span class='symbol'>:uint32</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_a'>to_a</span><span class='period'>.</span><span class='id identifier rubyid_flatten'>flatten</span><span class='rparen'>)</span>
   <span class='kw'>end</span>
@@ -1036,7 +1036,7 @@
       <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 29</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_uint16'>uint16</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt16</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt16</span><span class='rparen'>)</span>
 
   <span class='id identifier rubyid_pack_checked_integers'>pack_checked_integers</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='symbol'>:uint16</span><span class='comma'>,</span> <span class='int'>0</span><span class='op'>..</span><span class='int'>0xffff</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
@@ -1070,7 +1070,7 @@
       <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_common_utils.rb', line 23</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_uint8'>uint8</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
-  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt8</span><span class='rparen'>)</span>
+  <span class='kw'>return</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_to_host'>to_host</span><span class='period'>.</span><span class='id identifier rubyid_to_binary'>to_binary</span> <span class='kw'>if</span> <span class='id identifier rubyid_narray?'>narray?</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_data'>data</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>UInt8</span><span class='rparen'>)</span>
 
   <span class='id identifier rubyid_pack_checked_integers'>pack_checked_integers</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='symbol'>:uint8</span><span class='comma'>,</span> <span class='int'>0</span><span class='op'>..</span><span class='int'>0xff</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
@@ -1084,7 +1084,7 @@
 </div>
 
       <div id="footer">
-  Generated on Sun Dec 27 16:33:18 2026 by
+  Generated on Wed Dec 30 04:56:24 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
