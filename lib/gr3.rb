@@ -605,10 +605,10 @@ module GR3
       # Should `drawmolecule` take keyword arguments?
       # Setting default values later for now.
 
-      # Should it be RubyArray instead of Narray?
-      # If NArray is required, add no NArray error.
-      positions = Numo::SFloat.cast(positions)
-      n = positions.shape[0]
+      positions = molecule_positions(positions)
+      return if positions.size.zero?
+
+      n = positions.shape.first
 
       colors = if colors.nil?
                  Numo::SFloat.ones(n, 3)
@@ -943,6 +943,25 @@ module GR3
         raise ArgumentError, "Missing value for GR3 initialization attribute #{attribute}" if value.nil?
       end
       packed + [IA_END_OF_LIST].pack('l')
+    end
+
+    def molecule_positions(positions)
+      error = 'Expected three position components per atom'
+      if positions.is_a?(Array) && positions.any?(Array) &&
+         !positions.all? { |position| position.is_a?(Array) && position.length == 3 }
+        raise ArgumentError, error
+      end
+
+      positions = Numo::SFloat.cast(positions)
+      return positions if positions.ndim == 2 && positions.shape.last == 3
+
+      if positions.ndim == 1 && (positions.size % 3).zero?
+        return positions if positions.size.zero?
+
+        return positions.reshape(positions.size / 3, 3)
+      end
+
+      raise ArgumentError, error
     end
 
     def draw_slice_mesh(position, direction, up, color, scale)

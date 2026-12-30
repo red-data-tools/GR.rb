@@ -430,6 +430,23 @@ class GR3Test < Test::Unit::TestCase
     )
   end
 
+  def test_drawmolecule_validates_coordinate_triples_before_drawing
+    calls = []
+    draw = ->(n, positions, *) { calls << [n, positions.unpack('f*')] }
+    with_ffi_stub(:gr3_drawmolecule, draw) do
+      GR3.drawmolecule([1, 2, 3, 4, 5, 6], nil, nil, nil, nil, nil, nil, false)
+      GR3.drawmolecule(Numo::SFloat[[1, 2, 3], [4, 5, 6]])
+      assert_nil GR3.drawmolecule([])
+
+      [[1, 2], [[1, 2], [3, 4]], [[1, 2, 3], [4, 5]], [[[1, 2, 3]]]].each do |positions|
+        assert_raise(ArgumentError) { GR3.drawmolecule(positions) }
+        assert_raise(ArgumentError) { GR3.drawmolecule(positions, nil, nil, nil, nil, nil, nil, false) }
+      end
+    end
+
+    assert_equal [[2, [1, 2, 3, 4, 5, 6]]] * 2, calls
+  end
+
   def test_drawmolecule_sets_positive_camera_planes_for_z_aligned_positions
     [[[0, 0, 0]], [[0, 0, -1], [0, 0, 1]]].each do |positions|
       assert_nil GR3.drawmolecule(positions)
