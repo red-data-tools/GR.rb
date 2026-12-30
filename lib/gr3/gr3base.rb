@@ -9,6 +9,15 @@ module GR3
     ARRAY_TYPES = {
       gr3_init: { 0 => :checked_int },
       gr3_createindexedmesh: { 6 => :checked_int },
+      gr3_triangulate: { 0 => :uint16 },
+      gr3_triangulateindexed: { 0 => :uint16 },
+      gr3_createisosurfacemesh: { 1 => :uint16 },
+      gr3_createxslicemesh: { 1 => :uint16 },
+      gr3_createyslicemesh: { 1 => :uint16 },
+      gr3_createzslicemesh: { 1 => :uint16 },
+      gr3_drawxslicemesh: { 0 => :uint16 },
+      gr3_drawyslicemesh: { 0 => :uint16 },
+      gr3_drawzslicemesh: { 0 => :uint16 },
       gr3_isosurface: { 6 => :checked_int },
       gr_volume: VOLUME_ARRAY_TYPES,
       gr_volume_2pass: VOLUME_ARRAY_TYPES

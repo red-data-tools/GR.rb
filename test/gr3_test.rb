@@ -212,6 +212,31 @@ class GR3Test < Test::Unit::TestCase
     GR3.deletemesh(mesh) if mesh
   end
 
+  def test_triangulate_reads_numo_voxels_as_unsigned_shorts
+    triangles = GRCommons::Fiddley::MemoryPointer.new(:pointer)
+    grid = Numo::UInt16[[[0, 0], [0, 0]], [[65_535, 65_535], [65_535, 65_535]]]
+    count = GR3.triangulate(grid, 32_768, 2, 2, 2, 4, 2, 1, 1, 1, 1, 0, 0, 0, triangles)
+
+    assert_equal 2, count
+  ensure
+    GR3.free(triangles.read_pointer) if triangles
+  end
+
+  def test_prefixed_triangulateindexed_reads_ruby_voxels_as_unsigned_shorts
+    vertices = GRCommons::Fiddley::MemoryPointer.new(:pointer)
+    normals = GRCommons::Fiddley::MemoryPointer.new(:pointer)
+    indices = GRCommons::Fiddley::MemoryPointer.new(:pointer)
+    num_vertices = GRCommons::Fiddley::MemoryPointer.new(:uint)
+    num_indices = GRCommons::Fiddley::MemoryPointer.new(:uint)
+    grid = [0, 0, 0, 0, 65_535, 65_535, 65_535, 65_535]
+    GR3.gr3_triangulateindexed(grid, 32_768, 2, 2, 2, 4, 2, 1, 1, 1, 1, 0, 0, 0,
+                              num_vertices, vertices, normals, num_indices, indices)
+
+    assert_equal [4, 6], [num_vertices.read_uint, num_indices.read_uint]
+  ensure
+    [vertices, normals, indices].compact.each { |output| GR3.free(output.read_pointer) }
+  end
+
   def test_slice_mesh_lifecycle
     meshes = GR3.createslicemeshes(voxel_grid)
     assert_equal 3, meshes.length
