@@ -196,6 +196,31 @@ class GRMTest < Test::Unit::TestCase
       end
     end
 
+    def test_nested_polar_histogram_uses_parent_bin_counts
+      series = GRM::Args.new(theta: [2, 4, 3])
+      args = GRM::Args.new(kind: 'polar_histogram', bin_counts: true, series: [series])
+
+      assert_equal [2, 4, 3], read_integer_array(series, 'theta', 3)
+      assert_equal 1, GRM.plot(args)
+
+      args.push(:bin_counts, false)
+      assert_equal [2.0, 4.0, 3.0], read_double_array(series, 'theta', 3)
+      args.push(:bin_counts, true)
+      assert_equal [2, 4, 3], read_integer_array(series, 'theta', 3)
+    ensure
+      GRM.finalize
+    end
+
+    def test_invalid_nested_counts_leave_the_angles_unchanged
+      first = GRM::Args.new(theta: [2, 4, 3])
+      second = GRM::Args.new(theta: [0.5, 1.5, 2.5])
+      args = GRM::Args.new(kind: 'polar_histogram', series: [first, second])
+
+      assert_raise(ArgumentError) { args.push(:bin_counts, true) }
+      assert_equal 0, GRM.args_contains(args, 'bin_counts')
+      assert_equal [2.0, 4.0, 3.0], read_double_array(first, 'theta', 3)
+    end
+
     def test_series_color_data_follows_plot_kind
       scatter = GRM::Args.new(c: [2, 3])
       bars = GRM::Args.new(c: [4, 5])

@@ -47,6 +47,7 @@ module GRM
       @args.free = FFI['grm_args_delete']
       @children = {}
       @numeric_inputs = {}
+      @inherited_bin_counts = false
       push_initial_values(args)
     end
 
@@ -109,6 +110,21 @@ module GRM
       args.each { |key, value| push(key, value) }
     end
 
+    def validate_bin_counts
+      @numeric_inputs['theta']&.each { |value| checked_integer('theta', value) }
+    end
+
+    def inherit_bin_counts(enabled)
+      return 1 if @inherited_bin_counts == enabled
+
+      theta = @numeric_inputs['theta']
+      as_double = !enabled && GRM.args_contains(@args, 'bin_counts') == 0
+      return 0 if theta && write_numeric_array('theta', theta, as_double: as_double) != 1
+
+      @inherited_bin_counts = enabled
+      1
+    end
+
     def invalidate
       @children.each_value { |children| children.each { |child| child.invalidate } }
       @children.clear
@@ -159,7 +175,8 @@ module GRM
 
     def push_args(key, value)
       child = build_child(key, value, 0)
-      prepare_children(key, [child])
+      return 0 unless prepare_children(key, [child])
+
       store(key, 'a', :voidp, child.address, children: [child])
     end
 
@@ -169,7 +186,8 @@ module GRM
       end
 
       children = values.map.with_index { |value, index| build_child(key, value, index) }
-      prepare_children(key, children)
+      return 0 unless prepare_children(key, children)
+
       packed = children.map(&:address).pack('J*')
       store(key, 'nA', :int, children.size, :voidp, packed, children: children)
     end
@@ -200,24 +218,35 @@ module GRM
 
         ancestor = ancestor.parent
       end
-      apply_series_kinds(children) if key == 'series'
+      return true unless key == 'series'
+
+      bin_counts = bin_counts_enabled?
+      children.each { |child| child.validate_bin_counts } if bin_counts
+      apply_series_kinds(children)
+      children.all? { |child| child.inherit_bin_counts(bin_counts) == 1 }
     end
 
     # GRM selects the integer format for theta by the presence of bin_counts.
     def push_bin_counts(value)
+      count = checked_integer('bin_counts', value == true ? 1 : value) unless [false, 0].include?(value)
+      series = @children.fetch('series', [])
+      enabled = !count.nil? || @inherited_bin_counts
+      series.each { |child| child.validate_bin_counts } if enabled
       theta = @numeric_inputs['theta']
-      if [false, 0].include?(value)
-        return 0 if theta && write_numeric_array('theta', theta, as_double: true) != 1
+      return 0 if theta && write_numeric_array('theta', theta, as_double: !enabled) != 1
+      return 0 unless series.all? { |child| child.inherit_bin_counts(enabled) == 1 }
 
+      if count
+        store('bin_counts', 'i', :int, count)
+      else
         GRM.args_remove(@args, 'bin_counts')
         release_children('bin_counts')
-        return 1
+        1
       end
+    end
 
-      count = value == true ? 1 : checked_integer('bin_counts', value)
-      return 0 if theta && write_numeric_array('theta', theta, as_double: false) != 1
-
-      store('bin_counts', 'i', :int, count)
+    def bin_counts_enabled?
+      @inherited_bin_counts || GRM.args_contains(@args, 'bin_counts') == 1
     end
 
     # Interaction events use integer x/y. Annotations need doubles even
@@ -327,7 +356,7 @@ module GRM
     end
 
     def double_array?(key, values)
-      return GRM.args_contains(@args, 'bin_counts') == 0 if key == 'theta'
+      return !bin_counts_enabled? if key == 'theta'
       return false if INTEGER_ARRAY_KEYS.include?(key)
       return true if DOUBLE_ARRAY_KEYS.include?(key) || DOUBLE_KEYS.include?(key) || COLOR_KEYS.include?(key)
 
