@@ -105,6 +105,19 @@ class GRCommonsGRLibTest < Test::Unit::TestCase
                  )
   end
 
+  def test_recursive_search_ignores_directories_named_like_libraries
+    Dir.mktmpdir do |dir|
+      lib_name = 'libGR[1].so'
+      FileUtils.mkdir_p(File.join(dir, 'a', lib_name))
+      FileUtils.mkdir_p(File.join(dir, 'b'))
+      FileUtils.touch(File.join(dir, 'a', 'libGR1.so'))
+      expected = File.join(dir, 'b', lib_name)
+      FileUtils.touch(expected)
+
+      assert_equal expected, GRCommons::GRLib.recursive_search(lib_name, dir)
+    end
+  end
+
   private
 
   def write_package_config(dir, name, sopath: nil)

@@ -105,10 +105,14 @@ module GRCommons
       # @return path [String, NilClass] Returns the first path found.
       #                                 If not found, nil is returned.
       def recursive_search(name, base_dir)
-        paths = Dir.glob("**/#{name}", base: base_dir).sort
+        base_dir = File.expand_path(base_dir)
+        escaped_name = name.gsub(/[\\*?\[\]{}]/) { |character| "\\#{character}" }
+        paths = Dir.glob("**/#{escaped_name}", base: base_dir).select do |path|
+          File.file?(File.join(base_dir, path))
+        end.sort
         warn "More than one file found: #{paths}" if paths.size > 1
         path = paths.first
-        File.expand_path(path, base_dir) if path
+        File.join(base_dir, path) if path
       end
 
       # Use pkg-config to search for shared libraries
