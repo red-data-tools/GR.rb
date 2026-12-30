@@ -343,36 +343,22 @@ class GRTest < Test::Unit::TestCase
     line_rgb = GR.inqcolor(2)
     marker_rgb = GR.inqcolor(3)
 
-    Dir.mktmpdir do |directory|
-      path = File.join(directory, 'colors.xml')
-      GR.begingraphics(path)
-      begin
-        GR.polyline([0, 1], [0, 1], 2)
-        GR.polymarker([0, 1], [0, 1], 2)
-      ensure
-        GR.endgraphics
-      end
-      attributes = File.read(path).scan(/datrec="([^"]*)"/).flatten
-      assert_equal ["200 #{line_rgb} 200 #{line_rgb}", "200 #{marker_rgb} 200 #{marker_rgb}"], attributes
+    attributes = record_gdp_attributes do
+      GR.polyline([0, 1], [0, 1], 2)
+      GR.polymarker([0, 1], [0, 1], 2)
     end
+    assert_equal ["200 #{line_rgb} 200 #{line_rgb}", "200 #{marker_rgb} 200 #{marker_rgb}"], attributes
   end
 
   def test_gdp_sizes_keep_their_precision_across_input_types
-    Dir.mktmpdir do |directory|
-      path = File.join(directory, 'sizes.xml')
-      x = y = [0, 1]
-      GR.begingraphics(path)
-      begin
-        GR.polyline(x, y, Numo::UInt8[2, 3], 0)
-        GR.polymarker(x, y, Numo::UInt8[2, 3], 0)
-        GR.polyline(x, y, 0.019, 0)
-        GR.polymarker(x, y, 0.019, 0)
-      ensure
-        GR.endgraphics
-      end
-      attributes = File.read(path).scan(/datrec="([^"]*)"/).flatten
-      assert_equal ['200 0 300 0', '200 0 300 0', '2 0 2 0', '2 0 2 0'], attributes
+    x = y = [0, 1]
+    attributes = record_gdp_attributes do
+      GR.polyline(x, y, Numo::UInt8[2, 3], 0)
+      GR.polymarker(x, y, Numo::UInt8[2, 3], 0)
+      GR.polyline(x, y, 0.019, 0)
+      GR.polymarker(x, y, 0.019, 0)
     end
+    assert_equal ['200 0 300 0', '200 0 300 0', '2 0 2 0', '2 0 2 0'], attributes
   end
 
   def test_nonuniform_cell_array_validation
@@ -449,5 +435,23 @@ class GRTest < Test::Unit::TestCase
     assert_nil GR.setcoordxform(matrix)
     assert_nil GR.setcoordxform(Numo::DFloat.cast(matrix))
     assert_nil GR.setcoordxform(matrix.flatten)
+  end
+
+  private
+
+  def record_gdp_attributes
+    Dir.mktmpdir do |directory|
+      Dir.chdir(directory) do
+        # GR treats a colon as a stream separator, including in Windows drive paths.
+        path = 'graphics.xml'
+        GR.begingraphics(path)
+        begin
+          yield
+        ensure
+          GR.endgraphics
+        end
+        File.read(path).scan(/datrec="([^"]*)"/).flatten
+      end
+    end
   end
 end
