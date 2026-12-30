@@ -842,12 +842,6 @@ module GR
       inquiry_int { |pt| super(pt) }
     end
 
-    # @!method gr_setresizebehaviour
-
-    def inqresizebehaviour
-      inquiry_int { |pt| super(pt) }
-    end
-
     def inqnominalsize
       inquiry_double { |pt| super(pt) }
     end
