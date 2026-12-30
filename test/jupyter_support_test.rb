@@ -64,6 +64,17 @@ class JupyterSupportTest < Test::Unit::TestCase
     end
   end
 
+  def test_show_uses_the_extension_written_by_gks
+    Dir.mktmpdir do |directory|
+      ENV['GKS_FILEPATH'] = File.join(directory, 'plot.v1.old')
+      { 'svg' => 'svg', '382' => 'svg', 'jpeg' => 'jpg' }.each do |type, extension|
+        ENV['GKS_WSTYPE'] = type
+        File.binwrite(File.join(directory, "plot.v1.#{extension}"), type)
+        assert_equal type, @host.show(false)
+      end
+    end
+  end
+
   def test_video_formats
     { 'webm' => 'video/webm', 'mov' => 'movie/quicktime' }.each do |type, mime|
       with_output(type, type, "#{type}-data") do

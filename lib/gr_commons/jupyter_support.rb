@@ -7,7 +7,7 @@ module GRCommons
     def self.extended(_obj)
       require 'tmpdir'
       ENV['GKS_WSTYPE'] = 'svg'
-      ENV['GKS_FILEPATH'] = Dir::Tmpname.create('plot-') {}
+      ENV['GKS_FILEPATH'] = Dir::Tmpname.create(['plot-', '.svg']) {}
     end
 
     # Display your plot in Jupyter Notebook / Lab
@@ -16,16 +16,17 @@ module GRCommons
       sleep 0.5
       type = ENV['GKS_WSTYPE']
       extension, mime = case type
-                        when 'svg' then ['svg', 'image/svg+xml']
+                        when 'svg', '382' then ['svg', 'image/svg+xml']
                         when 'png', '322', '140' then ['png', 'image/png']
-                        when 'jpg', '321', '144' then ['jpg', 'image/jpeg']
+                        when 'jpg', 'jpeg', '321', '144' then ['jpg', 'image/jpeg']
                         when 'gif', '130' then ['gif', 'image/gif']
                         when 'webm', 'ogg', 'mp4', 'mov' then [type, nil]
                         end
       filename = ENV['GKS_FILEPATH']
       return unless extension && filename
 
-      path = "#{filename}.#{extension}"
+      # GKS replaces everything from the last dot in the configured path.
+      path = "#{filename.sub(/\.[^.]*\z/, '')}.#{extension}"
       return unless File.file?(path)
 
       if mime
