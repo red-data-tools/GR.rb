@@ -627,23 +627,7 @@ module GR3
       bond_delta ||= 1.0
       bond_radius ||= 0.1
 
-      if set_camera
-        deg2rad = ->(degree) { degree * Math::PI / 180 } # room for improvement
-        cx, cy, cz = *positions.mean(axis: 0)
-        dx, dy, dz = *positions.ptp(axis: 0)
-        radius = radii.max
-        half_fov = deg2rad.call(45) / 2
-        d = [[dx, dy].max / (2 * Math.tan(half_fov)) + 3, radius / Math.sin(half_fov)].max
-        r = dz / 2 + d
-        rx = r * Math.sin(deg2rad.call(tilt)) * Math.sin(deg2rad.call(rotation))
-        ry = r * Math.sin(deg2rad.call(tilt)) * Math.cos(deg2rad.call(rotation))
-        rz = r * Math.cos(deg2rad.call(tilt))
-        ux = Math.sin(deg2rad.call(tilt + 90)) * Math.sin(deg2rad.call(rotation))
-        uy = Math.sin(deg2rad.call(tilt + 90)) * Math.cos(deg2rad.call(rotation))
-        uz = Math.cos(deg2rad.call(tilt + 90))
-        cameralookat(cx + rx, cy + ry, cz + rz, cx, cy, cz, ux, uy, uz)
-        setcameraprojectionparameters(45, [d - radius - 3, 0.1].max, d + dz + radius + 3)
-      end
+      set_molecule_camera(positions, radii, rotation, tilt) if set_camera
 
       super(n, positions, colors, radii, bond_radius, bond_color, bond_delta)
 
@@ -962,6 +946,38 @@ module GR3
       end
 
       raise ArgumentError, error
+    end
+
+    def set_molecule_camera(positions, radii, rotation, tilt)
+      rotation = rotation * Math::PI / 180
+      tilt = tilt * Math::PI / 180
+      sin_rotation, cos_rotation = Math.sin(rotation), Math.cos(rotation)
+      sin_tilt, cos_tilt = Math.sin(tilt), Math.cos(tilt)
+      towards_camera = Numo::DFloat[sin_tilt * sin_rotation, sin_tilt * cos_rotation, cos_tilt]
+      up = [cos_tilt * sin_rotation, cos_tilt * cos_rotation, -sin_tilt]
+      right = [cos_rotation, -sin_rotation, 0]
+
+      positions = Numo::DFloat.cast(positions)
+      center = (positions.min(axis: 0) + positions.max(axis: 0)) / 2
+      relative = positions - center
+      depth = (relative * towards_camera).sum(axis: 1)
+      horizontal = (relative * right).sum(axis: 1).abs
+      vertical = (relative * up).sum(axis: 1).abs
+
+      fov = 45
+      half_fov = fov * Math::PI / 360
+      padding = 3.0
+      # Keep each atom's sphere inside the horizontal and vertical planes of a square view.
+      radius_margin = radii / Math.sin(half_fov)
+      distance = [horizontal, vertical].map do |extent|
+        (depth + extent / Math.tan(half_fov) + radius_margin).max
+      end.max + padding
+      near = [distance - (depth + radii).max - padding, 0.1].max
+      far = distance - (depth - radii).min + padding
+
+      camera = center + towards_camera * distance
+      cameralookat(*camera, *center, *up)
+      setcameraprojectionparameters(fov, near, far)
     end
 
     def draw_slice_mesh(position, direction, up, color, scale)

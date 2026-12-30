@@ -456,6 +456,34 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_drawmolecule_frames_all_atoms_at_the_requested_camera_angle
+    cases = [
+      [[[0, 0, -10], [0, 0, 10]], 90, 90],
+      [[[0, 0, 0], [0, 1, 0], [0, 0, 60]], 0, 0]
+    ]
+    with_ffi_stub(:gr3_drawmolecule, ->(*) {}) do
+      cases.each do |positions, rotation, tilt|
+        radii = [1.0] * positions.length
+        GR3.drawmolecule(positions, nil, radii, nil, nil, nil, nil, true, rotation, tilt)
+        fov, near, far = GR3.getcameraprojectionparameters
+        half_fov = fov * Math::PI / 360
+        view = GR3.getviewmatrix
+
+        positions.zip(radii).each do |(x, y, z), radius|
+          horizontal, vertical, camera_z = 3.times.map do |axis|
+            view[axis] * x + view[4 + axis] * y + view[8 + axis] * z + view[12 + axis]
+          end
+          depth = -camera_z
+          assert_operator depth - radius, :>=, near
+          assert_operator depth + radius, :<=, far
+          [horizontal.abs, vertical.abs].each do |extent|
+            assert_operator extent * Math.cos(half_fov) + radius, :<=, depth * Math.sin(half_fov)
+          end
+        end
+      end
+    end
+  end
+
   def test_drawspins_counts_vectors_in_flat_nested_and_numo_arrays
     positions = [[-1, 0, 0], [1, 0, 0]]
     directions = [[0, 0, 1], [0, 0, 1]]
