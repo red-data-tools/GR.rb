@@ -57,6 +57,14 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [1.0, 1.0, 1.0], col[0]
   end
 
+  def test_prefixed_gr3_method_uses_the_same_array_type
+    position = [0.125, 0.25, 0.5]
+    color = Numo::SFloat[0.5, 0.25, 0.125]
+    GR3.gr3_setlightsources(1, position, color)
+
+    assert_equal [1, [position], [color.to_a]], GR3.getlightsources(1)
+  end
+
   def test_cameraprojectionparameters
     GR3.setcameraprojectionparameters(45.0, 0.1, 100.0)
     vfov, znear, zfar = GR3.getcameraprojectionparameters
