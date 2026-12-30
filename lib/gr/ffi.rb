@@ -17,6 +17,16 @@ module GR
 
     extend GRCommons::TryExtern
 
+    # Release result buffers allocated with malloc by GR. RubyInstaller and its
+    # GR package use the same Windows C runtime.
+    def self.free_buffer(pointer)
+      @free_buffer ||= Fiddle::Function.new(
+        Gem.win_platform? ? Fiddle::RUBY_FREE : handler.sym('free'),
+        [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOID
+      )
+      @free_buffer.call(pointer)
+    end
+
     # https://github.com/sciapp/gr/blob/master/lib/gr/gr.h
     # keep same order
 

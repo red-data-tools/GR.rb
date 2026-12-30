@@ -1838,17 +1838,21 @@ module GR
     #
     # @!method drawarrow
 
-    # @return [Integer]
+    # @return [Array] Image width, height and pixels, or [0, 0, []] on failure.
     def readimage(path)
-      # Feel free to make a pull request if you catch a mistake
-      # or you have an idea to improve it.
-      data = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INTPTR_T, Fiddle::RUBY_FREE)
-      w, h = inquiry [:int, :int] do |width, height|
-        # data is a pointer of a pointer
-        super(path, width, height, data)
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |data|
+        width, height = inquiry %i[int int] do |w, h|
+          return [0, 0, []] unless super(path, w, h, data).zero?
+        end
+        pixels = data.ptr
+        return [0, 0, []] if pixels.null?
+
+        begin
+          [width, height, pixels.to_str(width * height * Fiddle::SIZEOF_INT).unpack('L*')]
+        ensure
+          FFI.free_buffer(pixels)
+        end
       end
-      d = data.ptr.to_str(w * h * Fiddle::SIZEOF_INT).unpack('L*') # UInt32
-      [w, h, d]
     end
 
     # Draw an image into a given rectangular area.
@@ -1989,22 +1993,20 @@ module GR
     # @!method uselinespec
 
     def delaunay(x, y)
-      # Feel free to make a pull request if you catch a mistake
-      # or you have an idea to improve it.
       npoints = equal_length(x, y)
-      triangles = Fiddle::Pointer.malloc(Fiddle::SIZEOF_INTPTR_T, Fiddle::RUBY_FREE)
-      dim = 3
-      n_tri = inquiry_int do |ntri|
-        super(npoints, x, y, ntri, triangles)
-      end
-      if n_tri > 0
-        tri = triangles.ptr.to_str(dim * n_tri * Fiddle::SIZEOF_INT).unpack('l*') # Int32
-        # Ruby  : 0-based indexing
-        # Julia : 1-based indexing
-        tri = tri.each_slice(dim).to_a
-        [n_tri, tri]
-      else
-        0
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |triangles|
+        count = inquiry_int { |ntri| super(npoints, x, y, ntri, triangles) }
+        indices = triangles.ptr
+        return 0 if indices.null?
+
+        begin
+          return 0 unless count.positive?
+
+          vertices = indices.to_str(3 * count * Fiddle::SIZEOF_INT).unpack('l*')
+          [count, vertices.each_slice(3).to_a]
+        ensure
+          FFI.free_buffer(indices)
+        end
       end
     end
 

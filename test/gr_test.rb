@@ -246,6 +246,7 @@ class GRTest < Test::Unit::TestCase
     assert_equal 50 * 50, data.length
     assert_true(data.all? { |i| i >= 0 })
     assert_equal '11a9f559a454bf1882ba2c5cb6044310', Digest::MD5.hexdigest(data.join)
+    assert_equal [0, 0, []], GR.readimage("#{__FILE__}.missing")
   end
 
   def test_beginprint_closes_output_when_drawing_raises
