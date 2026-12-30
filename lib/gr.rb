@@ -1188,7 +1188,7 @@ module GR
     def drawaxes(x_axis = nil, y_axis = nil, option = 1)
       c_x = x_axis && __axis_to_c_axis(x_axis, default_spec: 'X')
       c_y = y_axis && __axis_to_c_axis(y_axis, default_spec: 'Y')
-      FFI.gr_drawaxes(c_x&.to_ptr, c_y&.to_ptr, option)
+      FFI.gr_drawaxes(c_x, c_y, option)
     end
 
     # Create axes in the current workspace and supply a custom function for
@@ -2593,22 +2593,23 @@ module GR
     end
 
     def getformat(origin, min, max, tick_width, major)
-      ref = FFI::FormatReference.malloc
+      ref = FFI::FormatReference.malloc(Fiddle::RUBY_FREE)
       super(ref, origin, min, max, tick_width, major)
       ref
     end
 
     def ftoa(value, format_ref)
-      string = Fiddle::Pointer.malloc(256)
-      super(string, value, format_ref)
-      string.to_s
+      Fiddle::Pointer.malloc(256, Fiddle::RUBY_FREE) do |string|
+        super(string, value, format_ref)
+        string.to_s
+      end
     end
 
     private
 
     # Convert high-level GRAxis into low-level FFI::Axis
     def __axis_to_c_axis(axis, for_generation: false, default_spec: nil)
-      c_axis = FFI::Axis.malloc
+      c_axis = FFI::Axis.malloc(Fiddle::RUBY_FREE)
       # Keep references to allocated memory to prevent GC
       memory_refs = []
 
