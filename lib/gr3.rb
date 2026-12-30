@@ -997,7 +997,7 @@ module GR3
       if grid.is_a?(Numo::SFloat) || grid.is_a?(Numo::DFloat)
         input_max = 1.0
         values = grid.clip(0, 1).cast_to(Numo::DFloat)
-      elsif narray?(grid) && grid.class.const_defined?(:MAX) && grid.class::MAX.is_a?(Integer)
+      elsif grid.class.const_defined?(:MAX) && grid.class::MAX.is_a?(Integer)
         input_max = grid.class::MAX.to_f
         values = grid.cast_to(Numo::DFloat).clip(0, nil)
       else

@@ -7,7 +7,6 @@ module GR3
 
     VOLUME_ARRAY_TYPES = { 3 => :double, 5 => :double, 6 => :double }.freeze
     ARRAY_TYPES = {
-      gr3_init: { 0 => :checked_int },
       gr3_createindexedmesh: { 6 => :checked_int },
       gr3_triangulate: { 0 => :uint16 },
       gr3_triangulateindexed: { 0 => :uint16 },
