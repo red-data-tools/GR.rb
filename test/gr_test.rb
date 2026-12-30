@@ -5,6 +5,7 @@ require_relative '../lib/gr'
 
 require 'digest/md5'
 require 'numo/narray'
+require 'tmpdir'
 
 class GRTest < Test::Unit::TestCase
   def setup
@@ -245,6 +246,22 @@ class GRTest < Test::Unit::TestCase
     assert_equal 50 * 50, data.length
     assert_true(data.all? { |i| i >= 0 })
     assert_equal '11a9f559a454bf1882ba2c5cb6044310', Digest::MD5.hexdigest(data.join)
+  end
+
+  def test_beginprint_closes_output_when_drawing_raises
+    Dir.mktmpdir do |directory|
+      first = File.join(directory, 'first.svg')
+      second = File.join(directory, 'second.svg')
+
+      assert_raise(RuntimeError) do
+        GR.beginprint(first) do
+          GR.polyline([0, 1], [0, 1])
+          raise 'drawing failed'
+        end
+      end
+      assert_nil GR.beginprint(second) { GR.polyline([0, 1], [0, 1]) }
+      assert File.file?(second)
+    end
   end
 
   def test_hsvtorgb

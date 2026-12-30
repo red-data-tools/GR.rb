@@ -1648,8 +1648,12 @@ module GR
       super(file_path)
       return unless block_given?
 
-      yield
-      endprint
+      begin
+        yield
+      ensure
+        endprint
+      end
+      nil
     end
 
     # Open and activate a print device with the given layout attributes.
