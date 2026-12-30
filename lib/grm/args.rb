@@ -45,8 +45,6 @@ module GRM
       raise Error, 'Could not allocate GRM arguments' if @args.null?
 
       @args.free = FFI['grm_args_delete']
-      # Keep Ruby objects that back pointers passed to GRM alive.
-      @references = []
       @children = {}
       @numeric_inputs = {}
       push_initial_values(args)
@@ -89,7 +87,7 @@ module GRM
       @kind = nil
       @series_kind = nil
       @numeric_inputs.clear
-      @references.clear
+      nil
     end
 
     def address
@@ -114,7 +112,6 @@ module GRM
     def invalidate
       @children.each_value { |children| children.each { |child| child.invalidate } }
       @children.clear
-      @references.clear
       @numeric_inputs.clear
       @args = nil
       @parent = nil
@@ -284,9 +281,7 @@ module GRM
       raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key)
 
       self.plot_kind = values.dup if key == 'kind'
-      @references.concat(values)
-      addresses = values.map { |value| Fiddle::Pointer[value].to_i }
-      push_buffer(key, 'nS', values.size, addresses.pack('J*'))
+      push_buffer(key, 'nS', values.size, values.pack('p*'))
     end
 
     def push_matrix(key, rows)
@@ -307,7 +302,6 @@ module GRM
 
       rows.each { |row| validate_numbers(key, row) }
       down, up = rows.map { |row| row.pack('d*') }
-      @references.push(down, up)
       store(key, 'nDnD', :int, cols, :voidp, down, :int, cols, :voidp, up)
     end
 
@@ -352,7 +346,7 @@ module GRM
     end
 
     def push_buffer(key, format, count, packed)
-      @references << packed
+      # GRM copies numeric arrays and strings during the call.
       store(key, format, :int, count, :voidp, packed)
     end
 

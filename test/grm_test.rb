@@ -4,6 +4,7 @@ require_relative 'test_helper'
 
 require 'fiddle'
 require 'numo/narray'
+require 'weakref'
 
 class GRMTest < Test::Unit::TestCase
   class << self
@@ -98,6 +99,21 @@ class GRMTest < Test::Unit::TestCase
           Fiddle::Pointer.read(value_address, 5)
         end
         assert_equal(%w[hello world], values)
+      end
+    end
+
+    def test_native_string_array_outlives_its_ruby_input
+      args = GRM::Args.new
+      source = String.new('native label')
+      reference = WeakRef.new(source)
+      args.push(:labels, [source])
+      source = nil
+      GC.start
+
+      assert(!reference.weakref_alive?)
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'labels', 'S', :voidp, output)
+        assert_equal 'native label', output.ptr.ptr.to_s
       end
     end
 
