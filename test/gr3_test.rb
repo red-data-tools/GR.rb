@@ -447,6 +447,28 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [[2, [1, 2, 3, 4, 5, 6]]] * 2, calls
   end
 
+  def test_drawmolecule_skips_the_native_bond_batch_when_there_are_no_bonds
+    cutoffs = []
+    draw = ->(_n, _positions, _colors, _radii, _radius, _color, cutoff) { cutoffs << cutoff }
+    with_ffi_stub(:gr3_drawmolecule, draw) do
+      GR3.drawmolecule([[0, 0, 0]])
+      GR3.drawmolecule([[0, 0, 0], [0, 0, 10]])
+      GR3.drawmolecule([[0, 0, 0], [0, 0, 1]])
+      GR3.drawmolecule([[0, 0, -0.25], [0, 0, 0.25]])
+      GR3.drawmolecule([[0, 0, 0], [0, 0, 10]], nil, nil, nil, nil, nil, 11)
+    end
+
+    assert_equal [-1.0, -1.0, -1.0, 1.0, 11], cutoffs
+  end
+
+  def test_drawcylindermesh_skips_empty_batches
+    draw = ->(*) { flunk 'The native cylinder renderer received an empty batch' }
+    with_ffi_stub(:gr3_drawcylindermesh, draw) do
+      assert_nil GR3.drawcylindermesh(0, [], [], [], [], [])
+      assert_nil GR3.gr3_drawcylindermesh(0, [], [], [], [], [])
+    end
+  end
+
   def test_drawmolecule_sets_positive_camera_planes_for_z_aligned_positions
     [[[0, 0, 0]], [[0, 0, -1], [0, 0, 1]]].each do |positions|
       assert_nil GR3.drawmolecule(positions)

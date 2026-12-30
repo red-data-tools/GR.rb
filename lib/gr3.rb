@@ -413,7 +413,17 @@ module GR3
     # @!method drawconemesh
 
     # This function allows drawing a cylinder without requiring a mesh.
-    # @!method drawcylindermesh
+    def drawcylindermesh(n, positions, directions, colors, radii, lengths)
+      return if 0.eql?(n)
+
+      super
+    end
+
+    def gr3_drawcylindermesh(n, positions, directions, colors, radii, lengths)
+      return if 0.eql?(n)
+
+      super
+    end
 
     # This function allows drawing a sphere without requiring a mesh.
     # @!method drawspheremesh
@@ -627,6 +637,9 @@ module GR3
       bond_delta ||= 1.0
       bond_radius ||= 0.1
 
+      # GR3's software renderer can hang on an empty cylinder batch. A negative
+      # bond cutoff tells GR3 to draw the atoms without submitting that batch.
+      bond_delta = -1.0 unless molecule_has_bonds?(positions, bond_delta)
       set_molecule_camera(positions, radii, rotation, tilt) if set_camera
 
       super(n, positions, colors, radii, bond_radius, bond_color, bond_delta)
@@ -946,6 +959,32 @@ module GR3
       end
 
       raise ArgumentError, error
+    end
+
+    def molecule_has_bonds?(positions, bond_delta)
+      bond_delta = [bond_delta].pack('f').unpack1('f')
+      return false unless bond_delta.positive? && positions.shape.first >= 2
+
+      # Match the tolerance used by GR3 when comparing squared distances.
+      max_distance_squared = [bond_delta**2].pack('f').unpack1('f') - 0.001
+      return false if max_distance_squared.negative?
+
+      cells = {}
+      neighbor_offsets = [-1, 0, 1].repeated_permutation(3).to_a
+      positions.to_host.to_a.each do |x, y, z|
+        ix, iy, iz = [x, y, z].map { |coordinate| (coordinate / bond_delta).floor }
+        neighbor_offsets.each do |dx, dy, dz|
+          neighbors = cells[[ix + dx, iy + dy, iz + dz]]
+          next unless neighbors
+
+          has_bond = neighbors.any? do |other_x, other_y, other_z|
+            (x - other_x)**2 + (y - other_y)**2 + (z - other_z)**2 <= max_distance_squared
+          end
+          return true if has_bond
+        end
+        (cells[[ix, iy, iz]] ||= []) << [x, y, z]
+      end
+      false
     end
 
     def set_molecule_camera(positions, radii, rotation, tilt)
