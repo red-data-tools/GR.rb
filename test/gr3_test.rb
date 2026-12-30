@@ -251,6 +251,22 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_draw_slice_helpers_supply_color_components_for_the_active_alpha_mode
+    colors = []
+    draw = ->(_mesh, _count, _position, _direction, _up, color, _scale) { colors << color.unpack('f*') }
+    with_ffi_stub(:gr3_drawmesh, draw) do
+      GR3.setalphamode(GR3::TRANSPARENCY_TRANSMIT)
+      GR3.drawxslicemesh(voxel_grid)
+      GR3.drawyslicemesh(voxel_grid, 0.5, nil, nil, [0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 0, 0, 0.5])
+      GR3.setalphamode(GR3::TRANSPARENCY_FILTER)
+      GR3.drawzslicemesh(voxel_grid)
+      GR3.drawslicemeshes(voxel_grid, 0.5, nil, 0.5)
+    end
+
+    assert_equal [[1, 1, 1, 1], [1, 0, 0, 0.5], [1, 1, 1, 1, 1, 1],
+                  [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], colors
+  end
+
   def test_surface_and_isosurface_helpers
     assert_nil GR3.surface([0, 1], [0, 1], [0, 1, 1, 0], 3)
 

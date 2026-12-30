@@ -801,6 +801,7 @@ module GR3
     def drawxslicemesh(grid, x = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
+      color = slice_draw_color(color)
       mesh = createxslicemesh(grid, x, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
       deletemesh(mesh)
@@ -822,6 +823,7 @@ module GR3
     def drawyslicemesh(grid, y = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
+      color = slice_draw_color(color)
       mesh = createyslicemesh(grid, y, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
       deletemesh(mesh)
@@ -843,6 +845,7 @@ module GR3
     def drawzslicemesh(grid, z = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
+      color = slice_draw_color(color)
       mesh = createzslicemesh(grid, z, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
       deletemesh(mesh)
@@ -869,6 +872,7 @@ module GR3
     def drawslicemeshes(grid, x = nil, y = nil, z = nil, step = nil,
                         offset = nil, position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                         color = [1, 1, 1], scale = [1, 1, 1])
+      color = slice_draw_color(color)
       meshes = createslicemeshes(grid, x, y, z, step, offset)
       meshes.each do |mesh|
         if mesh
@@ -889,6 +893,21 @@ module GR3
     end
 
     private
+
+    def slice_draw_color(color)
+      return color unless color.is_a?(Array) || narray?(color)
+
+      components = color.to_a.flatten
+      count = case getalphamode
+              when TRANSPARENCY_TRANSMIT then 4
+              when TRANSPARENCY_FILTER then 6
+              else 3
+              end
+      return components + [1.0] * (count - 3) if components.length == 3
+      return components if components.length >= count
+
+      raise ArgumentError, "Expected RGB or at least #{count} color components for the active alpha mode"
+    end
 
     def validate_isosurface_dimensions(shape)
       # gr3_isosurface uses nx as the loop bound for all three axes.
