@@ -394,15 +394,31 @@ class GR3Test < Test::Unit::TestCase
       end
       assert_raise(ArgumentError) { GR3.volume([[[0, 1], [1]]], GR3::VOLUME_MIP) }
     end
+  end
 
+  def test_volume_packs_the_x_axis_contiguously
+    grid = Array.new(2) do |x|
+      Array.new(3) { |y| Array.new(4) { |z| 100 * x + 10 * y + z } }
+    end
     volume = lambda do |nx, ny, nz, values, algorithm, dmin, dmax|
-      assert_equal [1, 2, 3, GR3::VOLUME_MIP], [nx, ny, nz, algorithm]
-      assert_equal [0, 1, 2, 3, 4, 5], values.unpack('d*')
+      assert_equal [2, 3, 4, GR3::VOLUME_MIP], [nx, ny, nz, algorithm]
+      assert_equal [0, 100, 10, 110, 20, 120, 1, 101, 11, 111, 21, 121,
+                    2, 102, 12, 112, 22, 122, 3, 103, 13, 113, 23, 123], values.unpack('d*')
       dmin.write_double(0)
-      dmax.write_double(5)
+      dmax.write_double(123)
     end
     with_ffi_stub(:gr_volume, volume) do
-      assert_equal [0, 5], GR3.volume([[[0, 1, 2], [3, 4, 5]]], GR3::VOLUME_MIP)
+      assert_equal [0, 123], GR3.volume(grid, GR3::VOLUME_MIP)
+      assert_equal [0, 123], GR3.volume(Numo::SFloat.cast(grid), GR3::VOLUME_MIP)
+    end
+  end
+
+  def test_volume_rejects_unsupported_algorithms
+    volume = ->(*) { flunk 'The native volume renderer received an unsupported algorithm' }
+    with_ffi_stub(:gr_volume, volume) do
+      [-1, 3, 1.5].each do |algorithm|
+        assert_raise(ArgumentError) { GR3.volume([[[0, 1]]], algorithm) }
+      end
     end
   end
 

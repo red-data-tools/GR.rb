@@ -883,10 +883,17 @@ module GR3
       meshes&.compact&.each { |mesh| deletemesh(mesh) }
     end
 
+    # Draw a three-dimensional volume with axes in x, y, z order.
+    #
+    # @return [Array<Float>] the minimum and maximum intensity used for the colormap
     def volume(data, algorithm)
       shape = grid_shape(data, 3)
       raise ArgumentError, 'Expected a nonempty three-dimensional volume' unless shape
+      unless [VOLUME_EMISSION, VOLUME_ABSORPTION, VOLUME_MIP].include?(algorithm)
+        raise ArgumentError, 'Unknown volume rendering algorithm'
+      end
 
+      data = volume_data_in_native_order(data, shape)
       inquiry %i[double double] do |dmin, dmax|
         dmin.write_double(-1)
         dmax.write_double(-1)
@@ -895,6 +902,16 @@ module GR3
     end
 
     private
+
+    def volume_data_in_native_order(data, shape)
+      # GR reads consecutive samples along x. Ruby and Numo normally pack the last axis first.
+      return data.to_host.transpose(2, 1, 0) if narray?(data)
+
+      _, ny, nz = shape
+      Array.new(nz) do |z|
+        Array.new(ny) { |y| data.map { |plane| plane[y][z] } }
+      end
+    end
 
     def grid_shape(data, dimensions)
       if narray?(data)
