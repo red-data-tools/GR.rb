@@ -610,7 +610,9 @@ module GR3
         deg2rad = ->(degree) { degree * Math::PI / 180 } # room for improvement
         cx, cy, cz = *positions.mean(axis: 0)
         dx, dy, dz = *positions.ptp(axis: 0)
-        d = [dx, dy].max / 2 / 0.4142 + 3
+        radius = radii.max
+        half_fov = deg2rad.call(45) / 2
+        d = [[dx, dy].max / (2 * Math.tan(half_fov)) + 3, radius / Math.sin(half_fov)].max
         r = dz / 2 + d
         rx = r * Math.sin(deg2rad.call(tilt)) * Math.sin(deg2rad.call(rotation))
         ry = r * Math.sin(deg2rad.call(tilt)) * Math.cos(deg2rad.call(rotation))
@@ -619,7 +621,7 @@ module GR3
         uy = Math.sin(deg2rad.call(tilt + 90)) * Math.cos(deg2rad.call(rotation))
         uz = Math.cos(deg2rad.call(tilt + 90))
         cameralookat(cx + rx, cy + ry, cz + rz, cx, cy, cz, ux, uy, uz)
-        setcameraprojectionparameters(45, d - radii.max - 3, d + dz + radii.max + 3)
+        setcameraprojectionparameters(45, [d - radius - 3, 0.1].max, d + dz + radius + 3)
       end
 
       super(n, positions, colors, radii, bond_radius, bond_color, bond_delta)

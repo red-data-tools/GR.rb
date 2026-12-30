@@ -338,6 +338,15 @@ class GR3Test < Test::Unit::TestCase
     )
   end
 
+  def test_drawmolecule_sets_positive_camera_planes_for_z_aligned_positions
+    [[[0, 0, 0]], [[0, 0, -1], [0, 0, 1]]].each do |positions|
+      assert_nil GR3.drawmolecule(positions)
+      _, near, far = GR3.getcameraprojectionparameters
+      assert_operator near, :>, 0
+      assert_operator far, :>, near
+    end
+  end
+
   def test_drawspins_counts_vectors_in_flat_nested_and_numo_arrays
     positions = [[-1, 0, 0], [1, 0, 0]]
     directions = [[0, 0, 1], [0, 0, 1]]
