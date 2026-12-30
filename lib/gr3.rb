@@ -225,6 +225,7 @@ module GR3
     #
     # @return [Integer]
     def createmesh_nocopy(n, vertices, normals, colors)
+      vertices, normals, colors = resolve_mesh_buffers(vertices, normals, colors)
       if ruby_mesh_buffers?(vertices, normals, colors)
         return createmesh(n, vertices, normals, colors)
       end
@@ -235,11 +236,12 @@ module GR3
     end
 
     def gr3_createmesh_nocopy(mesh, n, vertices, normals, colors)
+      vertices, normals, colors = resolve_mesh_buffers(vertices, normals, colors)
       if ruby_mesh_buffers?(vertices, normals, colors)
         return gr3_createmesh(mesh, n, vertices, normals, colors)
       end
 
-      super
+      super(mesh, n, vertices, normals, colors)
     end
 
     # This function creates a int from vertex position, normal and color data.
@@ -266,6 +268,7 @@ module GR3
     #
     # @return [Integer]
     def createindexedmesh_nocopy(num_vertices, vertices, normals, colors, num_indices, indices)
+      vertices, normals, colors, indices = resolve_mesh_buffers(vertices, normals, colors, indices)
       if ruby_mesh_buffers?(vertices, normals, colors, indices)
         return createindexedmesh(num_vertices, vertices, normals, colors, num_indices, indices)
       end
@@ -276,11 +279,12 @@ module GR3
     end
 
     def gr3_createindexedmesh_nocopy(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
+      vertices, normals, colors, indices = resolve_mesh_buffers(vertices, normals, colors, indices)
       if ruby_mesh_buffers?(vertices, normals, colors, indices)
         return gr3_createindexedmesh(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
       end
 
-      super
+      super(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
     end
 
     # This function creates an indexed mesh from vertex information (position,
@@ -939,6 +943,16 @@ module GR3
     end
 
     # GR3 frees the buffers passed to its no-copy functions.
+    def resolve_mesh_buffers(*buffers)
+      buffers.map do |buffer|
+        if !buffer.is_a?(Array) && !narray?(buffer) && buffer.respond_to?(:to_gr)
+          buffer.to_gr
+        else
+          buffer
+        end
+      end
+    end
+
     def ruby_mesh_buffers?(*buffers)
       ruby_owned = buffers.count { |buffer| buffer.is_a?(Array) || buffer.is_a?(String) || narray?(buffer) }
       return false if ruby_owned.zero?

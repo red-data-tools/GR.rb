@@ -187,6 +187,21 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_nocopy_mesh_resolves_to_gr_buffers_before_transferring_ownership
+    packed_vertices = triangle_vertices.pack('f*')
+    vertices = Object.new
+    vertices.define_singleton_method(:to_gr) { packed_vertices }
+    native_nocopy = ->(*) { flunk 'The native no-copy function received a Ruby buffer' }
+
+    with_ffi_stub(:gr3_createmesh_nocopy, native_nocopy) do
+      mesh = GR3.createmesh_nocopy(3, vertices, triangle_normals, triangle_colors)
+      GR3.deletemesh(mesh)
+      output = GRCommons::Fiddley::MemoryPointer.new(:int)
+      assert_equal 0, GR3.gr3_createmesh_nocopy(output, 3, vertices, triangle_normals, triangle_colors)
+      GR3.deletemesh(output.read_int)
+    end
+  end
+
   def test_surface_mesh_lifecycle
     mesh = GR3.createsurfacemesh(2, 2, [0, 1], [0, 1], [0, 1, 1, 0])
     assert_kind_of Integer, mesh
