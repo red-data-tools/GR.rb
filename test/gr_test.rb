@@ -274,6 +274,17 @@ class GRTest < Test::Unit::TestCase
                  GR.reducepoints([10, 4, 7, 1], [2, 6, 10, 14], 2)
   end
 
+  def test_reducepoints_returns_only_input_points
+    x = [10, 20, 30, 40, 50]
+    y = [3, 5, 1, 4, 2]
+    assert_equal [[30.0, 20.0, 50.0], [1.0, 5.0, 2.0]], GR.reducepoints(x, y, 3)
+    assert_equal [[50.0], [2.0]], GR.reducepoints(x, y, 1)
+    assert_equal [[], []], GR.reducepoints(x, y, 0)
+    assert_equal [x, y], GR.reducepoints(x, y, 5)
+    assert_equal [x, y], GR.reducepoints(Numo::Int32.cast(x), Numo::Int32.cast(y), 6)
+    assert_raise(ArgumentError) { GR.reducepoints(x, y, -1) }
+  end
+
   def test_hexbin_2pass
     result = GR.hexbin_2pass([0, 1, 2], [0, 1, 2], 10)
     assert_kind_of GR::FFI::Hexbin2Pass, result

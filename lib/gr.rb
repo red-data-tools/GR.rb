@@ -2006,6 +2006,7 @@ module GR
     end
 
     # Reduces the number of points of the x and y array.
+    # An odd count keeps the final input point after GR's min/max pairs.
     #
     # @param n [Integer] The requested number of points
     # @param x [Array, NArray] The x value array
@@ -2013,10 +2014,22 @@ module GR
     #
     def reducepoints(xd, yd, n)
       nd = equal_length(xd, yd)
-      inquiry [{ double: n }, { double: n }] do |x, y|
-        # Different from Julia. x, y are initialized zero.
-        super(nd, xd, yd, n, x, y)
+      raise ArgumentError, 'n must be a non-negative integer' unless n.is_a?(Integer) && n >= 0
+      return [[], []] if n.zero?
+      return [xd, yd].map { |values| double(values).unpack('d*') } if n >= nd
+
+      paired_points = n - n % 2
+      reduced = [[], []]
+      if paired_points.positive?
+        reduced = inquiry [{ double: paired_points }, { double: paired_points }] do |x, y|
+          super(nd, xd, yd, paired_points, x, y)
+        end
       end
+      if n.odd?
+        reduced[0] << xd[nd - 1].to_f
+        reduced[1] << yd[nd - 1].to_f
+      end
+      reduced
     end
 
     # Draw a triangular surface plot for the given data points.
