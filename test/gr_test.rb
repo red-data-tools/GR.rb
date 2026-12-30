@@ -113,7 +113,7 @@ class GRTest < Test::Unit::TestCase
     end
 
     def test_mathtex3d
-      assert_equal [16, 16, 16, 16], GR.inqmathtex3d(0, 0, 0, 'Ruby', 0).map(&:length)
+      assert_equal [4, 4, 4, 3], GR.inqmathtex3d(0, 0, 0, 'Ruby', 0).map(&:length)
     end
 
     def test_colormap

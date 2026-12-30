@@ -1946,8 +1946,8 @@ module GR
     end
 
     def inqmathtex3d(x, y, z, string, axis)
-      inquiry [{ double: 16 }, { double: 16 }, { double: 16 }, { double: 16 }] do |tbx, tby, tbz, tbw|
-        super(x, y, z, string, axis, tbx, tby, tbz, tbw)
+      inquiry [{ double: 4 }, { double: 4 }, { double: 4 }, { double: 3 }] do |tbx, tby, tbz, baseline|
+        super(x, y, z, string, axis, tbx, tby, tbz, baseline)
       end
     end
 
