@@ -408,6 +408,19 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_isosurface_rejects_short_voxel_color_and_stride_buffers
+    draw = ->(*) { flunk 'The native isosurface renderer received a short buffer' }
+    grid = Numo::SFloat.zeros(2, 2, 2)
+
+    with_ffi_stub(:gr3_isosurface, draw) do
+      assert_raise(ArgumentError) { GR3.isosurface(grid, 0.5, [1, 0]) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, [0], 0.5, nil, nil) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, [1].pack('f*'), nil) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, nil, [4, 2].pack('i!*')) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, nil, [8, 2, 1]) }
+    end
+  end
+
   def test_draw_molecule_with_default_and_explicit_attributes
     positions = [[-1, 0, 0], [1, 0, 1]]
     assert_nil GR3.drawmolecule(positions, nil, nil, nil, nil, nil, nil, true, 30, 45)

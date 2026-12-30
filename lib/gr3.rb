@@ -714,20 +714,14 @@ module GR3
       shape = data.shape
       validate_isosurface_dimensions(shape)
       color ||= [1.0, 1.0, 1.0]
-      if strides
-        strides = GRCommons::GRCommonUtils.checked_int(strides)
-        axis_strides = strides.unpack('l*')
-        if axis_strides.length != 3 || axis_strides.any? { |stride| stride <= 0 } ||
-           (shape.first - 1) * axis_strides.sum >= data.size
-          raise ArgumentError, 'Expected three positive strides within the voxel buffer'
-        end
-      end
+      data, color, strides = isosurface_buffers(shape.first, data, color, strides)
       super(*shape, data, isovalue, color, strides)
     end
 
     def gr3_isosurface(nx, ny, nz, data, isovalue, color, strides)
       validate_isosurface_dimensions([nx, ny, nz])
-      super
+      data, color, strides = isosurface_buffers(nx, data, color, strides)
+      super(nx, ny, nz, data, isovalue, color, strides)
     end
 
     # Creates meshes for slices through the given data, using the current GR
@@ -979,6 +973,24 @@ module GR3
       if shape.length != 3 || shape.uniq.length != 1 || !shape.first.is_a?(Integer) || shape.first < 2
         raise ArgumentError, 'Expected a cubic grid with at least two voxels per axis'
       end
+    end
+
+    def isosurface_buffers(size, data, color, strides)
+      strides = checked_int(strides) if strides.is_a?(Array) || narray?(strides)
+      voxel_count = case strides
+                    when nil then size**3
+                    when String
+                      axis_strides = strides.unpack('i!*')
+                      unless strides.bytesize == 3 * Fiddle::SIZEOF_INT && axis_strides.all?(&:positive?)
+                        raise ArgumentError, 'Expected three positive strides'
+                      end
+
+                      (size - 1) * axis_strides.sum + 1
+                    else
+                      # A caller supplying a native stride pointer must size the voxel buffer.
+                      0
+                    end
+      [pack_float_buffer(data, voxel_count, 'data'), pack_float_buffer(color, 3, 'color'), strides]
     end
 
     # GR3 frees the buffers passed to its no-copy functions.
