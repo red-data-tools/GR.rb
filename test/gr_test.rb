@@ -353,6 +353,25 @@ class GRTest < Test::Unit::TestCase
     assert_equal [0, 1, 2, 3], triangles.flatten.uniq.sort
   end
 
+  def test_drawing_requires_enough_pixels_and_vertices
+    assert_raise(ArgumentError) { GR.cellarray(0, 1, 0, 1, 2, 2, [1, 2, 3]) }
+    assert_raise(ArgumentError) { GR.nonuniformcellarray([0, 0.5, 1], [0, 0.5, 1], 2, 2, [1, 2, 3]) }
+    assert_raise(ArgumentError) { GR.polarcellarray(0, 0, 0, 360, 0, 1, 2, 2, [1, 2, 3]) }
+    assert_raise(ArgumentError) { GR.nonuniformpolarcellarray([0, 180, 360], [0, 0.5, 1], 2, 2, [1, 2, 3]) }
+    assert_raise(ArgumentError) { GR.drawimage(0, 1, 0, 1, 2, 2, Numo::UInt32[1, 2, 3]) }
+    assert_nil GR.drawimage(0, 1, 0, 1, 2, 2, [[1, 2], [3, 4]])
+
+    codes = [GR::PATH_MOVETO, GR::PATH_LINETO]
+    assert_raise(ArgumentError) { GR.drawpath([[0, 0]], codes, 0) }
+    assert_nil GR.drawpath([[0, 0], [1, 1]], codes, 0)
+  end
+
+  def test_interp2_requires_enough_grid_values
+    x = y = [0, 1]
+    assert_raise(ArgumentError) { GR.interp2(x, y, [0, 1, 2], x, y, 0, -1) }
+    assert_equal [0.0, 1.0, 2.0, 3.0], GR.interp2(x, y, [[0, 1], [2, 3]], x, y, 0, -1)
+  end
+
   def test_colormap_from_rgb
     assert_nil GR.setcolormapfromrgb([0, 1], [0, 1], [0, 1])
     assert_nil GR.setcolormapfromrgb([0, 1], [0, 1], [0, 1], positions: [0, 1])

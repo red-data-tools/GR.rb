@@ -362,7 +362,9 @@ module GR
     # The values for `xmin`, `xmax`, `ymin` and `ymax` are in world coordinates.
     #
     def cellarray(xmin, xmax, ymin, ymax, dimx, dimy, color)
-      super(xmin, xmax, ymin, ymax, dimx, dimy, 1, 1, dimx, dimy, int(color))
+      colors = int(color)
+      check_buffer_size(colors, dimx * dimy, Fiddle::SIZEOF_INT, 'color')
+      super(xmin, xmax, ymin, ymax, dimx, dimy, 1, 1, dimx, dimy, colors)
     end
 
     # Display a two dimensional color index array with nonuniform cell sizes.
@@ -382,7 +384,9 @@ module GR
 
       nx = dimx == x.length ? -dimx : dimx
       ny = dimy == y.length ? -dimy : dimy
-      super(x, y, nx, ny, 1, 1, dimx, dimy, int(color))
+      colors = int(color)
+      check_buffer_size(colors, dimx * dimy, Fiddle::SIZEOF_INT, 'color')
+      super(x, y, nx, ny, 1, 1, dimx, dimy, colors)
     end
 
     # Display a two dimensional color index array mapped to a disk using polar
@@ -428,7 +432,9 @@ module GR
     # * 90 	    -90 	  Right half visible, mapped clockwise
     #
     def polarcellarray(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, color)
-      super(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, 1, 1, dimphi, dimr, int(color))
+      colors = int(color)
+      check_buffer_size(colors, dimphi * dimr, Fiddle::SIZEOF_INT, 'color')
+      super(x_org, y_org, phimin, phimax, rmin, rmax, dimphi, dimr, 1, 1, dimphi, dimr, colors)
     end
 
     # Display a two dimensional color index array mapped to a disk using polar
@@ -449,7 +455,9 @@ module GR
 
       dimphi = ncol == phi.length ? -ncol : ncol
       dimr = nrow == r.length ? -nrow : nrow
-      super(0, 0, phi, r, dimphi, dimr, 1, 1, ncol, nrow, int(color))
+      colors = int(color)
+      check_buffer_size(colors, ncol * nrow, Fiddle::SIZEOF_INT, 'color')
+      super(0, 0, phi, r, dimphi, dimr, 1, 1, ncol, nrow, colors)
     end
 
     # Generates a generalized drawing primitive (GDP) of the type you specify,
@@ -1780,8 +1788,11 @@ module GR
     #   A flag indication whether resulting path is to be filled or not
     #
     def drawpath(points, codes, fill)
-      len = codes.length
-      super(len, points, uint8(codes), fill)
+      codes = uint8(codes)
+      len = codes.bytesize
+      points = double(points) if points.is_a?(Array) || narray?(points)
+      check_buffer_size(points, len, FFI::Vertex.size, 'points') if points.is_a?(String)
+      super(len, points, codes, fill)
     end
 
     # Set the arrow style to be used for subsequent arrow commands.
@@ -1869,7 +1880,9 @@ module GR
     #  * 1 : MODEL_HSV - AAVVSSHH
     #
     def drawimage(xmin, xmax, ymin, ymax, width, height, data, model = 0)
-      super(xmin, xmax, ymin, ymax, width, height, uint(data), model)
+      pixels = uint(data)
+      check_buffer_size(pixels, width * height, Fiddle::SIZEOF_INT, 'data')
+      super(xmin, xmax, ymin, ymax, width, height, pixels, model)
     end
 
     # @return [Integer]
@@ -2100,7 +2113,8 @@ module GR
     def interp2(x, y, z, xq, yq, method, extrapval)
       nx = x.length
       ny = y.length
-      # nz = z.length
+      z = double(z) if z.is_a?(Array) || narray?(z)
+      check_buffer_size(z, nx * ny, Fiddle::SIZEOF_DOUBLE, 'z') if z.is_a?(String)
       nxq = xq.length
       nyq = yq.length
       inquiry(double: nxq * nyq) do |zq|
@@ -2610,6 +2624,12 @@ module GR
     end
 
     private
+
+    def check_buffer_size(buffer, count, element_size, name)
+      return if buffer.bytesize >= count * element_size
+
+      raise ArgumentError, "#{name} must have at least #{count} elements (got #{buffer.bytesize / element_size})"
+    end
 
     # Convert high-level GRAxis into low-level FFI::Axis
     def __axis_to_c_axis(axis, for_generation: false, default_spec: nil)
