@@ -456,10 +456,9 @@ module GR3
     # @return [Integer]
     #
     def createisosurfacemesh(grid, step, offset, isolevel)
-      args = _preprocess_createslicemesh(grid, step, offset)
-      grid = args.shift
+      voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
       inquiry_int do |mesh|
-        super(mesh, uint16(grid), isolevel, *args)
+        super(mesh, voxels, isolevel, *geometry)
       end
     end
 
@@ -754,11 +753,10 @@ module GR3
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
     def createxslicemesh(grid, x = 0.5, step = nil, offset = nil)
-      args = _preprocess_createslicemesh(grid, step, offset)
-      grid = args.shift
-      x = (x.clamp(0, 1) * args[0]).floor
+      voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
+      index = (x.clamp(0, 1) * geometry[0]).floor
       inquiry_int do |mesh|
-        super(mesh, uint16(grid), x, *args)
+        super(mesh, voxels, index, *geometry)
       end
     end
 
@@ -773,11 +771,10 @@ module GR3
     # @param offset [Array, NArray] coordinate origin in each direction
     #
     def createyslicemesh(grid, y = 0.5, step = nil, offset = nil)
-      args = _preprocess_createslicemesh(grid, step, offset)
-      grid = args.shift
-      y = (y.clamp(0, 1) * args[1]).floor
+      voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
+      index = (y.clamp(0, 1) * geometry[1]).floor
       inquiry_int do |mesh|
-        super(mesh, uint16(grid), y, *args)
+        super(mesh, voxels, index, *geometry)
       end
     end
 
@@ -792,11 +789,10 @@ module GR3
     # @param offset [Array, NArray] coordinate origin in each direction
     #
     def createzslicemesh(grid, z = 0.5, step = nil, offset = nil)
-      args = _preprocess_createslicemesh(grid, step, offset)
-      grid = args.shift
-      z = (z.clamp(0, 1) * args[2]).floor
+      voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
+      index = (z.clamp(0, 1) * geometry[2]).floor
       inquiry_int do |mesh|
-        super(mesh, uint16(grid), z, *args)
+        super(mesh, voxels, index, *geometry)
       end
     end
 
@@ -816,11 +812,9 @@ module GR3
     def drawxslicemesh(grid, x = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
-      color = slice_draw_color(color)
-      mesh = createxslicemesh(grid, x, step, offset)
-      drawmesh(mesh, 1, position, direction, up, color, scale)
-    ensure
-      deletemesh(mesh) if mesh
+      draw_slice_mesh(position, direction, up, color, scale) do
+        createxslicemesh(grid, x, step, offset)
+      end
     end
 
     # Draw a xz-slice through the given data, using the current GR colormap.
@@ -839,11 +833,9 @@ module GR3
     def drawyslicemesh(grid, y = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
-      color = slice_draw_color(color)
-      mesh = createyslicemesh(grid, y, step, offset)
-      drawmesh(mesh, 1, position, direction, up, color, scale)
-    ensure
-      deletemesh(mesh) if mesh
+      draw_slice_mesh(position, direction, up, color, scale) do
+        createyslicemesh(grid, y, step, offset)
+      end
     end
 
     # Draw a xy-slice through the given data, using the current GR colormap.
@@ -862,11 +854,9 @@ module GR3
     def drawzslicemesh(grid, z = 0.5, step = nil, offset = nil,
                        position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
                        color = [1, 1, 1], scale = [1, 1, 1])
-      color = slice_draw_color(color)
-      mesh = createzslicemesh(grid, z, step, offset)
-      drawmesh(mesh, 1, position, direction, up, color, scale)
-    ensure
-      deletemesh(mesh) if mesh
+      draw_slice_mesh(position, direction, up, color, scale) do
+        createzslicemesh(grid, z, step, offset)
+      end
     end
 
     # raw slices through the given data, using the current GR colormap.
@@ -920,6 +910,14 @@ module GR3
       packed + [IA_END_OF_LIST].pack('l')
     end
 
+    def draw_slice_mesh(position, direction, up, color, scale)
+      color = slice_draw_color(color)
+      mesh = yield
+      drawmesh(mesh, 1, position, direction, up, color, scale)
+    ensure
+      deletemesh(mesh) if mesh
+    end
+
     def slice_draw_color(color)
       return color unless color.is_a?(Array) || narray?(color)
 
@@ -929,8 +927,8 @@ module GR3
               when TRANSPARENCY_FILTER then 6
               else 3
               end
-      return components + [1.0] * (count - 3) if components.length == 3
       return components if components.length >= count
+      return components + [1.0] * (count - 3) if components.length == 3
 
       raise ArgumentError, "Expected RGB or at least #{count} color components for the active alpha mode"
     end
