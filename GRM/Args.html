@@ -368,6 +368,19 @@ A key may use different formats for a scalar and an array.</p>
 </div>
 <div class="tags">
   
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt><span class='object_link'><a href="Error.html" title="GRM::Error (class)">Error</a></span></tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
 
 </div><table class="source_code">
   <tr>
@@ -375,33 +388,29 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
+40
+41
+42
 43
 44
 45
 46
 47
 48
-49
-50
-51
-52
-53
-54</pre>
+49</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 43</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 40</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_initialize'>initialize</span><span class='lparen'>(</span><span class='op'>**</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span>
   <span class='ivar'>@args</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="../GRM.html" title="GRM (module)">GRM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_args_new'>args_new</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'><span class='object_link'><a href="Error.html" title="GRM::Error (class)">Error</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Could not allocate GRM arguments</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>if</span> <span class='ivar'>@args</span><span class='period'>.</span><span class='id identifier rubyid_null?'>null?</span>
+
   <span class='ivar'>@args</span><span class='period'>.</span><span class='id identifier rubyid_free'>free</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="FFI.html" title="GRM::FFI (module)">FFI</a></span></span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>grm_args_delete</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span>
-  <span class='comment'># Keep Ruby objects that back pointers passed to GRM alive.
-</span>  <span class='ivar'>@references</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='rbracket'>]</span>
-  <span class='comment'># Resolve the series format before packing c, regardless of keyword order.
-</span>  <span class='ivar'>@kind</span> <span class='op'>=</span> <span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='symbol'>:kind</span><span class='rbracket'>]</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>kind</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span><span class='rparen'>)</span><span class='op'>&amp;.</span><span class='id identifier rubyid_dup'>dup</span>
-  <span class='ivar'>@series_kind</span> <span class='op'>=</span> <span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='symbol'>:series_kind</span><span class='rbracket'>]</span> <span class='op'>||</span> <span class='id identifier rubyid_args'>args</span><span class='lbracket'>[</span><span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>series_kind</span><span class='tstring_end'>&#39;</span></span><span class='rbracket'>]</span>
-  <span class='id identifier rubyid_args'>args</span><span class='period'>.</span><span class='id identifier rubyid_each'>each</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='op'>|</span>
-    <span class='id identifier rubyid_push'>push</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
-  <span class='kw'>end</span>
+  <span class='ivar'>@children</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
+  <span class='ivar'>@numeric_inputs</span> <span class='op'>=</span> <span class='lbrace'>{</span><span class='rbrace'>}</span>
+  <span class='ivar'>@inherited_bin_counts</span> <span class='op'>=</span> <span class='kw'>false</span>
+  <span class='id identifier rubyid_push_initial_values'>push_initial_values</span><span class='lparen'>(</span><span class='id identifier rubyid_args'>args</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -432,19 +441,13 @@ A key may use different formats for a scalar and an array.</p>
 
 35
 36
-37
-38
-39
-40</pre>
+37</pre>
     </td>
     <td>
       <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 35</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_try_convert'>try_convert</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
-  <span class='kw'>case</span> <span class='id identifier rubyid_value'>value</span>
-  <span class='kw'>when</span> <span class='const'>Hash</span>
-    <span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='op'>**</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
-  <span class='kw'>end</span>
+  <span class='id identifier rubyid_new'>new</span><span class='lparen'>(</span><span class='op'>**</span><span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span> <span class='kw'>if</span> <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Hash</span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -472,15 +475,15 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
-93
-94
-95</pre>
+87
+88
+89</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 93</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 87</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_address'>address</span>
-  <span class='ivar'>@args</span><span class='period'>.</span><span class='id identifier rubyid_to_i'>to_i</span>
+  <span class='id identifier rubyid_to_gr'>to_gr</span><span class='period'>.</span><span class='id identifier rubyid_to_i'>to_i</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -502,27 +505,19 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
+81
+82
 83
 84
-85
-86
-87
-88
-89
-90
-91</pre>
+85</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 83</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 81</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_clear'>clear</span>
-  <span class='const'><span class='object_link'><a href="../GRM.html" title="GRM (module)">GRM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_args_clear'>args_clear</span><span class='lparen'>(</span><span class='ivar'>@args</span><span class='rparen'>)</span>
-  <span class='ivar'>@kind</span> <span class='op'>=</span> <span class='kw'>nil</span>
-  <span class='ivar'>@series_kind</span> <span class='op'>=</span> <span class='kw'>nil</span>
-  <span class='ivar'>@series</span> <span class='op'>=</span> <span class='kw'>nil</span>
-  <span class='ivar'>@integer_color_data</span> <span class='op'>=</span> <span class='kw'>nil</span>
-  <span class='ivar'>@theta_values</span> <span class='op'>=</span> <span class='kw'>nil</span>
-  <span class='ivar'>@references</span><span class='period'>.</span><span class='id identifier rubyid_clear'>clear</span>
+  <span class='const'><span class='object_link'><a href="../GRM.html" title="GRM (module)">GRM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_args_clear'>args_clear</span><span class='lparen'>(</span><span class='id identifier rubyid_to_gr'>to_gr</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_reset_values'>reset_values</span>
+  <span class='kw'>nil</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -538,12 +533,39 @@ A key may use different formats for a scalar and an array.</p>
   
 
   
-</h3><table class="source_code">
+</h3><div class="docstring">
+  <div class="discussion">
+    
+
+  </div>
+</div>
+<div class="tags">
+  
+<p class="tag_title">Raises:</p>
+<ul class="raise">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>TypeError</tt>)</span>
+      
+      
+      
+    </li>
+  
+</ul>
+
+</div><table class="source_code">
   <tr>
     <td>
       <pre class="lines">
 
 
+51
+52
+53
+54
+55
 56
 57
 58
@@ -567,15 +589,16 @@ A key may use different formats for a scalar and an array.</p>
 76
 77
 78
-79
-80
-81</pre>
+79</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 56</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 51</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_push'>push</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_to_gr'>to_gr</span>
   <span class='id identifier rubyid_key'>key</span> <span class='op'>=</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span> <span class='kw'>if</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Symbol</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>TypeError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>Expected a String or Symbol key</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>unless</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>String</span><span class='rparen'>)</span>
+  <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GRM argument keys cannot contain NUL bytes</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_key'>key</span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>\0</span><span class='tstring_end'>&quot;</span></span><span class='rparen'>)</span>
 
   <span class='kw'>if</span> <span class='kw'>defined?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Numo</span><span class='op'>::</span><span class='const'>NArray</span><span class='rparen'>)</span>
     <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&quot;</span><span class='tstring_content'>Numo::NArray with dimension &gt; 2 is not supported for key &#39;</span><span class='embexpr_beg'>#{</span><span class='id identifier rubyid_key'>key</span><span class='embexpr_end'>}</span><span class='tstring_content'>&#39;</span><span class='tstring_end'>&quot;</span></span> <span class='kw'>unless</span> <span class='lparen'>(</span><span class='int'>1</span><span class='op'>..</span><span class='int'>2</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_cover?'>cover?</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='period'>.</span><span class='id identifier rubyid_ndim'>ndim</span><span class='rparen'>)</span>
@@ -591,7 +614,7 @@ A key may use different formats for a scalar and an array.</p>
   <span class='kw'>when</span> <span class='const'>Integer</span><span class='comma'>,</span> <span class='const'>Float</span>
     <span class='id identifier rubyid_push_number'>push_number</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='const'>TrueClass</span><span class='comma'>,</span> <span class='const'>FalseClass</span>
-    <span class='const'><span class='object_link'><a href="../GRM.html" title="GRM (module)">GRM</a></span></span><span class='period'>.</span><span class='id identifier rubyid_args_push'>args_push</span><span class='lparen'>(</span><span class='ivar'>@args</span><span class='comma'>,</span> <span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='symbol'>:int</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span> <span class='op'>?</span> <span class='int'>1</span> <span class='op'>:</span> <span class='int'>0</span><span class='rparen'>)</span>
+    <span class='id identifier rubyid_store'>store</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>i</span><span class='tstring_end'>&#39;</span></span><span class='comma'>,</span> <span class='symbol'>:int</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span> <span class='op'>?</span> <span class='int'>1</span> <span class='op'>:</span> <span class='int'>0</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='const'>Array</span>
     <span class='id identifier rubyid_push_array'>push_array</span><span class='lparen'>(</span><span class='id identifier rubyid_key'>key</span><span class='comma'>,</span> <span class='id identifier rubyid_value'>value</span><span class='rparen'>)</span>
   <span class='kw'>when</span> <span class='const'><span class='object_link'><a href="" title="GRM::Args (class)">Args</a></span></span><span class='comma'>,</span> <span class='const'>Hash</span>
@@ -620,15 +643,15 @@ A key may use different formats for a scalar and an array.</p>
       <pre class="lines">
 
 
-97
-98
-99</pre>
+91
+92
+93</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 97</span>
+      <pre class="code"><span class="info file"># File 'lib/grm/args.rb', line 91</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_gr'>to_gr</span>
-  <span class='ivar'>@args</span>
+  <span class='ivar'>@args</span> <span class='op'>||</span> <span class='id identifier rubyid_raise'>raise</span><span class='lparen'>(</span><span class='const'><span class='object_link'><a href="Error.html" title="GRM::Error (class)">Error</a></span></span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>GRM arguments were released by their parent</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
 <span class='kw'>end</span></pre>
     </td>
   </tr>
@@ -640,7 +663,7 @@ A key may use different formats for a scalar and an array.</p>
 </div>
 
       <div id="footer">
-  Generated on Wed Dec 30 06:19:05 2026 by
+  Generated on Wed Dec 30 06:57:54 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
