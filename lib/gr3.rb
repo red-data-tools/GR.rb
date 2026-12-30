@@ -75,8 +75,7 @@ module GR3
   extend GRCommons::GRCommonUtils
 
   # `float` is the default type in GR3.
-  # A Ruby array or NArray passed to GR3 method is automatically converted to
-  # a Fiddley::MemoryPointer in the GR3Base class.
+  # GR3Base packs Ruby arrays and Numo arrays into native buffers.
   extend GR3Base
 
   # This module is for adding error checking to all methods in GR3.
@@ -187,13 +186,18 @@ module GR3
 
     # Set rendering quality
     #
-    # @param quality [] The quality to set
+    # @param quality [Integer] The rendering quality to set
     #
     # @return [Integer]
     #
-    # @!method setquality
+    # @!method setquality(quality)
 
-    # @return [Array<Integer>] packed RGB or RGBA pixels
+    # Read the rendered image as interleaved pixel components.
+    #
+    # @param width [Integer] Positive image width in pixels
+    # @param height [Integer] Positive image height in pixels
+    # @param use_alpha [Boolean] Include the alpha component for each pixel
+    # @return [Array<Integer>] RGB or RGBA components from 0 to 255
     def getimage(width, height, use_alpha = true)
       unless width.is_a?(Integer) && width.positive? && height.is_a?(Integer) && height.positive?
         raise ArgumentError, 'Expected positive integer image dimensions'
@@ -323,7 +327,7 @@ module GR3
     #                                   it will be multiplied with each vertex color
     # @param scales     [Array, NArray] The scaling factors
     #
-    # @!method drawmesh
+    # @!method drawmesh(mesh, n, positions, directions, ups, colors, scales)
 
     # This function marks a mesh for deletion and removes the user’s reference
     # from the mesh’s reference counter, so a user must not use the mesh after
@@ -331,7 +335,7 @@ module GR3
     #
     # @param mesh [Integer] The mesh that should be marked for deletion
     #
-    # @!method deletemesh
+    # @!method deletemesh(mesh)
 
     # This function sets the view matrix by getting the position of the camera,
     # the position of the center of focus and the direction which should point up.
@@ -340,17 +344,17 @@ module GR3
     # you can call and gr3_cameralookat(), gr3_getpixmap_(), gr3_cameralookat(),
     # gr3_getpixmap_(), … without calling gr3_clear() and gr3_drawmesh() again.
     #
-    # @param  camera_x [Array, NArray] The x-coordinate of the camera
-    # @param  camera_y [Array, NArray] The y-coordinate of the camera
-    # @param  camera_z [Array, NArray] The z-coordinate of the camera
-    # @param  center_x [Array, NArray] The x-coordinate of the center of focus
-    # @param  center_y [Array, NArray] The y-coordinate of the center of focus
-    # @param  center_z [Array, NArray] The z-coordinate of the center of focus
-    # @param  up_x     [Array, NArray] The x-component of the up direction
-    # @param  up_y     [Array, NArray] The y-component of the up direction
-    # @param  up_z     [Array, NArray] The z-component of the up direction
+    # @param  camera_x [Numeric] The x-coordinate of the camera
+    # @param  camera_y [Numeric] The y-coordinate of the camera
+    # @param  camera_z [Numeric] The z-coordinate of the camera
+    # @param  center_x [Numeric] The x-coordinate of the center of focus
+    # @param  center_y [Numeric] The y-coordinate of the center of focus
+    # @param  center_z [Numeric] The z-coordinate of the center of focus
+    # @param  up_x     [Numeric] The x-component of the up direction
+    # @param  up_y     [Numeric] The y-component of the up direction
+    # @param  up_z     [Numeric] The z-component of the up direction
     #
-    # @!method cameralookat
+    # @!method cameralookat(camera_x, camera_y, camera_z, center_x, center_y, center_z, up_x, up_y, up_z)
 
     # This function sets the projection parameters.
     # This function takes effect when the next image is created.
@@ -368,15 +372,12 @@ module GR3
     #
     # @return [Integer]
     #
-    # @!method setcameraprojectionparameters
+    # @!method setcameraprojectionparameters(vertical_field_of_view, zNear, zFar)
 
     # Get the projection parameters.
     #
-    # @param vfov  [Array, NArray] Vertical field of view in degrees
-    # @param znear [Array, NArray] The distance to the near clipping plane.
-    # @param zfar  [Array, NArray] The distance to the far clipping plane.
-    #
-    # @return [Integer]
+    # @return [Array<Float>] Vertical field of view in degrees, near clipping
+    #   distance, and far clipping distance, in that order.
     #
     def getcameraprojectionparameters
       inquiry %i[float float float] do |vfov, znear, zfar|
@@ -391,7 +392,7 @@ module GR3
     # @param y [Numeric] The y-component of the light's direction
     # @param z [Numeric] The z-component of the light's direction
     #
-    # @!method setlightdirection
+    # @!method setlightdirection(x, y, z)
 
     # This function sets the background color.
     # @!method setbackgroundcolor
@@ -431,7 +432,7 @@ module GR3
       end
     end
 
-    # @param m [Array, NArray] the 4x4 column major view matrix
+    # @return [Array<Float>] The 4x4 view matrix, flattened in column-major order
     def getviewmatrix
       inquiry(float: 16) do |matrix|
         super(matrix)
@@ -439,7 +440,7 @@ module GR3
     end
 
     # @param m [Array, NArray] the 4x4 column major view matrix
-    # @!method setviewmatrix
+    # @!method setviewmatrix(m)
 
     # @return [Integer]
     #   the current projection type: GR3_PROJECTION_PERSPECTIVE or GR3_PROJECTION_PARALLEL
@@ -448,7 +449,7 @@ module GR3
     # @param type [Integer]
     #   the new projection type: GR3_PROJECTION_PERSPECTIVE,
     #   GR3_PROJECTION_PARALLEL or GR3_PROJECTION_ORTHOGRAPHIC
-    # @!method setprojectiontype
+    # @!method setprojectiontype(type)
 
     # This function creates an isosurface from voxel data using the
     # marching cubes algorithm.
@@ -520,13 +521,13 @@ module GR3
     #                                   it will be multiplied with each vertex color
     # @param scales     [Array, NArray] the scaling factors
     #
-    # @!method drawmesh_grlike
+    # @!method drawmesh_grlike(mesh, n, positions, directions, ups, colors, scales)
 
     # Convenience function for drawing a surfacemesh.
     #
     # @param mesh [Integer] the mesh to be drawn
     #
-    # @!method drawsurface
+    # @!method drawsurface(mesh)
 
     # Create a surface plot with gr3 and draw it with gks as cellarray.
     #
@@ -683,10 +684,16 @@ module GR3
     # @!method getsurfaceoption
     #   @return [Integer]
 
-    # @param data [Array, NArray] cubic voxel grid with at least two samples per axis
+    # Draw an isosurface from a cubic voxel grid in x, y, z order.
+    # For rectangular grids, create a mesh with {createisosurfacemesh}.
+    #
+    # @param data [Array, Numo::NArray] Voxel data indexed as `data[x][y][z]`
+    #   for Ruby arrays or `data[x, y, z]` for Numo arrays. Each axis needs
+    #   at least two samples.
     # @param isovalue [Float] isovalue at which the surface will be created
     # @param color [Array, NArray] the color of the surface
-    # @param strides [Array, NArray] voxel strides within the cubic grid (no padding)
+    # @param strides [Array, Numo::NArray, nil] Three positive strides in
+    #   voxels within the unpadded grid. Omit for contiguous Ruby array order.
     def isosurface(data, isovalue = 0.5, color = nil, strides = nil)
       shape = grid_shape(data, 3)
       validate_isosurface_dimensions(shape)
@@ -701,19 +708,18 @@ module GR3
       super(nx, ny, nz, data, isovalue, color, strides)
     end
 
-    # Creates meshes for slices through the given data, using the current GR
-    # colormap. Use the parameters x, y or z to specify what slices should be
-    # drawn and at which positions they should go through the data. If neither
-    # x nor y nor z are set, 0.5 will be used for all three.
-    # Returns meshes for the yz-slice, the xz-slice and the xy-slice.
+    # Create slice meshes using the current GR colormap. By default, create
+    # all three center slices. To select individual planes, pass the position
+    # for each requested plane. The caller releases each mesh with {deletemesh}.
     #
-    # @param grid   [Array, NArray] 3D voxel grid, in the format used by createisosurfacemesh
-    # @param x      [Numeric]       the position of the slice through the yz-plane (0 to 1)
-    # @param y      [Numeric]       the position of the slice through the xz-plane (0 to 1)
-    # @param z      [Numeric]       the position of the slice through the xy-plane (0 to 1)
-    # @param step   [Array, NArray] voxel sizes in each direction
-    # @param offset [Array, NArray] coordinate origin in each direction
-    #
+    # @overload createslicemeshes(grid, x: nil, y: nil, z: nil, step: nil, offset: nil)
+    #   @param grid [Array, Numo::NArray] Three-dimensional voxel grid in x, y, z order
+    #   @param x [Numeric, nil] Position in the x direction of the yz slice (0 to 1)
+    #   @param y [Numeric, nil] Position in the y direction of the xz slice (0 to 1)
+    #   @param z [Numeric, nil] Position in the z direction of the xy slice (0 to 1)
+    #   @param step [Array, Numo::NArray, nil] Voxel sizes in each direction
+    #   @param offset [Array, Numo::NArray, nil] Coordinate origin in each direction
+    #   @return [Array<Integer, nil>] Mesh handles in x, y, z order, with nil for omitted planes
     def createslicemeshes(grid, legacy_x = nil, legacy_y = nil, legacy_z = nil, legacy_step = nil, legacy_offset = nil,
                           x: legacy_x, y: legacy_y, z: legacy_z, step: legacy_step, offset: legacy_offset)
       if [x, y, z].all?(&:nil?)
@@ -852,24 +858,27 @@ module GR3
       end
     end
 
-    # raw slices through the given data, using the current GR colormap.
-    # Use the parameters x, y or z to specify what slices should be drawn and at
-    # which positions they should go through the data. If neither x nor y nor
-    # z are set, 0.5 will be used for all three.
+    # Draw slices using the current GR colormap. The default is one center
+    # slice per axis. To draw only selected planes, pass their positions as
+    # keyword arguments. Drawing manages the temporary mesh handles.
     #
-    # @param grid [Array, NArray] 3D voxel grid
-    # @param x         [Numeric]       the position of the slice through the yz-plane (0 to 1)
-    # @param y         [Numeric]       the position of the slice through the xz-plane (0 to 1)
-    # @param z         [Numeric]       the position of the slice through the xy-plane (0 to 1)
-    # @param step      [Array, NArray] voxel sizes in each direction
-    # @param offset    [Array, NArray] coordinate origin in each direction
-    # @param position  [Array, NArray] the positions where the meshes should be drawn
-    # @param direction [Array, NArray] the forward directions the meshes should be facing at
-    # @param up        [Array, NArray] the up directions
-    # @param color     [Array, NArray] the colors the meshes should be drawn in,
-    #                                  it will be multiplied with each vertex color
-    # @param scale     [Array, NArray] the scaling factors
+    # @example Draw only the xy slice, halfway along the z axis
+    #   voxels = [[[0, 1], [1, 0]], [[1, 0], [0, 1]]]
+    #   GR3.drawslicemeshes(voxels, z: 0.5)
     #
+    # @overload drawslicemeshes(grid, x: nil, y: nil, z: nil, **options)
+    #   @param grid [Array, Numo::NArray] Three-dimensional voxel grid in x, y, z order
+    #   @param x [Numeric, nil] Position in the x direction of the yz slice (0 to 1)
+    #   @param y [Numeric, nil] Position in the y direction of the xz slice (0 to 1)
+    #   @param z [Numeric, nil] Position in the z direction of the xy slice (0 to 1)
+    #   @param options [Hash] Mesh rendering options
+    #   @option options [Array, Numo::NArray, nil] :step Voxel sizes in each direction
+    #   @option options [Array, Numo::NArray, nil] :offset Coordinate origin in each direction
+    #   @option options [Array, Numo::NArray] :position Position of the meshes
+    #   @option options [Array, Numo::NArray] :direction Forward direction of the meshes
+    #   @option options [Array, Numo::NArray] :up Up direction of the meshes
+    #   @option options [Array, Numo::NArray] :color Color components multiplied by each vertex color
+    #   @option options [Array, Numo::NArray] :scale Scaling factors in each direction
     def drawslicemeshes(grid, legacy_x = nil, legacy_y = nil, legacy_z = nil, legacy_step = nil, legacy_offset = nil,
                         legacy_position = [0, 0, 0], legacy_direction = [0, 0, 1], legacy_up = [0, 1, 0],
                         legacy_color = [1, 1, 1], legacy_scale = [1, 1, 1],
@@ -885,6 +894,9 @@ module GR3
 
     # Draw a three-dimensional volume with axes in x, y, z order.
     #
+    # @param data [Array, Numo::NArray] Voxel data indexed as `data[x][y][z]`
+    #   for Ruby arrays or `data[x, y, z]` for Numo arrays.
+    # @param algorithm [Integer] One of VOLUME_EMISSION, VOLUME_ABSORPTION, or VOLUME_MIP
     # @return [Array<Float>] the minimum and maximum intensity used for the colormap
     def volume(data, algorithm)
       shape = grid_shape(data, 3)

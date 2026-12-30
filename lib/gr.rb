@@ -176,25 +176,25 @@ module GR
     #  * 415       : 0MQ driver
     #  * 420       : OpenGL
     #
-    # @!method openws
+    # @!method openws(workstation_id, connection, workstation_type)
 
     # Close the specified workstation.
     #
     # @param workstation_id [Integer] A workstation identifier.
     #
-    # @!method closews
+    # @!method closews(workstation_id)
 
     # Activate the specified workstation.
     #
     # @param workstation_id [Integer] A workstation identifier.
     #
-    # @!method activatews
+    # @!method activatews(workstation_id)
 
     # Deactivate the specified workstation.
     #
     # @param workstation_id [Integer] A workstation identifier.
     #
-    # @!method deactivatews
+    # @!method deactivatews(workstation_id)
 
     # Configure the specified workstation.
     #
@@ -262,7 +262,7 @@ module GR
     # precision, character expansion factor, character spacing, text color index,
     # character height, character up vector, text path and text alignment.
     #
-    # @!method text
+    # @!method text(x, y, string)
 
     # Draw a text at position `x`, `y` using the given options and current text
     # attributes.
@@ -282,8 +282,9 @@ module GR
     # precision, character expansion factor, character spacing, text color index,
     # character height, character up vector, text path and text alignment.
     #
-    # @!method textx
+    # @!method textx(x, y, string, opts)
 
+    # Return the x and y corner coordinates of a text string in NDC.
     def inqtext(x, y, string)
       inquiry [{ double: 4 }, { double: 4 }] do |tbx, tby|
         super(x, y, string, tbx, tby)
@@ -490,8 +491,9 @@ module GR
     #  * -7 : LINETYPE_DOUBLE_DOT      - Sequence of pairs of dots
     #  * -8 : LINETYPE_TRIPLE_DOT      - Sequence of groups of three dots
     #
-    # @!method setlinetype
+    # @!method setlinetype(style)
 
+    # Return the current line type.
     def inqlinetype
       inquiry_int { |pt| super(pt) }
     end
@@ -505,8 +507,9 @@ module GR
     #
     # @param width [Numeric] The polyline line width scale factor
     #
-    # @!method setlinewidth
+    # @!method setlinewidth(width)
 
+    # Return the current line width scale factor.
     def inqlinewidth
       inquiry_double { |pt| super(pt) }
     end
@@ -515,8 +518,9 @@ module GR
     #
     # @param color [Integer] The polyline color index (COLOR < 1256)
     #
-    # @!method setlinecolorind
+    # @!method setlinecolorind(color)
 
+    # Return the current line color index.
     def inqlinecolorind
       inquiry_int { |pt| super(pt) }
     end
@@ -564,8 +568,9 @@ module GR
     #
     # Polymarkers appear centered over their specified coordinates.
     #
-    # @!method setmarkertype
+    # @!method setmarkertype(style)
 
+    # Return the current marker type.
     def inqmarkertype
       inquiry_int { |pt| super(pt) }
     end
@@ -577,7 +582,7 @@ module GR
     #
     # @param size [Numeric] Scale factor applied to the nominal marker size
     #
-    # @!method setmarkersize
+    # @!method setmarkersize(size)
 
     # Inquire the marker size for polymarkers.
     #
@@ -591,8 +596,9 @@ module GR
     #
     # @param color [Integer] The polymarker color index (COLOR < 1256)
     #
-    # @!method setmarkercolorind
+    # @!method setmarkercolorind(color)
 
+    # Return the current marker color index.
     def inqmarkercolorind
       inquiry_int { |pt| super(pt) }
     end
@@ -647,7 +653,7 @@ module GR
     # native font rendering or FreeType. OUTLINE uses the GR path rendering
     # functions to draw individual glyphs and produces the highest quality output.
     #
-    # @!method settextfontprec
+    # @!method settextfontprec(font, precision)
 
     # Set the current character expansion factor (width to height ratio).
     #
@@ -659,7 +665,7 @@ module GR
     # @param factor [Numeric] Text expansion factor applied to the nominal text
     #                         width-to-height ratio
     #
-    # @!method setcharexpan
+    # @!method setcharexpan(factor)
 
     # @!method setcharspace
 
@@ -671,7 +677,7 @@ module GR
     #
     # @param color [Integer] The text color index (COLOR < 1256)
     #
-    # @!method settextcolorind
+    # @!method settextcolorind(color)
 
     # Gets the current text color index.
     #
@@ -690,7 +696,7 @@ module GR
     #
     # @param height [Numeric] Text height value
     #
-    # @!method setcharheight
+    # @!method setcharheight(height)
 
     # Gets the current character height.
     #
@@ -712,7 +718,7 @@ module GR
     # @param ux [Numeric] X coordinate of the text up vector
     # @param uy [Numeric] Y coordinate of the text up vector
     #
-    # @!method setcharup
+    # @!method setcharup(ux, uy)
 
     # Define the current direction in which subsequent text will be drawn.
     #
@@ -722,13 +728,12 @@ module GR
     #  * 2 : TEXT_PATH_UP    - downside-up
     #  * 3 : TEXT_PATH_DOWN  - upside-down
     #
-    # @!method settextpath
+    # @!method settextpath(path)
 
     # Set the current horizontal and vertical alignment for text.
     #
     # @param horizontal [Integer] Horizontal text alignment
-    #  * 0 : TEXT_HALIGN_NORMALlygon using the fill color index
-
+    #  * 0 : TEXT_HALIGN_NORMAL
     #  * 1 : TEXT_HALIGN_LEFT   - Left justify
     #  * 2 : TEXT_HALIGN_CENTER - Center justify
     #  * 3 : TEXT_HALIGN_RIGHT  - Right justify
@@ -745,7 +750,7 @@ module GR
     # aligned in horizontal and vertical space. The default text alignment
     # indicates horizontal left alignment and vertical baseline alignment.
     #
-    # @!method settextalign
+    # @!method settextalign(horizontal, vertical)
 
     # Set the fill area interior style to be used for fill areas.
     #
@@ -759,7 +764,7 @@ module GR
     # `setfillintstyle` defines the interior style  for subsequent fill area output
     # primitives. The default interior style is HOLLOW.
     #
-    # @!method setfillintstyle
+    # @!method setfillintstyle(style)
 
     # Returns the fill area interior style to be used for fill areas.
     #
@@ -781,7 +786,7 @@ module GR
     #
     # @param index [Integer] The fill style index to be used
     #
-    # @!method setfillstyle
+    # @!method setfillstyle(index)
 
     # Returns the current fill area color index.
     #
@@ -800,7 +805,7 @@ module GR
     #
     # @param color [Integer] The text color index (COLOR < 1256)
     #
-    # @!method setfillcolorind
+    # @!method setfillcolorind(color)
 
     # Returns the current fill area color index.
     #
@@ -823,7 +828,7 @@ module GR
     # @param green [Numeric] Green intensity in the range 0.0 to 1.0
     # @param blue  [Numeric] Blue intensity in the range 0.0 to 1.0
     #
-    # @!method setcolorrep
+    # @!method setcolorrep(index, red, green, blue)
 
     # `setwindow` establishes a window, or rectangular subspace, of world
     # coordinates to be plotted. If you desire log scaling or mirror-imaging of
@@ -845,7 +850,7 @@ module GR
     #                       (`ymin` < `ymax`).
     # @param ymax [Numeric] The top vertical coordinate of the window.
     #
-    # @!method setwindow
+    # @!method setwindow(xmin, xmax, ymin, ymax)
 
     # inqwindow
     def inqwindow
@@ -872,7 +877,7 @@ module GR
     # @param ymax [Numeric] The top vertical coordinate of the viewport
     #                       (0 <= `ymin` < `ymax` <= 1).
     #
-    # @!method setviewport
+    # @!method setviewport(xmin, xmax, ymin, ymax)
 
     # inqviewport
     def inqviewport
@@ -890,7 +895,7 @@ module GR
     #  * >= 1 : Selects a normalization transformation as defined by `setwindow`
     #           and `setviewport`
     #
-    # @!method selntran
+    # @!method selntran(transform)
 
     # Set the clipping indicator.
     #
@@ -906,7 +911,7 @@ module GR
     # is off, primitives may exceed the viewport boundaries, and they will be
     # drawn to the edge of the workstation window. By default, clipping is on.
     #
-    # @!method setclip
+    # @!method setclip(indicator)
 
     # Set the area of the NDC viewport that is to be drawn in the workstation
     # window.
@@ -926,7 +931,7 @@ module GR
     # @param ymax [Numeric] The top vertical coordinate of the workstation
     #                       window (0 <= `ymin` < `ymax` <= 1).
     #
-    # @!method setwswindow
+    # @!method setwswindow(xmin, xmax, ymin, ymax)
 
     # Define the size of the workstation graphics window in meters.
     #
@@ -944,7 +949,7 @@ module GR
     # @param ymax [Numeric] The top vertical coordinate of the workstation
     #                       viewport.
     #
-    # @!method setwsviewport
+    # @!method setwsviewport(xmin, xmax, ymin, ymax)
 
     # @!method createseg
 
@@ -983,8 +988,9 @@ module GR
     #
     # @return         [Integer]
     #
-    # @!method setspace
+    # @!method setspace(zmin, zmax, rotation, tilt)
 
+    # Return the z limits, rotation, and tilt of the current 3D space.
     def inqspace
       inquiry %i[double double int int] do |*pts|
         super(*pts)
@@ -1014,7 +1020,7 @@ module GR
     # Note: When applying a logarithmic transformation to a specific axis, the
     # system assumes that the axes limits are greater than zero.
     #
-    # @!method setscale
+    # @!method setscale(options)
 
     # inqscale
     def inqscale
@@ -1076,7 +1082,7 @@ module GR
     # For more sophisticated mathematical formulas, you should use the `mathtex`
     # function.
     #
-    # @!method textext
+    # @!method textext(x, y, string)
 
     # inqtextext
     def inqtextext(x, y, string)
@@ -1118,8 +1124,9 @@ module GR
     # functions. Axes are drawn according to the linear or logarithmic
     # transformation established by the gr_setscale function.
     #
-    # @!method axes
+    # @!method axes(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size)
 
+    # Alias for {GR.axes}.
     alias axes2d axes
 
     def axis(spec, **opts)
@@ -1201,7 +1208,7 @@ module GR
     #   * param svalue [String] Internal string representation of the text drawn by GR at (x,y).
     #   * param value [Numeric] Floating point representation of the label drawn at (x,y).
     #
-    # @!method axeslbl
+    # @!method axeslbl(x_tick, y_tick, x_org, y_org, major_x, major_y, tick_size, fpx, fpy)
 
     # Draw a linear and/or logarithmic grid.
     #
@@ -1225,7 +1232,7 @@ module GR
     #                          minor grid lines between major grid lines.
     #                          Values of 0 or 1 imply no grid lines.
     #
-    # @!method grid
+    # @!method grid(x_tick, y_tick, x_org, y_org, major_x, major_y)
 
     # Draw a linear and/or logarithmic grid.
     #
@@ -1256,7 +1263,7 @@ module GR
     #                          minor grid lines between major grid lines.
     #                          Values of 0 or 1 imply no grid lines.
     #
-    # @!method grid3d
+    # @!method grid3d(x_tick, y_tick, z_tick, x_org, y_org, z_org, major_x, major_y, major_z)
 
     # Draw a standard vertical error bar graph.
     #
@@ -1351,15 +1358,15 @@ module GR
     #   A negative value reverses the tick marks on the axes from inward facing
     #   to outward facing (or vice versa).
     #
-    # @!method axes3d
+    # @!method axes3d(x_tick, y_tick, z_tick, x_org, y_org, z_org, major_x, major_y, major_z, tick_size)
 
     # Display axis titles just outside of their respective axes.
     #
     # @param x_title [String] The text to be displayed on the X axis
-    # @param x_title [String] The text to be displayed on the Y axis
-    # @param x_title [String] The text to be displayed on the Z axis
+    # @param y_title [String] The text to be displayed on the Y axis
+    # @param z_title [String] The text to be displayed on the Z axis
     #
-    # @!method titles3d
+    # @!method titles3d(x_title, y_title, z_title)
 
     # Draw a three-dimensional surface plot for the given data points.
     #
@@ -1487,7 +1494,7 @@ module GR
     #
     # @param index [Integer] Colormap index
     #
-    # @!method setcolormap
+    # @!method setcolormap(index)
 
     # inqcolormap
     def inqcolormap
@@ -1591,22 +1598,23 @@ module GR
     # `beginprint` opens an additional graphics output device. The device type is obtained
     # from the given file extension
     #
-    # @param pathname [String] Filename for the print device.
+    # @param file_path [String] Filename for the print device.
     #  The following file types are supported:
     #  * .ps, .eps   : PostScript
     #  * .pdf        : Portable Document Format
     #  * .bmp        : Windows Bitmap (BMP)
+    #  * .gif        : Graphics Interchange Format
     #  * .jpeg, .jpg : JPEG image file
     #  * .png        : Portable Network Graphics file (PNG)
     #  * .tiff, .tif : Tagged Image File Format (TIFF)
     #  * .svg        : Scalable Vector Graphics
     #  * .wmf        : Windows Metafile
     #  * .mp4        : MPEG-4 video file
+    #  * .mov        : QuickTime video file
     #  * .webm 	     : WebM video file
     #  * .ogg 	     : Ogg video file
     #
-    # @note Ruby feature - you can use block to call endprint automatically.
-
+    # @yield Geometry to draw on the print device. The device closes when the block exits.
     def beginprint(file_path)
       super(file_path)
       return unless block_given?
@@ -1657,7 +1665,7 @@ module GR
     #  * Tabloid : 0.279 x 0.432
     # @param orientation [String] Page orientation (Landscape, Portrait)
     #
-    # @!method beginprintext
+    # @!method beginprintext(pathname, mode, fmt, orientation)
 
     # @!method endprint
 
@@ -1693,7 +1701,7 @@ module GR
     # @param ymin [Numeric] Upper left edge of the rectangle
     # @param ymax [Numeric] Upper right edge of the rectangle
     #
-    # @!method drawrect
+    # @!method drawrect(xmin, xmax, ymin, ymax)
 
     # Draw a filled rectangle using the current fill attributes.
     #
@@ -1702,7 +1710,7 @@ module GR
     # @param ymin [Numeric] Upper left edge of the rectangle
     # @param ymax [Numeric] Upper right edge of the rectangle
     #
-    # @!method fillrect
+    # @!method fillrect(xmin, xmax, ymin, ymax)
 
     # Draw a circular or elliptical arc covering the specified rectangle.
     #
@@ -1717,7 +1725,7 @@ module GR
     # @param a1   [Numeric] The start angle
     # @param a2   [Numeric] The end angle
     #
-    # @!method drawarc
+    # @!method drawarc(xmin, xmax, ymin, ymax, a1, a2)
 
     # Fill a circular or elliptical arc covering the specified rectangle.
     #
@@ -1732,7 +1740,7 @@ module GR
     # @param a1 [Numeric] The start angle
     # @param a2 [Numeric] The end angle
     #
-    # @!method fillarc
+    # @!method fillarc(xmin, xmax, ymin, ymax, a1, a2)
 
     # Draw simple and compound outlines consisting of line segments and bezier
     # curves.
@@ -1780,7 +1788,7 @@ module GR
     #  * 18 : double line, double-ended
     # `setarrowstyle` defines the arrow style for subsequent arrow primitives.
     #
-    # @!method setarrowstyle
+    # @!method setarrowstyle(style)
 
     # Set the arrow size to be used for subsequent arrow commands.
     #
@@ -1789,7 +1797,7 @@ module GR
     #
     # @param size [Numeric] The arrow size to be used
     #
-    # @!method setarrowsize
+    # @!method setarrowsize(size)
 
     # Draw an arrow between two points.
     #
@@ -1802,7 +1810,7 @@ module GR
     # @param x2 [Numeric] Head of the arrow
     # @param y2 [Numeric] Head of the arrow
     #
-    # @!method drawarrow
+    # @!method drawarrow(x1, y1, x2, y2)
 
     # @return [Array] Image width, height and pixels, or [0, 0, []] on failure.
     def readimage(path)
@@ -1857,14 +1865,15 @@ module GR
     # @param blur [Numeric]
     #   A blur value, which specifies whether the object has a hard or a diffuse edge
     #
-    # @!method setshadow
+    # @!method setshadow(offsetx, offsety, blur)
 
     # Set the value of the alpha component associated with GR colors.
     #
     # @param alpha [Numeric] An alpha value (0.0 - 1.0)
     #
-    # @!method settransparency
+    # @!method settransparency(alpha)
 
+    # Return the current alpha value for drawing.
     def inqtransparency
       inquiry_double { |pt| super(pt) }
     end
@@ -1887,7 +1896,7 @@ module GR
     # file until the `endgraphics` functions is called. The resulting file may
     # later be imported with the `importgraphics` function.
     #
-    # @!method begingraphics
+    # @!method begingraphics(path)
 
     # @!method endgraphics
 
@@ -1906,7 +1915,7 @@ module GR
     # @param y [Numeric] Y coordinate of the starting position of the text string
     # @param string [String] The text string to be drawn
     #
-    # @!method mathtex
+    # @!method mathtex(x, y, string)
 
     # inqmathtex
     def inqmathtex(x, y, string)
@@ -1935,9 +1944,7 @@ module GR
       end
     end
 
-    # @return [Numeric]
-    # @!method
-
+    # @return [Integer]
     # @!method text_maxsize
 
     # @!method setregenflags
@@ -1975,8 +1982,8 @@ module GR
     # An odd count keeps the final input point after GR's min/max pairs.
     #
     # @param n [Integer] The requested number of points
-    # @param x [Array, NArray] The x value array
-    # @param y [Array, NArray] The y value array
+    # @param xd [Array, NArray] The x value array
+    # @param yd [Array, NArray] The y value array
     #
     def reducepoints(xd, yd, n)
       nd = equal_length(xd, yd)
@@ -2020,17 +2027,13 @@ module GR
       end
     end
 
-    # Draw a quiver plot on a grid of nx*ny points.
+    # Draw a quiver plot on a grid of `x.length * y.length` points.
     #
-    # @param nx [Integer] The number of points along the x-axis of the grid
-    # @param ny [Integer] The number of points along the y-axis of the grid
     # @param x [Array, NArray] A list containing the X coordinates
     # @param y [Array, NArray] A list containing the Y coordinates
     # @param u [Array, NArray] A list containing the U component for each point on the grid
     # @param v [Array, NArray] A list containing the V component for each point on the grid
-    # @param color [Integer]
-    #   A bool to indicate whether or not the arrows should be colored using
-    #   the current colormap
+    # @param color [Boolean] Color the arrows using the current colormap
     #
     # The values for `x` and `y` are in world coordinates.
     #
@@ -2193,7 +2196,7 @@ module GR
     #  * 0x03000000 : DOWNSAMPLE_HORIZONTAL_LANCZOS
     #    *            lanczos for horizontal downsampling
     #
-    # @!method setresamplemethod
+    # @!method setresamplemethod(resample_method)
 
     # Inquire the resample method used for `drawimage`
     #
@@ -2258,8 +2261,9 @@ module GR
     #
     # @param width [Numeric] The border width scale factor
     #
-    # @!method setborderwidth
+    # @!method setborderwidth(width)
 
+    # Return the current border width scale factor.
     def inqborderwidth
       inquiry_double { |pt| super(pt) }
     end
@@ -2268,8 +2272,9 @@ module GR
     #
     # @param color [Integer] The border color index (COLOR < 1256)
     #
-    # @!method setbordercolorind
+    # @!method setbordercolorind(color)
 
+    # Return the current border color index.
     def inqbordercolorind
       inquiry_int { |pt| super(pt) }
     end
@@ -2294,7 +2299,7 @@ module GR
     #  * 1 : PROJECTION_ORTHOGRAPHIC - orthographic
     #  * 2 : PROJECTION_PERSPECTIVE  - perspective
     #
-    # @!method setprojectiontype
+    # @!method setprojectiontype(flag)
 
     # Return the projection type.
     def inqprojectiontype
@@ -2310,7 +2315,7 @@ module GR
     # @param fov        [Numeric] vertical field of view,
     #                             input must be between 0 and 180 degrees
     #
-    # @!method setperspectiveprojection
+    # @!method setperspectiveprojection(near_plane, far_plane, fov)
 
     # Return the parameters for the perspective projection.
     def inqperspectiveprojection
@@ -2332,7 +2337,7 @@ module GR
     # @param focus_point_y [Numeric] y component of focus-point inside volume
     # @param focus_point_z [Numeric] z component of focus-point inside volume
     #
-    # @!method settransformationparameters
+    # @!method settransformationparameters(camera_pos_x, camera_pos_y, camera_pos_z, up_x, up_y, up_z, focus_point_x, focus_point_y, focus_point_z)
 
     # Return the camera position, up vector and focus point.
     #
@@ -2352,7 +2357,7 @@ module GR
     # @param near_plane [Numeric] distance to near clipping plane
     # @param far_plane  [Numeric] distance to far clipping plane
     #
-    # @!method setorthographicprojection
+    # @!method setorthographicprojection(left, right, bottom, top, near_plane, far_plane)
 
     # Return the camera position, up vector and focus point.
     #
@@ -2372,7 +2377,7 @@ module GR
     # @param end_mouse_pos_x   [Numeric] x component of the end mouse position
     # @param end_mouse_pos_y   [Numeric] y component of the end mouse position
     #
-    # @!method camerainteraction
+    # @!method camerainteraction(start_mouse_pos_x, start_mouse_pos_y, end_mouse_pos_x, end_mouse_pos_y)
 
     # Set the three dimensional window.
     # Only used for perspective and orthographic projection.
@@ -2384,7 +2389,7 @@ module GR
     # @param zmin [Numeric] min z-value
     # @param zmax [Numeric] max z-value
     #
-    # @!method setwindow3d
+    # @!method setwindow3d(xmin, xmax, ymin, ymax, zmin, zmax)
 
     # Return the three dimensional window.
     def inqwindow3d
@@ -2400,7 +2405,7 @@ module GR
     # @param y_axis_scale [Numeric] factor for scaling the y-axis
     # @param z_axis_scale [Numeric] factor for scaling the z-axis
     #
-    # @!method setscalefactors3d
+    # @!method setscalefactors3d(x_axis_scale, y_axis_scale, z_axis_scale)
 
     # Returns the scale factors for each axis.
     #
@@ -2425,8 +2430,9 @@ module GR
     # @param camera_distance [Numeric] distance between the camera and the focus point
     #   (0 or NaN for the radius of the object's smallest bounding sphere)
     #
-    # @!method setspace3d
+    # @!method setspace3d(phi, theta, fov, camera_distance)
 
+    # Return the space flag, rotation, tilt, field of view, and camera distance.
     def inqspace3d
       inquiry %i[int double double double double] do |*pts|
         super(*pts)
@@ -2455,7 +2461,7 @@ module GR
     # font index to it. To use the loaded font call `gr_settextfontprec` using
     # the resulting font index and precision 3.
     #
-    # @param filename [String] The absolute filename of the font
+    # @param str [String] The absolute filename of the font
     #
     def loadfont(str)
       inquiry_int do |font|
@@ -2468,7 +2474,7 @@ module GR
     #
     # @param num [Integer] num number of threads
     #
-    # @!method setthreadnumber
+    # @!method setthreadnumber(num)
 
     # Set the width and height of the resulting picture.
     # These values are only used for gr_volume and gr_cpubasedvolume.
@@ -2477,7 +2483,7 @@ module GR
     # @param width  [Integer] width of the resulting image
     # @param height [Integer] height of the resulting image
     #
-    # @!method setpicturesizeforvolume
+    # @!method setpicturesizeforvolume(width, height)
 
     # Set the gr_volume border type with this flag.
     # This inflicts how the volume is calculated. When the flag is set to
@@ -2489,7 +2495,7 @@ module GR
     #  * 0 : VOLUME_WITHOUT_BORDER - default value
     #  * 1 : VOLUME_WITH_BORDER    - gr_volume with border
     #
-    # @!method setvolumebordercalculation    # @!method setthreadnumber
+    # @!method setvolumebordercalculation(flag)
 
     # Set if gr_cpubasedvolume is calculated approximative or exact.
     # To use the exact calculation set approximative_calculation to 0.
@@ -2499,7 +2505,7 @@ module GR
     # @param approximative_calculation [Integer] exact or approximative calculation
     #                                            of the volume
     #
-    # @!method setapproximativecalculation
+    # @!method setapproximativecalculation(approximative_calculation)
 
     # Inquire the parameters which can be set for cpubasedvolume.
     # The size of the resulting image, the way the volumeborder is calculated and

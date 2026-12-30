@@ -102,8 +102,7 @@ module GRCommons
       # Recursive file search in directories
       # @param name [String] File to search for
       # @param base_dir [String] Directory to search
-      # @return path [String, NilClass] Returns the first path found.
-      #                                 If not found, nil is returned.
+      # @return [String, nil] The first matching path, or nil when there is no match.
       def recursive_search(name, base_dir)
         base_dir = File.expand_path(base_dir)
         escaped_name = name.gsub(/[\\*?\[\]{}]/) { |character| "\\#{character}" }
