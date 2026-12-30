@@ -14,6 +14,7 @@ module GRCommons
       begin
         func = extern(signature, *opts)
         @ffi_methods << func.name
+        GRLogger.attach(self, func.name) if defined?(GRLogger)
         func
       rescue Fiddle::DLError => e
         warn "#{e.class.name}: #{e.message}" if $VERBOSE

@@ -36,8 +36,7 @@ module GRCommons
   # @note Mainly used by developers for debugging.
   #
   # = How it works
-  # It prepend a module named Inspector to the singular class of the FFI module.
-  # It will inspects the GR function call of the FFI module
+  # An inspector prepended to each FFI module logs native function calls.
   #
   # @example
   #   require 'gr_commons/gr_logger'
@@ -50,6 +49,24 @@ module GRCommons
       @@logger ||= GRCommons::GRLogger.new
     end
 
+    def self.attach(ffi, *methods)
+      inspector = ffi.instance_variable_get(:@gr_log_inspector)
+      unless inspector
+        inspector = Module.new
+        ffi.singleton_class.prepend(inspector)
+        ffi.instance_variable_set(:@gr_log_inspector, inspector)
+      end
+
+      methods.each do |name|
+        next if inspector.method_defined?(name)
+
+        inspector.define_method(name) do |*args|
+          GRCommons.gr_logger.info { "#{ffi.name}.#{name}\n#{args.pretty_inspect}\n" }
+          super(*args)
+        end
+      end
+    end
+
     def initialize(out = $stderr)
       super(out, level: :info)
       @@logger = self
@@ -57,62 +74,12 @@ module GRCommons
   end
 end
 
-# GR
+%i[GR GR3 GRM].each do |name|
+  next unless Object.const_defined?(name, false)
 
-if Object.const_defined?(:GR)
-  module GR
-    module FFI
-      module Inspector
-        GR::FFI.ffi_methods.each do |s|
-          define_method(s) do |*args|
-            GRCommons.gr_logger.info "GR::FFI.#{s}\n#{args.pretty_inspect}\n"
-            super(*args)
-          end
-        end
-      end
-      class << self
-        prepend Inspector
-      end
-    end
-  end
-end
+  library = Object.const_get(name, false)
+  next unless library.const_defined?(:FFI, false)
 
-# GR3
-
-if Object.const_defined?(:GR3)
-  module GR3
-    module FFI
-      module Inspector
-        GR3::FFI.ffi_methods.each do |s|
-          define_method(s) do |*args|
-            GRCommons.gr_logger.info "GR3::FFI.#{s}\n#{args.pretty_inspect}\n"
-            super(*args)
-          end
-        end
-      end
-      class << self
-        prepend Inspector
-      end
-    end
-  end
-end
-
-# GRM
-
-if Object.const_defined?(:GRM)
-  module GRM
-    module FFI
-      module Inspector
-        GRM::FFI.ffi_methods.each do |s|
-          define_method(s) do |*args|
-            GRCommons.gr_logger.info "GRM::FFI.#{s}\n#{args.pretty_inspect}\n"
-            super(*args)
-          end
-        end
-      end
-      class << self
-        prepend Inspector
-      end
-    end
-  end
+  ffi = library.const_get(:FFI, false)
+  GRCommons::GRLogger.attach(ffi, *ffi.ffi_methods) if ffi.respond_to?(:ffi_methods)
 end
