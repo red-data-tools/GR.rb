@@ -292,6 +292,12 @@ class GRTest < Test::Unit::TestCase
     assert_true(result.cntmax.positive?)
   end
 
+  def test_hexbin_and_shade_require_paired_coordinates
+    assert_raise(ArgumentError) { GR.hexbin([0, 1], [0], 2) }
+    assert_raise(ArgumentError) { GR.shadepoints([0, 1], [0]) }
+    assert_raise(ArgumentError) { GR.shadelines([0, 1], [0]) }
+  end
+
   def test_constant
     assert_equal 47, GR::COLORMAP_MAGMA
     assert_equal 0, GR::COLORMAP_DEFAULT

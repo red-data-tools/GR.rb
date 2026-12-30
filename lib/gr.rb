@@ -1499,7 +1499,7 @@ module GR
     #
     # @return [Integer]
     def hexbin(x, y, nbins)
-      n = x.length
+      n = equal_length(x, y)
       super(n, x, y, nbins)
     end
 
@@ -2138,7 +2138,7 @@ module GR
     #  * 5 : XFORM_EQUALIZED - histogram equalized
     #
     def shadepoints(x, y, dims: [1200, 1200], xform: 1)
-      n = x.length
+      n = equal_length(x, y)
       w, h = dims
       super(n, x, y, xform, w, h)
     end
@@ -2161,7 +2161,7 @@ module GR
     #  * 5 : XFORM_EQUALIZED - histogram equalized
     #
     def shadelines(x, y, dims: [1200, 1200], xform: 1)
-      n = x.length
+      n = equal_length(x, y)
       w, h = dims
       super(n, x, y, xform, w, h)
     end
