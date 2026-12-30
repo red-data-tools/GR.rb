@@ -239,7 +239,7 @@ The following packages (should) support pkg-config.</li>
         <li class="public ">
   <span class="summary_signature">
     
-      <a href="#recursive_search-class_method" title="recursive_search (class method)">.<strong>recursive_search</strong>(name, base_dir)  &#x21d2; Object </a>
+      <a href="#recursive_search-class_method" title="recursive_search (class method)">.<strong>recursive_search</strong>(name, base_dir)  &#x21d2; String<sup>?</sup> </a>
     
 
     
@@ -500,6 +500,7 @@ The following packages (should) support pkg-config.</li>
       <pre class="lines">
 
 
+118
 119
 120
 121
@@ -510,11 +511,10 @@ The following packages (should) support pkg-config.</li>
 126
 127
 128
-129
-130</pre>
+129</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_lib.rb', line 119</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_lib.rb', line 118</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_pkg_config_search'>pkg_config_search</span><span class='lparen'>(</span><span class='id identifier rubyid_lib_name'>lib_name</span><span class='comma'>,</span> <span class='id identifier rubyid_pkg_name'>pkg_name</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_sopath'>sopath</span> <span class='op'>=</span> <span class='const'>PKGConfig</span><span class='period'>.</span><span class='id identifier rubyid_variable'>variable</span><span class='lparen'>(</span><span class='id identifier rubyid_pkg_name'>pkg_name</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>sopath</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
@@ -536,7 +536,7 @@ The following packages (should) support pkg-config.</li>
       <div class="method_details ">
   <h3 class="signature " id="recursive_search-class_method">
   
-    .<strong>recursive_search</strong>(name, base_dir)  &#x21d2; <tt>Object</tt> 
+    .<strong>recursive_search</strong>(name, base_dir)  &#x21d2; <tt>String</tt><sup>?</sup> 
   
 
   
@@ -582,6 +582,22 @@ The following packages (should) support pkg-config.</li>
   
 </ul>
 
+<p class="tag_title">Returns:</p>
+<ul class="return">
+  
+    <li>
+      
+      
+        <span class='type'>(<tt>String</tt>, <tt>nil</tt>)</span>
+      
+      
+      
+        &mdash;
+        <div class='inline'><p>The first matching path, or nil when there is no match.</p></div>
+      
+    </li>
+  
+</ul>
 
 </div><table class="source_code">
   <tr>
@@ -589,6 +605,7 @@ The following packages (should) support pkg-config.</li>
       <pre class="lines">
 
 
+106
 107
 108
 109
@@ -597,11 +614,10 @@ The following packages (should) support pkg-config.</li>
 112
 113
 114
-115
-116</pre>
+115</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_lib.rb', line 107</span>
+      <pre class="code"><span class="info file"># File 'lib/gr_commons/gr_lib.rb', line 106</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_recursive_search'>recursive_search</span><span class='lparen'>(</span><span class='id identifier rubyid_name'>name</span><span class='comma'>,</span> <span class='id identifier rubyid_base_dir'>base_dir</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_base_dir'>base_dir</span> <span class='op'>=</span> <span class='const'>File</span><span class='period'>.</span><span class='id identifier rubyid_expand_path'>expand_path</span><span class='lparen'>(</span><span class='id identifier rubyid_base_dir'>base_dir</span><span class='rparen'>)</span>
@@ -810,7 +826,7 @@ The following packages (should) support pkg-config.</li>
 </div>
 
       <div id="footer">
-  Generated on Wed Dec 30 11:11:10 2026 by
+  Generated on Wed Dec 30 11:33:47 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
