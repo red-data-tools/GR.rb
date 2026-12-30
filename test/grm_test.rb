@@ -239,6 +239,46 @@ class GRMTest < Test::Unit::TestCase
       end
     end
 
+    def test_clear_releases_nested_args
+      grandchild = GRM::Args.new
+      child = GRM::Args.new(nested: grandchild)
+      parent = GRM::Args.new(series: [child])
+
+      parent.clear
+
+      assert_raise(GRM::Error) { child.push(:x, 1) }
+      assert_raise(GRM::Error) { grandchild.address }
+      assert_raise(GRM::Error) { GRM.args_contains(child, 'nested') }
+      assert_equal 1, parent.push(:x, 1)
+    end
+
+    def test_replacing_nested_args_releases_the_previous_child
+      child = GRM::Args.new
+      parent = GRM::Args.new(series: child)
+
+      parent.push(:series, 1)
+
+      assert_raise(GRM::Error) { child.clear }
+      assert_equal 1, parent.push(:kind, 'scatter')
+    end
+
+    def test_args_cannot_be_owned_by_multiple_entries
+      child = GRM::Args.new
+      assert_raise(ArgumentError) { GRM::Args.new(series: [child, child]) }
+      parent = GRM::Args.new(series: child)
+      assert_raise(ArgumentError) { GRM::Args.new(series: child) }
+      assert_raise(ArgumentError) { parent.push(:other, child) }
+      assert_raise(TypeError) { child.dup }
+    end
+
+    def test_nested_args_cannot_form_cycles
+      child = GRM::Args.new
+      parent = GRM::Args.new(series: child)
+
+      assert_raise(ArgumentError) { parent.push(:other, parent) }
+      assert_raise(ArgumentError) { child.push(:other, parent) }
+    end
+
     def test_try_convert
       converted = GRM::Args.try_convert(value: 29)
       assert_kind_of GRM::Args, converted

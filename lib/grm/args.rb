@@ -42,9 +42,12 @@ module GRM
 
     def initialize(**args)
       @args = GRM.args_new
+      raise Error, 'Could not allocate GRM arguments' if @args.null?
+
       @args.free = FFI['grm_args_delete']
       # Keep Ruby objects that back pointers passed to GRM alive.
       @references = []
+      @children = {}
       # Resolve the series format before packing c, regardless of keyword order.
       @kind = (args[:kind] || args['kind'])&.dup
       @series_kind = args[:series_kind] || args['series_kind']
@@ -54,7 +57,10 @@ module GRM
     end
 
     def push(key, value)
+      to_gr
       key = key.to_s if key.is_a?(Symbol)
+      raise TypeError, 'Expected a String or Symbol key' unless key.is_a?(String)
+      raise ArgumentError, 'GRM argument keys cannot contain NUL bytes' if key.include?("\0")
 
       if defined?(Numo::NArray) && value.is_a?(Numo::NArray)
         raise ArgumentError, "Numo::NArray with dimension > 2 is not supported for key '#{key}'" unless (1..2).cover?(value.ndim)
@@ -70,7 +76,7 @@ module GRM
       when Integer, Float
         push_number(key, value)
       when TrueClass, FalseClass
-        GRM.args_push(@args, key, 'i', :int, value ? 1 : 0)
+        store(key, 'i', :int, value ? 1 : 0)
       when Array
         push_array(key, value)
       when Args, Hash
@@ -81,24 +87,35 @@ module GRM
     end
 
     def clear
-      GRM.args_clear(@args)
+      GRM.args_clear(to_gr)
+      @children.each_value { |children| children.each { |child| child.invalidate } }
+      @children.clear
       @kind = nil
       @series_kind = nil
-      @series = nil
       @integer_color_data = nil
       @theta_values = nil
       @references.clear
     end
 
     def address
-      @args.to_i
+      to_gr.to_i
     end
 
     def to_gr
-      @args
+      @args || raise(Error, 'GRM arguments were released by their parent')
     end
 
     protected
+
+    attr_accessor :parent
+
+    def invalidate
+      @children.each_value { |children| children.each { |child| child.invalidate } }
+      @children.clear
+      @references.clear
+      @args = nil
+      @parent = nil
+    end
 
     # A series may already contain c when the parent plot supplies its kind.
     def plot_kind=(kind)
@@ -106,10 +123,14 @@ module GRM
 
       @kind = kind
       write_numeric_array('c', @integer_color_data) if @integer_color_data
-      attach_series(@series) if @series
+      apply_series_kinds(@children.fetch('series', []))
     end
 
     private
+
+    def initialize_copy(_other)
+      raise TypeError, 'GRM::Args cannot be copied'
+    end
 
     def push_string(key, value)
       case key
@@ -124,11 +145,10 @@ module GRM
         end
       end
 
-      GRM.args_push(@args, key, 's', :const_string, value)
+      store(key, 's', :const_string, value)
     end
 
-    def attach_series(series)
-      @series = series
+    def apply_series_kinds(series)
       kinds = Array(@kind)
       series.each_with_index do |child, index|
         child.plot_kind = kinds[index] || kinds.first
@@ -137,11 +157,8 @@ module GRM
 
     def push_args(key, value)
       child = value.is_a?(Args) ? value : Args.new(**value)
-      attach_series([child]) if key == 'series'
-
-      @references << child
-      GRM.args_push(@args, key, 'a', :voidp, child.address)
-      child.to_gr.free = nil
+      prepare_children(key, [child])
+      store(key, 'a', :voidp, child.address, children: [child])
     end
 
     def push_args_array(key, values)
@@ -150,25 +167,42 @@ module GRM
       end
 
       children = values.map { |value| value.is_a?(Args) ? value : Args.new(**value) }
-      attach_series(children) if key == 'series'
+      prepare_children(key, children)
+      packed = children.map(&:address).pack('J*')
+      store(key, 'nA', :int, children.size, :voidp, packed, children: children)
+    end
 
-      @references.concat(children)
-      push_buffer(key, 'nA', children.size, children.map(&:address).pack('J*'))
-      # The parent GRM container now owns the child containers.
-      children.each { |child| child.to_gr.free = nil }
+    def prepare_children(key, children)
+      if children.uniq.size != children.size
+        raise ArgumentError, 'A GRM argument container cannot appear twice in an array'
+      end
+
+      children.each do |child|
+        child.to_gr
+        raise ArgumentError, 'GRM arguments already belong to a parent' if child.parent
+      end
+
+      ancestor = self
+      while ancestor
+        raise ArgumentError, 'GRM argument containers cannot contain cycles' if children.include?(ancestor)
+
+        ancestor = ancestor.parent
+      end
+      apply_series_kinds(children) if key == 'series'
     end
 
     # GRM selects the integer format for theta by the presence of bin_counts.
     def push_bin_counts(value)
       if [false, 0].include?(value)
         GRM.args_remove(@args, 'bin_counts')
+        release_children('bin_counts')
         write_numeric_array('theta', @theta_values) if @theta_values
         return 1
       end
 
       count = value == true ? 1 : checked_integer('bin_counts', value)
       push_integers('theta', @theta_values) if @theta_values
-      GRM.args_push(@args, 'bin_counts', 'i', :int, count)
+      store('bin_counts', 'i', :int, count)
     end
 
     # Interaction events use integer x/y. Annotations need doubles even
@@ -178,23 +212,23 @@ module GRM
         %w[x y].each do |key|
           next unless GRM.args_values(@args, key, 'i', :voidp, output) == 1
 
-          GRM.args_push(@args, key, 'd', :double, output[0, output.size].unpack1('i').to_f)
+          store(key, 'd', :double, output[0, output.size].unpack1('i').to_f)
         end
       end
-      GRM.args_push(@args, 'text', 's', :const_string, text)
+      store('text', 's', :const_string, text)
     end
 
     def push_number(key, value)
       @integer_color_data = nil if key == 'c'
       @theta_values = nil if key == 'theta'
       if DOUBLE_KEYS.include?(key) || (%w[x y].include?(key) && GRM.args_contains(@args, 'text') == 1)
-        return GRM.args_push(@args, key, 'd', :double, value.to_f)
+        return store(key, 'd', :double, value.to_f)
       end
 
       if value.is_a?(Integer) || INTEGER_KEYS.include?(key) || COLOR_KEYS.include?(key)
-        GRM.args_push(@args, key, 'i', :int, checked_integer(key, value))
+        store(key, 'i', :int, checked_integer(key, value))
       else
-        GRM.args_push(@args, key, 'd', :double, value)
+        store(key, 'd', :double, value)
       end
     end
 
@@ -266,7 +300,7 @@ module GRM
       rows.each { |row| validate_numbers(key, row) }
       down, up = rows.map { |row| row.pack('d*') }
       @references.push(down, up)
-      GRM.args_push(@args, key, 'nDnD', :int, cols, :voidp, down, :int, cols, :voidp, up)
+      store(key, 'nDnD', :int, cols, :voidp, down, :int, cols, :voidp, up)
     end
 
     def validate_numbers(key, values)
@@ -306,7 +340,27 @@ module GRM
 
     def push_buffer(key, format, count, packed)
       @references << packed
-      GRM.args_push(@args, key, format, :int, count, :voidp, packed)
+      store(key, format, :int, count, :voidp, packed)
+    end
+
+    def store(key, format, *values, children: [])
+      result = GRM.args_push(@args, key, format, *values)
+      return result unless result == 1
+
+      release_children(key)
+      unless children.empty?
+        # GRM frees these containers when the argument is replaced or cleared.
+        children.each do |child|
+          child.to_gr.free = nil
+          child.parent = self
+        end
+        @children[key.dup.freeze] = children
+      end
+      result
+    end
+
+    def release_children(key)
+      @children.delete(key)&.each { |child| child.invalidate }
     end
   end
 end
