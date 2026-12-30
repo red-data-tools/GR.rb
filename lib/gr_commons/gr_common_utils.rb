@@ -21,20 +21,20 @@ module GRCommons
     SUPPORTED_TYPES = %i[uint8 uint16 int uint double float].freeze
 
     def uint8(data)
-      return data.to_binary if narray?(data) && data.is_a?(Numo::UInt8)
+      return data.to_host.to_binary if narray?(data) && data.is_a?(Numo::UInt8)
 
       pack_checked_integers(data, :uint8, 0..0xff)
     end
 
     def uint16(data)
-      return data.to_binary if narray?(data) && data.is_a?(Numo::UInt16)
+      return data.to_host.to_binary if narray?(data) && data.is_a?(Numo::UInt16)
 
       pack_checked_integers(data, :uint16, 0..0xffff)
     end
 
     # Use for indices and other integer values whose numeric value must be preserved.
     def checked_int(data)
-      return data.to_binary if narray?(data) && data.is_a?(Numo::Int32)
+      return data.to_host.to_binary if narray?(data) && data.is_a?(Numo::Int32)
 
       pack_checked_integers(data, :int32, (-(2**31))...(2**31))
     end
@@ -42,7 +42,7 @@ module GRCommons
     # convert Ruby Array or NArray into packed string.
     def int(data)
       if narray?(data)
-        Numo::Int32.cast(data).to_binary
+        Numo::Int32.cast(data.to_host).to_binary
       else
         Fiddley::Utils.array2str(:int32, data.to_a.flatten)
       end
@@ -51,7 +51,7 @@ module GRCommons
     # convert Ruby Array or NArray into packed string.
     def uint(data)
       if narray?(data)
-        Numo::UInt32.cast(data).to_binary
+        Numo::UInt32.cast(data.to_host).to_binary
       else
         Fiddley::Utils.array2str(:uint32, data.to_a.flatten)
       end
@@ -60,7 +60,7 @@ module GRCommons
     # convert Ruby Array or NArray into packed string.
     def double(data)
       if narray?(data)
-        Numo::DFloat.cast(data).to_binary
+        Numo::DFloat.cast(data.to_host).to_binary
       else
         Fiddley::Utils.array2str(:double, data.to_a.flatten)
       end
@@ -69,13 +69,14 @@ module GRCommons
     # convert Ruby Array or NArray into packed string.
     def float(data)
       if narray?(data)
-        Numo::SFloat.cast(data).to_binary
+        Numo::SFloat.cast(data.to_host).to_binary
       else
         Fiddley::Utils.array2str(:float, data.to_a.flatten)
       end
     end
 
     def pack_checked_integers(data, type, range)
+      data = data.to_host if narray?(data)
       values = data.to_a.flatten
       integers = values.map do |value|
         unless value.is_a?(Integer) || (value.is_a?(Float) && value.finite? && value == value.to_i)

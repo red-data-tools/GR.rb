@@ -81,6 +81,25 @@ class GRCommonsTest < Test::Unit::TestCase
     assert_raise(ArgumentError) { @utils.send(:checked_int, [1.5]) }
   end
 
+  def test_pack_byte_swapped_narray_in_host_order
+    utils = GRCommons::GRCommonUtils
+    {
+      uint16: [Numo::UInt16[257, 1024], :uint16],
+      checked_int: [Numo::Int32[-258, 1024], :int32],
+      int: [Numo::Int64[-258, 1024], :int32],
+      uint: [Numo::UInt32[257, 1024], :uint32],
+      double: [Numo::DFloat[1.25, -2.5], :double],
+      float: [Numo::SFloat[1.25, -2.5], :float]
+    }.each do |conversion, (array, type)|
+      swapped = array.to_swapped
+      bytes = utils.public_send(conversion, swapped)
+      assert_equal array.to_a, GRCommons::Fiddley::Utils.str2array(type, bytes), conversion.to_s
+      assert_true swapped.byte_swapped?
+    end
+
+    assert_equal [257, 1024], utils.uint16(Numo::Int32[257, 1024].to_swapped).unpack('S*')
+  end
+
   def test_image_integer_packing_preserves_color_bits
     assert_equal [0xffffffff], @utils.send(:uint, [-1]).unpack('L*')
     assert_equal [0xffffffff], @utils.send(:int, [0xffffffff]).unpack('L*')
