@@ -334,6 +334,26 @@ class GRTest < Test::Unit::TestCase
     assert_raise(ArgumentError) { GR.polymarker(x, y, 2, [0.0, 1.0]) }
   end
 
+  def test_explicit_sizes_keep_the_current_line_and_marker_colors
+    GR.setlinecolorind(2)
+    GR.setmarkercolorind(3)
+    line_rgb = GR.inqcolor(2)
+    marker_rgb = GR.inqcolor(3)
+
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'colors.xml')
+      GR.begingraphics(path)
+      begin
+        GR.polyline([0, 1], [0, 1], 2)
+        GR.polymarker([0, 1], [0, 1], 2)
+      ensure
+        GR.endgraphics
+      end
+      attributes = File.read(path).scan(/datrec="([^"]*)"/).flatten
+      assert_equal ["200 #{line_rgb} 200 #{line_rgb}", "200 #{marker_rgb} 200 #{marker_rgb}"], attributes
+    end
+  end
+
   def test_nonuniform_cell_array_validation
     assert_nil GR.nonuniformcellarray([0, 0.5, 1], [0, 0.5, 1], 2, 2, [1, 2, 3, 4])
     assert_nil GR.nonuniformpolarcellarray([0, 180, 360], [0, 0.5, 1], 2, 2, [1, 2, 3, 4])

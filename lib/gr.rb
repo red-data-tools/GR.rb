@@ -235,7 +235,7 @@ module GR
 
                       linewidth.map { |i| (100 * i).round }
                     end
-        line_z ||= GR.inqcolor(989) # FIXME
+        line_z ||= inqcolor(inqlinecolorind)
         color = if line_z.is_a?(Numeric)
                   Array.new(n, line_z)
                 else
@@ -273,7 +273,7 @@ module GR
 
                        markersize.map { |i| (100 * i).round }
                      end
-        marker_z ||= GR.inqcolor(989) # FIXME
+        marker_z ||= inqcolor(inqmarkercolorind)
         color = if marker_z.is_a?(Numeric)
                   Array.new(n, marker_z)
                 else
