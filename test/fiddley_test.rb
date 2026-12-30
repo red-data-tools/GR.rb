@@ -97,6 +97,38 @@ class FiddleyTest < Test::Unit::TestCase
     assert_true Utils.str2array(:pointer, pointer.read_bytes(pointer.size)).first.null?
   end
 
+  def test_pointer_array_retains_references_after_partial_writes_and_reads
+    first = Fiddle::Pointer['first']
+    second = Fiddle::Pointer['second']
+    width = Fiddle::SIZEOF_VOIDP
+    pointer = MemoryPointer.new(:pointer, 2)
+    packed = Utils.array2str(:pointer, [first, second])
+
+    pointer.put_bytes(width, packed, width, width)
+    pointer.put_bytes(0, packed, 0, width)
+    assert_same first, pointer.read_pointer
+    assert_same second, Utils.str2array(:pointer, pointer.get_bytes(width, width)).first
+
+    pointer.put_bytes(width, Utils.array2str(:pointer, [nil]))
+    actual_first, actual_second = Utils.str2array(:pointer, pointer.read_bytes(pointer.size))
+    assert_same first, actual_first
+    assert_true actual_second.null?
+
+    # Copies of unchanged bytes and wrappers of the same buffer retain the owner.
+    pointer.put_bytes(0, pointer.get_bytes(0, 1))
+    assert_same first, MemoryPointer.new(:pointer, pointer.to_ptr).read_pointer
+  end
+
+  def test_string_array_retains_references_after_partial_writes_and_reads
+    pointer = MemoryPointer.new(:string, 2)
+    width = Fiddle::SIZEOF_VOIDP
+    pointer.put_bytes(0, Utils.array2str(:string, ['first']))
+    pointer.put_bytes(width, Utils.array2str(:string, ['second']))
+
+    assert_equal ['second'], Utils.str2array(:string, pointer.get_bytes(width, width))
+    assert_equal %w[first second], pointer.read_array_of_string(2)
+  end
+
   def test_signed_integer_accessors
     { 8 => [-2, 3], 16 => [-200, 300], 32 => [-20_000, 30_000],
       64 => [-2_000_000_000, 3_000_000_000] }.each do |bits, values|

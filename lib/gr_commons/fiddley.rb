@@ -87,6 +87,13 @@ module GRCommons
         when :double
           str.unpack('d*')
         when :string
+          pointers = str.instance_variable_get(:@fiddley_pointers)
+          if pointers
+            entries = str.unpack('J*').zip(pointers)
+            if entries.all? { |address, pointer| address.zero? || pointer&.to_i == address }
+              return entries.map { |address, pointer| pointer.to_s unless address.zero? }
+            end
+          end
           str.unpack('p*')
         when :pointer
           pointers = str.instance_variable_get(:@fiddley_pointers) || []
@@ -137,7 +144,18 @@ module GRCommons
         when :double
           arr.pack('d*')
         when :string
-          arr.pack('p*')
+          bytes = arr.pack('p*')
+          # A duplicate keeps Ruby's associated strings alive without a reference cycle.
+          owner = bytes.dup
+          pointers = bytes.unpack('J*').map do |address|
+            next Fiddle::NULL if address.zero?
+
+            pointer = Fiddle::Pointer.new(address)
+            pointer.instance_variable_set(:@fiddley_owner, owner)
+            pointer
+          end
+          bytes.instance_variable_set(:@fiddley_pointers, pointers)
+          bytes
         when :pointer
           pointers = arr.map do |value|
             case value
@@ -201,7 +219,6 @@ module GRCommons
       include Fiddley::Utils
 
       def initialize(type, num = 1)
-        @pointer_array = %i[string pointer].include?(type)
         if num.is_a?(Fiddle::Pointer)
           @ptr = num
           @size = @ptr.size
@@ -212,6 +229,11 @@ module GRCommons
 
           @size = type2size(type) * num
           @ptr = Fiddle::Pointer.malloc(@size, Fiddle::RUBY_FREE)
+        end
+
+        if %i[string pointer].include?(type)
+          @pointer_references = @ptr.instance_variable_get(:@fiddley_references) || {}
+          @ptr.instance_variable_set(:@fiddley_references, @pointer_references)
         end
       end
 
@@ -385,9 +407,13 @@ module GRCommons
         raise RangeError, 'string byte range out of bounds' if idx + len > str.bytesize
 
         bytes = idx.zero? && len == str.bytesize ? str : str.byteslice(idx, len)
-        # Keep the packed array's references alive across a full buffer copy.
-        @packed_array = bytes.dup if @pointer_array && len == @size
         @ptr[offset, len] = bytes
+        if @pointer_references
+          # Preserve the associations of strings packed by Ruby's 'p' directive.
+          @packed_array = bytes.dup if len == @size
+          update_pointer_references(offset, str, idx, len) if len.positive?
+        end
+        bytes
       end
 
       def write_bytes(str, idx = 0, len = nil)
@@ -397,7 +423,13 @@ module GRCommons
       def get_bytes(offset, len)
         check_bounds(offset, len)
         bytes = @ptr[offset, len]
-        @packed_array == bytes ? @packed_array.dup : bytes
+        bytes = @packed_array.dup if @packed_array == bytes
+        if @pointer_references && !@pointer_references.empty?
+          width = Fiddle::SIZEOF_VOIDP
+          pointers = Array.new(len / width) { |index| @pointer_references[offset + index * width] }
+          bytes.instance_variable_set(:@fiddley_pointers, pointers)
+        end
+        bytes
       end
 
       def read_bytes(len)
@@ -436,8 +468,7 @@ module GRCommons
       # added
       # NOTE: Return Fiddle::Pointer. Not MemoryPointer.
       def read_pointer
-        check_bounds(0, Fiddle::SIZEOF_VOIDP)
-        to_ptr.ptr
+        str2array(:pointer, read_bytes(Fiddle::SIZEOF_VOIDP)).first
       end
 
       alias put_int put_int32
@@ -455,6 +486,22 @@ module GRCommons
       alias read_array_of_uint read_array_of_uint32 # added
 
       private
+
+      def update_pointer_references(offset, str, idx, len)
+        width = Fiddle::SIZEOF_VOIDP
+        @pointer_references.delete_if do |start, pointer|
+          start < offset + len && offset < start + width && @ptr[start, width].unpack1('J') != pointer.to_i
+        end
+        pointers = str.instance_variable_get(:@fiddley_pointers)
+        return unless pointers
+
+        first = (idx + width - 1) / width
+        last = (idx + len) / width
+        (first...last).each do |index|
+          pointer = pointers[index]
+          @pointer_references[offset + index * width - idx] = pointer if pointer
+        end
+      end
 
       def check_bounds(offset, len)
         unless offset.is_a?(Integer) && len.is_a?(Integer)
