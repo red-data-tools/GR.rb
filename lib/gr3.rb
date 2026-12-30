@@ -687,8 +687,7 @@ module GR3
     def isosurface(data, isovalue = 0.5, color = nil, strides = nil)
       nx, ny, nz = data.shape
       color ||= [1.0, 1.0, 1.0]
-      strides ||= [1, 1, 1]
-      strides = GRCommons::GRCommonUtils.checked_int(strides)
+      strides = GRCommons::GRCommonUtils.checked_int(strides) if strides
       super(nx, ny, nz, data, isovalue, color, strides)
     end
 

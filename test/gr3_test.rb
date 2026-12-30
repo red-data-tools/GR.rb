@@ -234,6 +234,18 @@ class GR3Test < Test::Unit::TestCase
     assert_nil GR3.isosurface(data, 0.25, [1, 0, 0], [4, 2, 1])
   end
 
+  def test_isosurface_defaults_to_contiguous_voxel_strides
+    data = Numo::SFloat[[[0, 0], [0, 0]], [[1, 1], [1, 1]]]
+    GR3.isosurface(data)
+    default_image = GR3.getimage(32, 32)
+
+    GR3.isosurface(data, 0.5, nil, [4, 2, 1])
+    explicit_image = GR3.getimage(32, 32)
+
+    assert(explicit_image.each_slice(4).any? { |_, _, _, alpha| alpha.positive? })
+    assert(default_image == explicit_image, 'Default and explicit contiguous strides should render the same image')
+  end
+
   def test_draw_molecule_with_default_and_explicit_attributes
     positions = [[-1, 0, 0], [1, 0, 1]]
     assert_nil GR3.drawmolecule(positions, nil, nil, nil, nil, nil, nil, true, 30, 45)
