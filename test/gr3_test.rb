@@ -141,6 +141,34 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_prefixed_nocopy_mesh_copies_ruby_buffers
+    mesh = GRCommons::Fiddley::MemoryPointer.new(:int)
+    native_nocopy = ->(*) { flunk 'The native no-copy function received a Ruby buffer' }
+    with_ffi_stub(:gr3_createmesh_nocopy, native_nocopy) do
+      assert_equal 0, GR3.gr3_createmesh_nocopy(mesh, 3, triangle_vertices, triangle_normals, triangle_colors)
+      GR3.deletemesh(mesh.read_int)
+      assert_raise(ArgumentError) do
+        GR3.gr3_createmesh_nocopy(mesh, 3, Fiddle::NULL, triangle_normals, triangle_colors)
+      end
+    end
+  end
+
+  def test_prefixed_nocopy_indexed_mesh_copies_ruby_buffers_and_packs_indices_as_integers
+    mesh = GRCommons::Fiddley::MemoryPointer.new(:int)
+    native_nocopy = ->(*) { flunk 'The native no-copy function received a Ruby buffer' }
+    create = ->(_mesh, _count, _vertices, _normals, _colors, _index_count, indices) do
+      assert_equal [0, 1, 2], indices.unpack('l*')
+      0
+    end
+    with_ffi_stub(:gr3_createindexedmesh_nocopy, native_nocopy) do
+      with_ffi_stub(:gr3_createindexedmesh, create) do
+        assert_equal 0, GR3.gr3_createindexedmesh_nocopy(
+          mesh, 3, triangle_vertices, triangle_normals, triangle_colors, 3, [0, 1, 2]
+        )
+      end
+    end
+  end
+
   def test_surface_mesh_lifecycle
     mesh = GR3.createsurfacemesh(2, 2, [0, 1], [0, 1], [0, 1, 1, 0])
     assert_kind_of Integer, mesh
@@ -267,7 +295,7 @@ class GR3Test < Test::Unit::TestCase
     singleton = GR3::FFI.singleton_class
     original = singleton.instance_method(name)
     singleton.remove_method(name)
-    singleton.define_method(name, replacement)
+    singleton.define_method(name) { |*args| replacement.call(*args) }
     yield
   ensure
     singleton.remove_method(name)

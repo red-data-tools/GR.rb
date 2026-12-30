@@ -228,6 +228,14 @@ module GR3
       end
     end
 
+    def gr3_createmesh_nocopy(mesh, n, vertices, normals, colors)
+      if ruby_mesh_buffers?(vertices, normals, colors)
+        return gr3_createmesh(mesh, n, vertices, normals, colors)
+      end
+
+      super
+    end
+
     # This function creates a int from vertex position, normal and color data.
     # Returns a mesh.
     #
@@ -259,6 +267,14 @@ module GR3
       inquiry_int do |mesh|
         super(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
       end
+    end
+
+    def gr3_createindexedmesh_nocopy(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
+      if ruby_mesh_buffers?(vertices, normals, colors, indices)
+        return gr3_createindexedmesh(mesh, num_vertices, vertices, normals, colors, num_indices, indices)
+      end
+
+      super
     end
 
     # This function creates an indexed mesh from vertex information (position,
