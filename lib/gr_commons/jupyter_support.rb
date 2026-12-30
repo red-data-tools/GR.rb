@@ -36,7 +36,7 @@ module GRCommons
       else
         require 'base64'
         mimespec = if type == 'mov'
-                     'movie/quicktime'
+                     'video/quicktime'
                    else
                      "video/#{type}"
                    end
@@ -44,7 +44,7 @@ module GRCommons
         if display
           IRuby.display(
             "<video autoplay controls><source type=\"#{mimespec}\" " \
-            "src=\"data:#{mimespec};base64,#{Base64.encode64(data)}\">" \
+            "src=\"data:#{mimespec};base64,#{Base64.strict_encode64(data)}\">" \
             '</video>',
             mime: 'text/html'
           )

@@ -79,13 +79,14 @@ class JupyterSupportTest < Test::Unit::TestCase
   end
 
   def test_video_formats
-    { 'webm' => 'video/webm', 'mov' => 'movie/quicktime' }.each do |type, mime|
-      with_output(type, type, "#{type}-data") do
+    { 'webm' => 'video/webm', 'mov' => 'video/quicktime' }.each do |type, mime|
+      data = "#{type}-data"
+      with_output(type, type, data) do
         assert_nil @host.show
         html, displayed_mime = IRuby.displays.last
         assert_equal 'text/html', displayed_mime
         assert_include html, "type=\"#{mime}\""
-        assert_include html, "data:#{mime};base64,"
+        assert_include html, "data:#{mime};base64,#{[data].pack('m0')}\""
       end
     end
   end
