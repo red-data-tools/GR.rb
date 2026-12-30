@@ -1905,6 +1905,7 @@ module GR
     # @param mat [Array, NArray] 2D transformation matrix
     #
     def setcoordxform(mat)
+      mat = mat.flatten if mat.is_a?(Array)
       raise ArgumentError, "mat must have 6 elements (got #{mat.size})" if mat.size != 6
 
       super(mat)

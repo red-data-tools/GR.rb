@@ -364,4 +364,11 @@ class GRTest < Test::Unit::TestCase
     error = assert_raise(ArgumentError) { GR.setcoordxform([1, 0, 0]) }
     assert_equal 'mat must have 6 elements (got 3)', error.message
   end
+
+  def test_coordinate_transform_accepts_ruby_and_numo_matrices
+    matrix = [[1, 0], [0, 1], [0, 0]]
+    assert_nil GR.setcoordxform(matrix)
+    assert_nil GR.setcoordxform(Numo::DFloat.cast(matrix))
+    assert_nil GR.setcoordxform(matrix.flatten)
+  end
 end
