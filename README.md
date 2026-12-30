@@ -5,21 +5,21 @@
 [![Docs Latest](https://img.shields.io/badge/docs-latest-blue.svg)](https://red-data-tools.github.io/GR.rb/)
 [![Lines of Code](https://img.shields.io/endpoint?url=https%3A%2F%2Ftokei.kojix2.net%2Fbadge%2Fgithub%2Fred-data-tools%2FGR.rb%2Flines)](https://tokei.kojix2.net/github/red-data-tools/GR.rb)
 
-[![rdatasets-1](https://i.imgur.com/XEQ6wKs.png)](examples/rdatasets.rb)
-[![stem](https://i.imgur.com/3w0Ejrm.png)](examples/fast_plots.rb)
-[![histogram](https://i.imgur.com/xUdoA2s.png)](examples/fast_plots.rb)
-[![barplot](https://i.imgur.com/52bOFKE.png)](examples/fast_plots.rb)
-[![scatter3](https://i.imgur.com/yTTVetQ.png)](examples/fast_plots.rb)
-[![volume](https://i.imgur.com/CuRN6oC.png)](examples/fast_plots.rb)
-[![griddata](https://i.imgur.com/58HdYDo.png)](examples/griddata.rb)
-[![2darray](https://i.imgur.com/aKR2FJG.png)](examples/2darray.rb)
-[![2dpolararray](https://i.imgur.com/cmSrxvS.png)](examples/2dpolararray.rb)
-[![hexbin](https://i.imgur.com/unWhQHr.png)](examples/hexbin.rb)
-[![rdatasets-2](https://i.imgur.com/ZPit2F5.png)](examples/rdatasets.rb)
-[![rdatasets-3](https://i.imgur.com/TbNoxwy.png)](examples/rdatasets.rb)
-[![surface](https://i.imgur.com/sWdaHme.png)](examples/kws2.rb)
-[![face](https://i.imgur.com/uLCKi2r.png)](examples/face.rb)
-[![shade](https://i.imgur.com/VJmS3EQ.png)](examples/shade_ex.rb)
+[![rdatasets-1](https://i.imgur.com/XEQ6wKs.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/rdatasets.rb)
+[![stem](https://i.imgur.com/3w0Ejrm.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/fast_plots.rb)
+[![histogram](https://i.imgur.com/xUdoA2s.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/fast_plots.rb)
+[![barplot](https://i.imgur.com/52bOFKE.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/fast_plots.rb)
+[![scatter3](https://i.imgur.com/yTTVetQ.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/fast_plots.rb)
+[![volume](https://i.imgur.com/CuRN6oC.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/fast_plots.rb)
+[![griddata](https://i.imgur.com/58HdYDo.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/griddata.rb)
+[![2darray](https://i.imgur.com/aKR2FJG.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/2darray.rb)
+[![2dpolararray](https://i.imgur.com/cmSrxvS.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/2dpolararray.rb)
+[![hexbin](https://i.imgur.com/unWhQHr.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/hexbin.rb)
+[![rdatasets-2](https://i.imgur.com/ZPit2F5.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/rdatasets.rb)
+[![rdatasets-3](https://i.imgur.com/TbNoxwy.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/rdatasets.rb)
+[![surface](https://i.imgur.com/sWdaHme.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/kws2.rb)
+[![face](https://i.imgur.com/uLCKi2r.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/face.rb)
+[![shade](https://i.imgur.com/VJmS3EQ.png)](https://github.com/red-data-tools/GR.rb/blob/main/examples/shade_ex.rb)
 
 :bar_chart: [GR framework](https://github.com/sciapp/gr) - powerful visualization library - for Ruby
 
@@ -39,12 +39,13 @@ For low-level access to the GR, GR3, and GRM native libraries, install the
 gem install ruby-gr
 ```
 
-GR, GR3, and GRM accept Ruby arrays without a Numo dependency. To pass Numo
-arrays, include either `numo-narray` or `numo-narray-alt` in your application
-and load it with `require 'numo/narray'`. Both gems expose the same namespace,
-so select one per application.
+Starting with `ruby-gr` 0.73.30.0, GR, GR3, and GRM accept Ruby arrays without
+installing Numo. To pass Numo arrays, install either `numo-narray` or
+`numo-narray-alt` and load it with `require 'numo/narray'`. Both gems expose
+the same namespace, so select one per application.
 
-[pkg-config](https://github.com/ruby-gnome/pkg-config) will detect the location of the shared library. Otherwise, you need to specify the environment variable.
+If [pkg-config](https://github.com/ruby-gnome/pkg-config) cannot find the GR
+shared libraries, set `GRDIR` to the root of your GR installation.
 
 ```sh
 export GRDIR="/your/path/to/gr"
@@ -52,7 +53,7 @@ export GRDIR="/your/path/to/gr"
 
 ## Quick Start
 
-:point_right: [Wiki -plotting functions](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions)
+:point_right: [Plotting examples on the wiki](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions)
 
 <p align="center">
   <img src="https://user-images.githubusercontent.com/5798442/69689128-74cb1480-110b-11ea-9097-29e878a19e8f.png">
@@ -71,7 +72,7 @@ GR.plot(x, y)
 GR.savefig("figure.png")
 ```
 
-GR.rb supports [Jupyter Notebook / Lab](../../wiki/Jupyter-Notebook).
+GR.rb supports [Jupyter Notebook and JupyterLab](https://github.com/red-data-tools/GR.rb/wiki/Jupyter-Notebook).
 
 ## API Overview
 
@@ -79,34 +80,34 @@ GR.rb supports [Jupyter Notebook / Lab](../../wiki/Jupyter-Notebook).
 
 ```ruby
 require 'gr/plot'
-GR.plot(x, y)
+GR.plot([0, 1, 2], [0, 1, 4])
 ```
 
 List of available functions.
 
-[`plot`](../../wiki/Plotting-functions#plot)
-[`step`](../../wiki/Plotting-functions#step)
-[`plot3`](../../wiki/Plotting-functions#plot3)
-[`polar`](../../wiki/Plotting-functions#polar)
-[`scatter`](../../wiki/Plotting-functions#scatter)
-[`scatter3`](../../wiki/Plotting-functions#scatter3)
-[`stem`](../../wiki/Plotting-functions#stem)
-[`barplot`](../../wiki/Plotting-functions#barplot)
-[`histogram`](../../wiki/Plotting-functions#histogram)
-[`polarhistogram`](../../wiki/Plotting-functions#polarhistogram)
-[`hexbin`](../../wiki/Plotting-functions#hexbin)
-[`contour`](../../wiki/Plotting-functions#contour)
-[`contourf`](../../wiki/Plotting-functions#contourf)
-[`tricont`](../../wiki/Plotting-functions#tricont)
-[`surface`](../../wiki/Plotting-functions#surface)
-[`trisurf`](../../wiki/Plotting-functions#trisurf)
-[`wireframe`](../../wiki/Plotting-functions#wireframe)
-[`volume`](../../wiki/Plotting-functions#volume)
-[`heatmap`](../../wiki/Plotting-functions#heatmap)
-[`polarheatmap`](../../wiki/Plotting-functions#polarheatmap)
-[`shade`](../../wiki/Plotting-functions#shade)
-[`imshow`](../../wiki/Plotting-functions#imshow)
-[`isosurface`](../../wiki/Plotting-functions#isosurface)
+[`plot`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#plot)
+[`step`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#step)
+[`plot3`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#plot3)
+[`polar`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#polar)
+[`scatter`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#scatter)
+[`scatter3`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#scatter3)
+[`stem`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#stem)
+[`barplot`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#barplot)
+[`histogram`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#histogram)
+[`polarhistogram`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#polarhistogram)
+[`hexbin`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#hexbin)
+[`contour`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#contour)
+[`contourf`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#contourf)
+[`tricont`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#tricont)
+[`surface`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#surface)
+[`trisurf`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#trisurf)
+[`wireframe`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#wireframe)
+[`volume`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#volume)
+[`heatmap`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#heatmap)
+[`polarheatmap`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#polarheatmap)
+[`shade`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#shade)
+[`imshow`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#imshow)
+[`isosurface`](https://github.com/red-data-tools/GR.rb/wiki/Plotting-functions#isosurface)
 
 See [GR.rb Wiki](https://github.com/red-data-tools/GR.rb/wiki) for details.
 Some GR module methods are overwritten. Code has been moved to [gr-plot](https://github.com/red-data-tools/gr-plot).
@@ -136,18 +137,36 @@ GR3.cameralookat(-3, 2, -2, 0, 0, 0, 0, 0, -1)
 
 ### Using GR.rb non-interactively
 
-Both APIs will by default start a Qt based window to show the result of the last call.
-This behavior is caused by GR itself as it will [implicitly generate output to a file or application](https://gr-framework.org/workstations.html#no-output).
-If you want to use GR.rb non-interactively, eg., as part of a static site build, you can do this by setting the environment variable `GKS_WSTYPE`to `100`.
+GR uses a [GKS workstation](https://gr-framework.org/workstations.html) to
+display plots. For scripts and CI, set `GKS_WSTYPE=100` before loading GR to
+suppress display output. You can still export explicitly with `GR.savefig`
+or `GR.beginprint`.
 
 ```sh
 export GKS_WSTYPE=100
 ```
 
+### Running the examples from source
+
+With GR installed and the GR.rb and gr-plot repositories checked out side
+by side, run this from the GR.rb directory.
+
+```sh
+bundle install
+GKS_WSTYPE=100 bundle exec ruby -Ilib -I../gr-plot/lib examples/getting_started.rb </dev/null
+```
+
+The starting example works with ordinary Ruby arrays. Other examples may
+require additional gems named in their `require` statements. See
+[save_figures.rb](https://github.com/red-data-tools/GR.rb/blob/main/examples/save_figures.rb)
+and [save_videos.rb](https://github.com/red-data-tools/GR.rb/blob/main/examples/save_videos.rb)
+for file output.
+
 ## Documentation
 
 - [GR.rb Wiki](https://github.com/red-data-tools/GR.rb/wiki)
-- [GR.rb API Documentation](https://red-data-tools.github.io/GR.rb/) - Yard documents.
+- [GR.rb API reference](https://red-data-tools.github.io/GR.rb/)
+- [gr-plot API reference](https://red-data-tools.github.io/gr-plot/GR.html)
 - [GR Framework](https://gr-framework.org/) - The official GR reference.
 
 ## GR Installation
