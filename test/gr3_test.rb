@@ -352,6 +352,25 @@ class GR3Test < Test::Unit::TestCase
     assert_nil GR3.isosurface(data, 0.25, [1, 0, 0], [4, 2, 1])
   end
 
+  def test_volume_requires_a_nonempty_three_dimensional_grid
+    volume = ->(*) { flunk 'The native volume renderer received an unsupported grid' }
+    with_ffi_stub(:gr_volume, volume) do
+      [[2, 2], [2, 2, 2, 2], [0, 2, 2]].each do |shape|
+        assert_raise(ArgumentError) { GR3.volume(Numo::SFloat.zeros(*shape), GR3::VOLUME_MIP) }
+      end
+    end
+
+    volume = lambda do |nx, ny, nz, values, algorithm, dmin, dmax|
+      assert_equal [1, 2, 3, GR3::VOLUME_MIP], [nx, ny, nz, algorithm]
+      assert_equal [0, 1, 2, 3, 4, 5], values.unpack('d*')
+      dmin.write_double(0)
+      dmax.write_double(5)
+    end
+    with_ffi_stub(:gr_volume, volume) do
+      assert_equal [0, 5], GR3.volume([[[0, 1, 2], [3, 4, 5]]], GR3::VOLUME_MIP)
+    end
+  end
+
   def test_isosurface_defaults_to_contiguous_voxel_strides
     data = Numo::SFloat[[[0, 0], [0, 0]], [[1, 1], [1, 1]]]
     GR3.isosurface(data)

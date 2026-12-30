@@ -896,10 +896,14 @@ module GR3
 
     def volume(data, algorithm)
       data = Numo::DFloat.cast(data) if data.is_a? Array
+      unless narray?(data) && data.ndim == 3 && data.size.positive?
+        raise ArgumentError, 'Expected a nonempty three-dimensional volume'
+      end
+
+      nx, ny, nz = data.shape
       inquiry %i[double double] do |dmin, dmax|
         dmin.write_double(-1)
         dmax.write_double(-1)
-        nx, ny, nz = data.shape
         super(nx, ny, nz, data, algorithm, dmin, dmax)
       end
     end
