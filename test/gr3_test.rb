@@ -304,12 +304,20 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [2.0, 4.0, 6.0], with_offset[7, 3]
   end
 
-  def test_slice_preprocessing_clamps_float_values
-    grid = Numo::DFloat[[[0, 0.5], [1, 2]], [[0, 0.5], [1, 2]]]
+  def test_slice_preprocessing_scales_float_values_without_mutating_the_grid
+    grid = Numo::DFloat[[[-0.5, 0.5], [1, 2]], [[0, 0.25], [0.75, 1]]]
+    original = grid.to_a
     converted = GR3.send(:_preprocess_createslicemesh, grid, nil, nil).first
 
-    assert_equal 1.0, grid.max
-    assert_equal Numo::UInt16::MAX, converted.max
+    assert_equal original, grid.to_a
+    assert_equal [[[0, 32_767], [65_535, 65_535]], [[0, 16_383], [49_151, 65_535]]], converted.to_a
+  end
+
+  def test_slice_preprocessing_clamps_negative_integer_values
+    grid = Numo::Int8[[[-128, -1], [0, 127]], [[-128, -1], [0, 127]]]
+    converted = GR3.send(:_preprocess_createslicemesh, grid, nil, nil).first
+
+    assert_equal [[[0, 0], [0, 65_535]], [[0, 0], [0, 65_535]]], converted.to_a
   end
 
   private

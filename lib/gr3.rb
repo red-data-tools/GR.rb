@@ -907,21 +907,7 @@ module GR3
     end
 
     def _preprocess_createslicemesh(grid, step, offset)
-      # TODO: raise error when grid is not narray
-      # grid
-      case grid.class::MAX
-      when Integer
-        input_max = grid.class::MAX
-      when Float
-        # floating point values are expected to be in range [0, 1]
-        # Complex narrays are not taken into account
-        input_max = 1
-        grid[grid > 1] = 1
-      else
-        raise ArgumentError, 'grid must be three dimensional array of Real numbers'
-      end
-      scaling_factor = Numo::UInt16::MAX / input_max.to_f
-      grid = (grid.cast_to(Numo::UInt64) * scaling_factor).cast_to(Numo::UInt16) # room for improvement
+      grid = voxel_grid_to_uint16(grid)
 
       # step & offset
       nx, ny, nz = grid.shape
@@ -947,6 +933,22 @@ module GR3
       stride_z = 1
 
       [grid, nx, ny, nz, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z]
+    end
+
+    def voxel_grid_to_uint16(grid)
+      return grid if grid.is_a?(Numo::UInt16)
+
+      if grid.is_a?(Numo::SFloat) || grid.is_a?(Numo::DFloat)
+        input_max = 1.0
+        values = grid.clip(0, 1).cast_to(Numo::DFloat)
+      elsif narray?(grid) && grid.class.const_defined?(:MAX) && grid.class::MAX.is_a?(Integer)
+        input_max = grid.class::MAX.to_f
+        values = grid.cast_to(Numo::DFloat).clip(0, nil)
+      else
+        raise ArgumentError, 'Expected a voxel grid containing real numbers'
+      end
+
+      (values * (Numo::UInt16::MAX / input_max)).cast_to(Numo::UInt16)
     end
   end
 
