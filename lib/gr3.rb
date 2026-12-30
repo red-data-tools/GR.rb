@@ -195,12 +195,15 @@ module GR3
     #
     # @!method setquality
 
-    # @return [Integer]
+    # @return [Array<Integer>] packed RGB or RGBA pixels
     def getimage(width, height, use_alpha = true)
-      bpp = use_alpha ? 4 : 3
-      inquiry(uint8: width * height * bpp) do |bitmap|
-        super(width, height, (use_alpha ? 1 : 0), bitmap)
+      # GR3's software renderer always writes four channels per pixel.
+      pixels = inquiry(uint8: width * height * 4) do |bitmap|
+        super(width, height, 1, bitmap)
       end
+      return pixels if use_alpha
+
+      pixels.each_slice(4).flat_map { |red, green, blue| [red, green, blue] }
     end
 
     # @return [Integer]

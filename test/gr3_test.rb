@@ -34,7 +34,7 @@ class GR3Test < Test::Unit::TestCase
   def test_getimage
     assert_equal [0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255, 0, 0, 0, 255],
                  GR3.getimage(2, 2, true)
-    assert_equal [0, 0, 0, 255, 0, 0], GR3.getimage(2, 1, false)
+    assert_equal [0, 0, 0, 0, 0, 0], GR3.getimage(2, 1, false)
   end
 
   def test_alphamode
