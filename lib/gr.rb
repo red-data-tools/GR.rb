@@ -2840,7 +2840,7 @@ module GR
   MODEL_RGB = 0
   MODEL_HSV = 1
 
-  COLORMAP_UNIFORM      =  0
+  COLORMAP_DEFAULT      =  0
   COLORMAP_TEMPERATURE  =  1
   COLORMAP_GRAYSCALE    =  2
   COLORMAP_GLOWING      =  3
@@ -2888,6 +2888,7 @@ module GR
   COLORMAP_INFERNO      = 45
   COLORMAP_PLASMA       = 46
   COLORMAP_MAGMA        = 47
+  COLORMAP_UNIFORM      = 48
 
   FONT_TIMES_ROMAN                 = 101
   FONT_TIMES_ITALIC                = 102

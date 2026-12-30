@@ -283,6 +283,8 @@ class GRTest < Test::Unit::TestCase
 
   def test_constant
     assert_equal 47, GR::COLORMAP_MAGMA
+    assert_equal 0, GR::COLORMAP_DEFAULT
+    assert_equal 48, GR::COLORMAP_UNIFORM
   end
 
   def test_to_rgb_color
