@@ -131,8 +131,7 @@ Extend |  | GRCommons module |  | Extend
 <code>------------------</code></p>
 <p>(You can edit the above AA diagram with <a href="http://asciiflow.com/">http://asciiflow.com/</a>)</p>
 <p>Fiddley is Ruby-FFI compatible API layer for Fiddle.</p>
-<p>The GR module works without Numo::NArray.
-GR3 and GR::Plot depends on numo-narray.</p>
+<p>GR accepts Ruby arrays and optionally accepts Numo::NArray inputs.</p>
 <p>This is a procedural interface to the GR plotting library,
 <a href="https://github.com/sciapp/gr">https://github.com/sciapp/gr</a></p>
 
@@ -6213,12 +6212,12 @@ GR3 and GR::Plot depends on numo-narray.</p>
       <pre class="lines">
 
 
+53
 54
-55
-56</pre>
+55</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 54</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 53</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ffi_lib'>ffi_lib</span>
   <span class='ivar'>@ffi_lib</span>
@@ -6280,7 +6279,7 @@ GR3 and GR::Plot depends on numo-narray.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 188</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 187</span>
 
 </pre>
     </td>
@@ -6325,16 +6324,16 @@ GR3 and GR::Plot depends on numo-narray.</p>
       <pre class="lines">
 
 
+1573
 1574
 1575
 1576
 1577
 1578
-1579
-1580</pre>
+1579</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1574</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1573</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_adjustlimits'>adjustlimits</span><span class='lparen'>(</span><span class='id identifier rubyid_amin'>amin</span><span class='comma'>,</span> <span class='id identifier rubyid_amax'>amax</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_pamin'>pamin</span><span class='comma'>,</span> <span class='id identifier rubyid_pamax'>pamax</span><span class='op'>|</span>
@@ -6363,16 +6362,16 @@ GR3 and GR::Plot depends on numo-narray.</p>
       <pre class="lines">
 
 
+1581
 1582
 1583
 1584
 1585
 1586
-1587
-1588</pre>
+1587</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1582</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1581</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_adjustrange'>adjustrange</span><span class='lparen'>(</span><span class='id identifier rubyid_amin'>amin</span><span class='comma'>,</span> <span class='id identifier rubyid_amax'>amax</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_pamin'>pamin</span><span class='comma'>,</span> <span class='id identifier rubyid_pamax'>pamax</span><span class='op'>|</span>
@@ -6405,10 +6404,10 @@ GR3 and GR::Plot depends on numo-narray.</p>
       <pre class="lines">
 
 
-1124</pre>
+1123</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1124</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1123</span>
 
 <span class='kw'>alias</span> <span class='id identifier rubyid_axes2d'>axes2d</span> <span class='id identifier rubyid_axes'>axes</span></pre>
     </td>
@@ -6604,7 +6603,7 @@ to outward facing (or vice versa).</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1317</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1316</span>
 
 </pre>
     </td>
@@ -6803,7 +6802,7 @@ the X axis. The callback function should have the following arguments.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1158</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1157</span>
 
 </pre>
     </td>
@@ -6848,6 +6847,7 @@ the X axis. The callback function should have the following arguments.</p></div>
       <pre class="lines">
 
 
+1125
 1126
 1127
 1128
@@ -6864,11 +6864,10 @@ the X axis. The callback function should have the following arguments.</p></div>
 1139
 1140
 1141
-1142
-1143</pre>
+1142</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1126</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1125</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_axis'>axis</span><span class='lparen'>(</span><span class='id identifier rubyid_spec'>spec</span><span class='comma'>,</span> <span class='op'>**</span><span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_spec'>spec</span> <span class='op'>=</span> <span class='id identifier rubyid_spec'>spec</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -6941,7 +6940,7 @@ later be imported with the <code>importgraphics</code> function.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1884</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1883</span>
 
 </pre>
     </td>
@@ -7013,6 +7012,7 @@ The following file types are supported:</p>
       <pre class="lines">
 
 
+1610
 1611
 1612
 1613
@@ -7022,11 +7022,10 @@ The following file types are supported:</p>
 1617
 1618
 1619
-1620
-1621</pre>
+1620</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1611</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1610</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_beginprint'>beginprint</span><span class='lparen'>(</span><span class='id identifier rubyid_file_path'>file_path</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_file_path'>file_path</span><span class='rparen'>)</span>
@@ -7164,7 +7163,7 @@ The available formats are:</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1623</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1622</span>
 
 </pre>
     </td>
@@ -7190,7 +7189,7 @@ The available formats are:</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1925</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1924</span>
 
 </pre>
     </td>
@@ -7287,7 +7286,7 @@ area) and 1 (right side or top of the drawing area).</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2366</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2365</span>
 
 </pre>
     </td>
@@ -7425,14 +7424,14 @@ of the given cell array.</p>
       <pre class="lines">
 
 
+327
 328
 329
 330
-331
-332</pre>
+331</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 328</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 327</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_cellarray'>cellarray</span><span class='lparen'>(</span><span class='id identifier rubyid_xmin'>xmin</span><span class='comma'>,</span> <span class='id identifier rubyid_xmax'>xmax</span><span class='comma'>,</span> <span class='id identifier rubyid_ymin'>ymin</span><span class='comma'>,</span> <span class='id identifier rubyid_ymax'>ymax</span><span class='comma'>,</span> <span class='id identifier rubyid_dimx'>dimx</span><span class='comma'>,</span> <span class='id identifier rubyid_dimy'>dimy</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_colors'>colors</span> <span class='op'>=</span> <span class='id identifier rubyid_int'>int</span><span class='lparen'>(</span><span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
@@ -7471,7 +7470,7 @@ of the given cell array.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 204</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 203</span>
 
 </pre>
     </td>
@@ -7497,7 +7496,7 @@ of the given cell array.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 136</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 135</span>
 
 </pre>
     </td>
@@ -7520,14 +7519,14 @@ of the given cell array.</p>
       <pre class="lines">
 
 
+959
 960
 961
 962
-963
-964</pre>
+963</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 960</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 959</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_samplelocator'>samplelocator</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -7584,7 +7583,7 @@ of the given cell array.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 182</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 181</span>
 
 </pre>
     </td>
@@ -7607,14 +7606,14 @@ of the given cell array.</p>
       <pre class="lines">
 
 
+1536
 1537
 1538
 1539
-1540
-1541</pre>
+1540</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1537</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1536</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcolor'>inqcolor</span><span class='lparen'>(</span><span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_rgb'>rgb</span><span class='op'>|</span>
@@ -7653,7 +7652,7 @@ of the given cell array.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 200</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 199</span>
 
 </pre>
     </td>
@@ -7786,17 +7785,17 @@ of 1000 to <code>major_h</code>.</p></div>
       <pre class="lines">
 
 
+1417
 1418
 1419
 1420
 1421
 1422
 1423
-1424
-1425</pre>
+1424</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1418</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1417</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_contour'>contour</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_major_h'>major_h</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -7920,17 +7919,17 @@ array containing the Z coordinates</p></div>
       <pre class="lines">
 
 
+1443
 1444
 1445
 1446
 1447
 1448
 1449
-1450
-1451</pre>
+1450</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1444</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1443</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_contourf'>contourf</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_major_h'>major_h</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -7963,7 +7962,7 @@ array containing the Z coordinates</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 952</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 951</span>
 
 </pre>
     </td>
@@ -7986,14 +7985,14 @@ array containing the Z coordinates</p></div>
       <pre class="lines">
 
 
+2524
 2525
 2526
 2527
-2528
-2529</pre>
+2528</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2525</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2524</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqvpsize'>inqvpsize</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -8023,7 +8022,7 @@ array containing the Z coordinates</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 950</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 949</span>
 
 </pre>
     </td>
@@ -8076,7 +8075,7 @@ array containing the Z coordinates</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 194</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 193</span>
 
 </pre>
     </td>
@@ -8121,6 +8120,7 @@ array containing the Z coordinates</p></div>
       <pre class="lines">
 
 
+1959
 1960
 1961
 1962
@@ -8133,11 +8133,10 @@ array containing the Z coordinates</p></div>
 1969
 1970
 1971
-1972
-1973</pre>
+1972</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1960</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1959</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delaunay'>delaunay</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_npoints'>npoints</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -8176,7 +8175,7 @@ array containing the Z coordinates</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1955</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1954</span>
 
 </pre>
     </td>
@@ -8302,7 +8301,7 @@ of the arc is the center of the given rectangle.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1708</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1707</span>
 
 </pre>
     </td>
@@ -8400,7 +8399,7 @@ filled heads, double headed arrows) are available and can be set with the
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1795</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1794</span>
 
 </pre>
     </td>
@@ -8423,14 +8422,14 @@ filled heads, double headed arrows) are available and can be set with the
       <pre class="lines">
 
 
+1151
 1152
 1153
 1154
-1155
-1156</pre>
+1155</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1152</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1151</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawaxes'>drawaxes</span><span class='lparen'>(</span><span class='id identifier rubyid_x_axis'>x_axis</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_y_axis'>y_axis</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_option'>option</span> <span class='op'>=</span> <span class='int'>1</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_c_x'>c_x</span> <span class='op'>=</span> <span class='id identifier rubyid_x_axis'>x_axis</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid___axis_to_c_axis'>__axis_to_c_axis</span><span class='lparen'>(</span><span class='id identifier rubyid_x_axis'>x_axis</span><span class='comma'>,</span> <span class='label'>default_spec:</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>X</span><span class='tstring_end'>&#39;</span></span><span class='rparen'>)</span>
@@ -8479,15 +8478,15 @@ filled heads, double headed arrows) are available and can be set with the
       <pre class="lines">
 
 
+1144
 1145
 1146
 1147
 1148
-1149
-1150</pre>
+1149</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1145</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1144</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawaxis'>drawaxis</span><span class='lparen'>(</span><span class='id identifier rubyid_axis'>axis</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span><span class='comma'>,</span> <span class='tstring'><span class='tstring_beg'>&#39;</span><span class='tstring_content'>axis spec must not be empty</span><span class='tstring_end'>&#39;</span></span> <span class='kw'>if</span> <span class='id identifier rubyid_axis'>axis</span><span class='period'>.</span><span class='id identifier rubyid_spec'>spec</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span><span class='period'>.</span><span class='id identifier rubyid_empty?'>empty?</span>
@@ -8540,7 +8539,7 @@ filled heads, double headed arrows) are available and can be set with the
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1900</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1899</span>
 
 </pre>
     </td>
@@ -8699,14 +8698,14 @@ The available color models are:</p>
       <pre class="lines">
 
 
+1838
 1839
 1840
 1841
-1842
-1843</pre>
+1842</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1839</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1838</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawimage'>drawimage</span><span class='lparen'>(</span><span class='id identifier rubyid_xmin'>xmin</span><span class='comma'>,</span> <span class='id identifier rubyid_xmax'>xmax</span><span class='comma'>,</span> <span class='id identifier rubyid_ymin'>ymin</span><span class='comma'>,</span> <span class='id identifier rubyid_ymax'>ymax</span><span class='comma'>,</span> <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='comma'>,</span> <span class='id identifier rubyid_model'>model</span> <span class='op'>=</span> <span class='int'>0</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_pixels'>pixels</span> <span class='op'>=</span> <span class='id identifier rubyid_uint'>uint</span><span class='lparen'>(</span><span class='id identifier rubyid_data'>data</span><span class='rparen'>)</span>
@@ -8797,16 +8796,16 @@ curves.</p>
       <pre class="lines">
 
 
+1751
 1752
 1753
 1754
 1755
 1756
-1757
-1758</pre>
+1757</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1752</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1751</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_drawpath'>drawpath</span><span class='lparen'>(</span><span class='id identifier rubyid_points'>points</span><span class='comma'>,</span> <span class='id identifier rubyid_codes'>codes</span><span class='comma'>,</span> <span class='id identifier rubyid_fill'>fill</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_codes'>codes</span> <span class='op'>=</span> <span class='id identifier rubyid_uint8'>uint8</span><span class='lparen'>(</span><span class='id identifier rubyid_codes'>codes</span><span class='rparen'>)</span>
@@ -8907,7 +8906,7 @@ curves.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1690</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1689</span>
 
 </pre>
     </td>
@@ -8933,7 +8932,7 @@ curves.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 966</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 965</span>
 
 </pre>
     </td>
@@ -8959,7 +8958,7 @@ curves.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1893</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1892</span>
 
 </pre>
     </td>
@@ -8982,16 +8981,16 @@ curves.</p>
       <pre class="lines">
 
 
+1664
 1665
 1666
 1667
 1668
 1669
-1670
-1671</pre>
+1670</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1665</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1664</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ndctowc'>ndctowc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='op'>|</span>
@@ -9023,7 +9022,7 @@ curves.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1927</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1926</span>
 
 </pre>
     </td>
@@ -9149,7 +9148,7 @@ of the arc is the center of the given rectangle.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1723</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1722</span>
 
 </pre>
     </td>
@@ -9215,13 +9214,13 @@ interior style, fill area style index and fill area color index.</p>
       <pre class="lines">
 
 
+307
 308
 309
-310
-311</pre>
+310</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 308</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 307</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_fillarea'>fillarea</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -9319,7 +9318,7 @@ interior style, fill area style index and fill area color index.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1699</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1698</span>
 
 </pre>
     </td>
@@ -9362,7 +9361,7 @@ This method is not sure if it works properly.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2137</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2136</span>
 
 </pre>
     </td>
@@ -9385,15 +9384,15 @@ This method is not sure if it works properly.</p></div>
       <pre class="lines">
 
 
+2576
 2577
 2578
 2579
 2580
-2581
-2582</pre>
+2581</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2577</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2576</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ftoa'>ftoa</span><span class='lparen'>(</span><span class='id identifier rubyid_value'>value</span><span class='comma'>,</span> <span class='id identifier rubyid_format_ref'>format_ref</span><span class='rparen'>)</span>
   <span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>Pointer</span><span class='period'>.</span><span class='id identifier rubyid_malloc'>malloc</span><span class='lparen'>(</span><span class='int'>256</span><span class='comma'>,</span> <span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>RUBY_FREE</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_string'>string</span><span class='op'>|</span>
@@ -9492,14 +9491,14 @@ record.</p>
       <pre class="lines">
 
 
+433
 434
 435
 436
-437
-438</pre>
+437</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 434</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 433</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gdp'>gdp</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_primid'>primid</span><span class='comma'>,</span> <span class='id identifier rubyid_datrec'>datrec</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -9526,14 +9525,14 @@ record.</p>
       <pre class="lines">
 
 
+2570
 2571
 2572
 2573
-2574
-2575</pre>
+2574</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2571</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2570</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getformat'>getformat</span><span class='lparen'>(</span><span class='id identifier rubyid_origin'>origin</span><span class='comma'>,</span> <span class='id identifier rubyid_min'>min</span><span class='comma'>,</span> <span class='id identifier rubyid_max'>max</span><span class='comma'>,</span> <span class='id identifier rubyid_tick_width'>tick_width</span><span class='comma'>,</span> <span class='id identifier rubyid_major'>major</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_ref'>ref</span> <span class='op'>=</span> <span class='const'><span class='object_link'><a href="GR/FFI.html" title="GR::FFI (module)">FFI</a></span></span><span class='op'>::</span><span class='const'><span class='object_link'><a href="GR/FFI.html#FormatReference-constant" title="GR::FFI::FormatReference (constant)">FormatReference</a></span></span><span class='period'>.</span><span class='id identifier rubyid_malloc'>malloc</span><span class='lparen'>(</span><span class='const'>Fiddle</span><span class='op'>::</span><span class='const'>RUBY_FREE</span><span class='rparen'>)</span>
@@ -9582,12 +9581,12 @@ record.</p>
       <pre class="lines">
 
 
+1895
 1896
-1897
-1898</pre>
+1897</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1896</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1895</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getgraphics'>getgraphics</span><span class='lparen'>(</span><span class='op'>*</span><span class='rparen'>)</span>
   <span class='kw'>super</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -9612,13 +9611,13 @@ record.</p>
       <pre class="lines">
 
 
+2565
 2566
 2567
-2568
-2569</pre>
+2568</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2566</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2565</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_getmetadata'>getmetadata</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_metadata'>metadata</span> <span class='op'>=</span> <span class='kw'>super</span>
@@ -9667,6 +9666,7 @@ record.</p>
       <pre class="lines">
 
 
+2013
 2014
 2015
 2016
@@ -9674,11 +9674,10 @@ record.</p>
 2018
 2019
 2020
-2021
-2022</pre>
+2021</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2014</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2013</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gradient'>gradient</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -9821,7 +9820,7 @@ Values of 0 or 1 imply no grid lines.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1207</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1206</span>
 
 </pre>
     </td>
@@ -10002,7 +10001,7 @@ Values of 0 or 1 imply no grid lines.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1231</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1230</span>
 
 </pre>
     </td>
@@ -10110,15 +10109,15 @@ output grid</p></div>
       <pre class="lines">
 
 
+470
 471
 472
 473
 474
-475
-476</pre>
+475</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 471</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 470</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_gridit'>gridit</span><span class='lparen'>(</span><span class='id identifier rubyid_xd'>xd</span><span class='comma'>,</span> <span class='id identifier rubyid_yd'>yd</span><span class='comma'>,</span> <span class='id identifier rubyid_zd'>zd</span><span class='comma'>,</span> <span class='id identifier rubyid_nx'>nx</span><span class='comma'>,</span> <span class='id identifier rubyid_ny'>ny</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nd'>nd</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_xd'>xd</span><span class='comma'>,</span> <span class='id identifier rubyid_yd'>yd</span><span class='comma'>,</span> <span class='id identifier rubyid_zd'>zd</span><span class='rparen'>)</span>
@@ -10215,13 +10214,13 @@ output grid</p></div>
       <pre class="lines">
 
 
+1280
 1281
 1282
-1283
-1284</pre>
+1283</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1281</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1280</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_herrorbars'>herrorbars</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_e1'>e1</span><span class='comma'>,</span> <span class='id identifier rubyid_e2'>e2</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_e1'>e1</span><span class='comma'>,</span> <span class='id identifier rubyid_e2'>e2</span><span class='rparen'>)</span>
@@ -10277,13 +10276,13 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+1470
 1471
 1472
-1473
-1474</pre>
+1473</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1471</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1470</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hexbin'>hexbin</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_nbins'>nbins</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -10309,16 +10308,16 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+1475
 1476
 1477
 1478
 1479
 1480
-1481
-1482</pre>
+1481</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1476</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1475</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hexbin_2pass'>hexbin_2pass</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_nbins'>nbins</span><span class='comma'>,</span> <span class='id identifier rubyid_context'>context</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -10347,14 +10346,14 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+1561
 1562
 1563
 1564
-1565
-1566</pre>
+1565</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1562</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1561</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_hsvtorgb'>hsvtorgb</span><span class='lparen'>(</span><span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_s'>s</span><span class='comma'>,</span> <span class='id identifier rubyid_v'>v</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='op'>|</span>
@@ -10406,7 +10405,7 @@ The yard document will show the method name after evacuation.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1845</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1844</span>
 
 </pre>
     </td>
@@ -10432,7 +10431,7 @@ The yard document will show the method name after evacuation.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 132</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 131</span>
 
 </pre>
     </td>
@@ -10455,14 +10454,14 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+1932
 1933
 1934
 1935
-1936
-1937</pre>
+1936</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1933</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1932</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqbbox'>inqbbox</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -10516,12 +10515,12 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+2273
 2274
-2275
-2276</pre>
+2275</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2274</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2273</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqbordercolorind'>inqbordercolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10573,12 +10572,12 @@ The yard document will show the method name after evacuation.</p></div>
       <pre class="lines">
 
 
+2263
 2264
-2265
-2266</pre>
+2265</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2264</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2263</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqborderwidth'>inqborderwidth</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10631,12 +10630,12 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+702
 703
-704
-705</pre>
+704</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 703</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 702</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcharheight'>inqcharheight</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10661,14 +10660,14 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+2283
 2284
 2285
 2286
-2287
-2288</pre>
+2287</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2284</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2283</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclip'>inqclip</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='symbol'>:int</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_region'>region</span><span class='comma'>,</span> <span class='id identifier rubyid_points'>points</span><span class='op'>|</span>
@@ -10695,12 +10694,12 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+2547
 2548
-2549
-2550</pre>
+2549</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2548</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2547</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipregion'>inqclipregion</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10725,14 +10724,14 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+2553
 2554
 2555
 2556
-2557
-2558</pre>
+2557</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2554</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2553</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipsector'>inqclipsector</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -10759,12 +10758,12 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+2279
 2280
-2281
-2282</pre>
+2281</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2280</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipxform'>inqclipxform</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10789,14 +10788,14 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+1536
 1537
 1538
 1539
-1540
-1541</pre>
+1540</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1537</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1536</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcolor'>inqcolor</span><span class='lparen'>(</span><span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_rgb'>rgb</span><span class='op'>|</span>
@@ -10848,7 +10847,7 @@ height of 0.027 (2.7% of the height of the default window).</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1543</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1542</span>
 
 </pre>
     </td>
@@ -10871,14 +10870,14 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+2559
 2560
 2561
 2562
-2563
-2564</pre>
+2563</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2560</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2559</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcolorlimits'>inqcolorlimits</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -10914,12 +10913,12 @@ height of 0.027 (2.7% of the height of the default window).</p>
       <pre class="lines">
 
 
+1493
 1494
-1495
-1496</pre>
+1495</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1494</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1493</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcolormap'>inqcolormap</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -10970,14 +10969,14 @@ last_color_ind The color index of the last color</p></div>
       <pre class="lines">
 
 
+1528
 1529
 1530
 1531
-1532
-1533</pre>
+1532</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1529</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1528</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqcolormapinds'>inqcolormapinds</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_first_color_ind'>first_color_ind</span><span class='comma'>,</span> <span class='id identifier rubyid_last_color_ind'>last_color_ind</span><span class='op'>|</span>
@@ -11033,14 +11032,14 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+145
 146
 147
 148
-149
-150</pre>
+149</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 146</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 145</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqdspsize'>inqdspsize</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -11093,12 +11092,12 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+810
 811
-812
-813</pre>
+812</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 811</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 810</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqfillcolorind'>inqfillcolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11149,12 +11148,12 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+769
 770
-771
-772</pre>
+771</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 770</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 769</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqfillintstyle'>inqfillintstyle</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11205,12 +11204,12 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+791
 792
-793
-794</pre>
+793</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 792</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 791</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqfillstyle'>inqfillstyle</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11262,12 +11261,12 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+520
 521
-522
-523</pre>
+522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 521</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 520</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinecolorind'>inqlinecolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11333,12 +11332,12 @@ current display, width and height will be in logical pixels.</p>
       <pre class="lines">
 
 
+495
 496
-497
-498</pre>
+497</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 496</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 495</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinetype'>inqlinetype</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11394,12 +11393,12 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+510
 511
-512
-513</pre>
+512</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 511</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 510</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinewidth'>inqlinewidth</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11451,12 +11450,12 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+596
 597
-598
-599</pre>
+598</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 597</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 596</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmarkercolorind'>inqmarkercolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11506,12 +11505,12 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+586
 587
-588
-589</pre>
+588</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 587</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 586</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmarkersize'>inqmarkersize</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11603,12 +11602,12 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+569
 570
-571
-572</pre>
+571</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 570</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 569</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmarkertype'>inqmarkertype</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11633,12 +11632,12 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+2541
 2542
-2543
-2544</pre>
+2543</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2542</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2541</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmathfont'>inqmathfont</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11672,14 +11671,14 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+1912
 1913
 1914
 1915
-1916
-1917</pre>
+1916</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1913</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1912</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmathtex'>inqmathtex</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -11706,14 +11705,14 @@ width is 1.0, or 1 times the line width generated on the graphics device.</p>
       <pre class="lines">
 
 
+1918
 1919
 1920
 1921
-1922
-1923</pre>
+1922</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1919</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1918</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmathtex3d'>inqmathtex3d</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='comma'>,</span> <span class='id identifier rubyid_axis'>axis</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>3</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='comma'>,</span> <span class='id identifier rubyid_tbz'>tbz</span><span class='comma'>,</span> <span class='id identifier rubyid_baseline'>baseline</span><span class='op'>|</span>
@@ -11860,14 +11859,14 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+1555
 1556
 1557
 1558
-1559
-1560</pre>
+1559</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1556</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1555</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqnearestcolorfromrgb'>inqnearestcolorfromrgb</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='label'>excluded_range_min:</span> <span class='op'>-</span><span class='int'>1</span><span class='comma'>,</span> <span class='label'>excluded_range_max:</span> <span class='op'>-</span><span class='int'>1</span><span class='comma'>,</span> <span class='label'>distance_max:</span> <span class='const'>Float</span><span class='op'>::</span><span class='const'>NAN</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_distance'>distance</span> <span class='op'>=</span> <span class='id identifier rubyid_create_ffi_pointer'>create_ffi_pointer</span><span class='lparen'>(</span><span class='symbol'>:double</span><span class='rparen'>)</span>
@@ -11894,12 +11893,12 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+814
 815
-816
-817</pre>
+816</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 815</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 814</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqnominalsize'>inqnominalsize</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -11933,14 +11932,14 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+2359
 2360
 2361
 2362
-2363
-2364</pre>
+2363</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2360</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2359</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqorthographicprojection'>inqorthographicprojection</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='lbracket'>[</span><span class='symbol'>:double</span><span class='rbracket'>]</span> <span class='op'>*</span> <span class='int'>6</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -11976,14 +11975,14 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+2316
 2317
 2318
 2319
-2320
-2321</pre>
+2320</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2317</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2316</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqperspectiveprojection'>inqperspectiveprojection</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -12019,12 +12018,12 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+2300
 2301
-2302
-2303</pre>
+2302</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2301</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2300</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqprojectiontype'>inqprojectiontype</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -12074,7 +12073,7 @@ A negative bound disables the exclusion.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1946</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1945</span>
 
 </pre>
     </td>
@@ -12122,14 +12121,14 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+2201
 2202
 2203
 2204
-2205
-2206</pre>
+2205</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2202</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2201</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqresamplemethod'>inqresamplemethod</span>
   <span class='id identifier rubyid_inquiry_uint'>inquiry_uint</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_resample_method'>resample_method</span><span class='op'>|</span>
@@ -12165,12 +12164,12 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+1020
 1021
-1022
-1023</pre>
+1022</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1021</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1020</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqscale'>inqscale</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -12204,14 +12203,14 @@ A negative bound disables the exclusion.</p></div>
       <pre class="lines">
 
 
+2407
 2408
 2409
 2410
-2411
-2412</pre>
+2411</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2408</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2407</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqscalefactors3d'>inqscalefactors3d</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_opts'>opts</span><span class='op'>|</span>
@@ -12327,14 +12326,14 @@ Angles of rotation and viewing angle must be specified between 0° and 90°.</p>
       <pre class="lines">
 
 
+988
 989
 990
 991
-992
-993</pre>
+992</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 989</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 988</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqspace'>inqspace</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -12437,14 +12436,14 @@ GR.setperspectiveprojection and GR.setorthographicprojection.</p>
       <pre class="lines">
 
 
+2430
 2431
 2432
 2433
-2434
-2435</pre>
+2434</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2431</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2430</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqspace3d'>inqspace3d</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -12550,14 +12549,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+287
 288
 289
 290
-291
-292</pre>
+291</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 288</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 287</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtext'>inqtext</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -12584,14 +12583,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+2438
 2439
 2440
 2441
-2442
-2443</pre>
+2442</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2439</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2438</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtext3d'>inqtext3d</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='comma'>,</span> <span class='id identifier rubyid_axis'>axis</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>16</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>16</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -12644,12 +12643,12 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+681
 682
-683
-684</pre>
+683</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 682</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 681</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtextcolorind'>inqtextcolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -12674,14 +12673,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+2446
 2447
 2448
 2449
-2450
-2451</pre>
+2450</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2447</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2446</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtextencoding'>inqtextencoding</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_encoding'>encoding</span><span class='op'>|</span>
@@ -12717,14 +12716,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+1082
 1083
 1084
 1085
-1086
-1087</pre>
+1086</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1083</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1082</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtextext'>inqtextext</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -12751,14 +12750,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+293
 294
 295
 296
-297
-298</pre>
+297</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 294</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 293</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtextx'>inqtextx</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='comma'>,</span> <span class='id identifier rubyid_opts'>opts</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -12794,14 +12793,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+2339
 2340
 2341
 2342
-2343
-2344</pre>
+2343</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2340</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2339</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtransformationparameters'>inqtransformationparameters</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='lbracket'>[</span><span class='symbol'>:double</span><span class='rbracket'>]</span> <span class='op'>*</span> <span class='int'>9</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -12855,12 +12854,12 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+1868
 1869
-1870
-1871</pre>
+1870</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1869</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1868</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtransparency'>inqtransparency</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -12894,14 +12893,14 @@ character height, character up vector, text path and text alignment.</p>
       <pre class="lines">
 
 
+878
 879
 880
 881
-882
-883</pre>
+882</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 879</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 878</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqviewport'>inqviewport</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -12961,14 +12960,14 @@ the amount of threads which are used.</p>
       <pre class="lines">
 
 
+2515
 2516
 2517
 2518
-2519
-2520</pre>
+2519</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2516</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2515</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqvolumeflags'>inqvolumeflags</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='lbracket'>[</span><span class='symbol'>:int</span><span class='rbracket'>]</span> <span class='op'>*</span> <span class='int'>5</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -13004,14 +13003,14 @@ the amount of threads which are used.</p>
       <pre class="lines">
 
 
+2524
 2525
 2526
 2527
-2528
-2529</pre>
+2528</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2525</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2524</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqvpsize'>inqvpsize</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -13047,14 +13046,14 @@ the amount of threads which are used.</p>
       <pre class="lines">
 
 
+851
 852
 853
 854
-855
-856</pre>
+855</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 852</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 851</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqwindow'>inqwindow</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -13090,14 +13089,14 @@ the amount of threads which are used.</p>
       <pre class="lines">
 
 
+2390
 2391
 2392
 2393
-2394
-2395</pre>
+2394</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2391</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2390</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqwindow3d'>inqwindow3d</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span><span class='lparen'>(</span><span class='lbracket'>[</span><span class='symbol'>:double</span><span class='rbracket'>]</span> <span class='op'>*</span> <span class='int'>6</span><span class='rparen'>)</span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -13246,6 +13245,7 @@ The available methods for interpolation are the following:</p>
       <pre class="lines">
 
 
+2066
 2067
 2068
 2069
@@ -13255,11 +13255,10 @@ The available methods for interpolation are the following:</p>
 2073
 2074
 2075
-2076
-2077</pre>
+2076</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2067</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2066</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_interp2'>interp2</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_xq'>xq</span><span class='comma'>,</span> <span class='id identifier rubyid_yq'>yq</span><span class='comma'>,</span> <span class='id identifier rubyid_method'>method</span><span class='comma'>,</span> <span class='id identifier rubyid_extrapval'>extrapval</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -13322,14 +13321,14 @@ the resulting font index and precision 3.</p>
       <pre class="lines">
 
 
+2460
 2461
 2462
 2463
-2464
-2465</pre>
+2464</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2461</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2460</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_loadfont'>loadfont</span><span class='lparen'>(</span><span class='id identifier rubyid_str'>str</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_font'>font</span><span class='op'>|</span>
@@ -13415,7 +13414,7 @@ defined to create mathematical symbols and Greek letters using LaTeX syntax.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1903</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1902</span>
 
 </pre>
     </td>
@@ -13441,7 +13440,7 @@ defined to create mathematical symbols and Greek letters using LaTeX syntax.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1929</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1928</span>
 
 </pre>
     </td>
@@ -13464,16 +13463,16 @@ defined to create mathematical symbols and Greek letters using LaTeX syntax.</p>
       <pre class="lines">
 
 
+1664
 1665
 1666
 1667
 1668
 1669
-1670
-1671</pre>
+1670</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1665</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1664</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_ndctowc'>ndctowc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='op'>|</span>
@@ -13601,16 +13600,16 @@ i and i+1 are respectively the edges of the i-th cell in X and Y direction.</p>
       <pre class="lines">
 
 
+345
 346
 347
 348
 349
 350
-351
-352</pre>
+351</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 346</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 345</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_nonuniformcellarray'>nonuniformcellarray</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_dimx'>dimx</span><span class='comma'>,</span> <span class='id identifier rubyid_dimy'>dimy</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span> <span class='kw'>unless</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span> <span class='op'>==</span> <span class='id identifier rubyid_dimx'>dimx</span> <span class='op'>+</span> <span class='int'>1</span> <span class='op'>&amp;&amp;</span> <span class='id identifier rubyid_y'>y</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span> <span class='op'>==</span> <span class='id identifier rubyid_dimy'>dimy</span> <span class='op'>+</span> <span class='int'>1</span>
@@ -13739,6 +13738,7 @@ are specified allowing nonuniform sized cells.</p>
       <pre class="lines">
 
 
+414
 415
 416
 417
@@ -13746,11 +13746,10 @@ are specified allowing nonuniform sized cells.</p>
 419
 420
 421
-422
-423</pre>
+422</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 415</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 414</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_nonuniformpolarcellarray'>nonuniformpolarcellarray</span><span class='lparen'>(</span><span class='id identifier rubyid_phi'>phi</span><span class='comma'>,</span> <span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_ncol'>ncol</span><span class='comma'>,</span> <span class='id identifier rubyid_nrow'>nrow</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_raise'>raise</span> <span class='const'>ArgumentError</span> <span class='kw'>unless</span> <span class='lparen'>(</span><span class='id identifier rubyid_ncol'>ncol</span><span class='op'>..</span><span class='lparen'>(</span><span class='id identifier rubyid_ncol'>ncol</span> <span class='op'>+</span> <span class='int'>1</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_phi'>phi</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span><span class='rparen'>)</span> <span class='op'>&amp;&amp;</span> <span class='lparen'>(</span><span class='id identifier rubyid_nrow'>nrow</span><span class='op'>..</span><span class='lparen'>(</span><span class='id identifier rubyid_nrow'>nrow</span> <span class='op'>+</span> <span class='int'>1</span><span class='rparen'>)</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_include?'>include?</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span><span class='rparen'>)</span>
@@ -13784,7 +13783,7 @@ are specified allowing nonuniform sized cells.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 134</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 133</span>
 
 </pre>
     </td>
@@ -13889,7 +13888,7 @@ are specified allowing nonuniform sized cells.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 152</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 151</span>
 
 </pre>
     </td>
@@ -13921,14 +13920,14 @@ are specified allowing nonuniform sized cells.</p>
       <pre class="lines">
 
 
+2143
 2144
 2145
 2146
-2147
-2148</pre>
+2147</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2144</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2143</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_panzoom'>panzoom</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_zoom'>zoom</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_xmin'>xmin</span><span class='comma'>,</span> <span class='id identifier rubyid_xmax'>xmax</span><span class='comma'>,</span> <span class='id identifier rubyid_ymin'>ymin</span><span class='comma'>,</span> <span class='id identifier rubyid_ymax'>ymax</span><span class='op'>|</span>
@@ -14064,13 +14063,13 @@ The following path codes are recognized:</p>
       <pre class="lines">
 
 
+2236
 2237
 2238
-2239
-2240</pre>
+2239</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2237</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2236</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_path'>path</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_codes'>codes</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -14262,14 +14261,14 @@ coordinates</p></div>
       <pre class="lines">
 
 
+395
 396
 397
 398
-399
-400</pre>
+399</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 396</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 395</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polarcellarray'>polarcellarray</span><span class='lparen'>(</span><span class='id identifier rubyid_x_org'>x_org</span><span class='comma'>,</span> <span class='id identifier rubyid_y_org'>y_org</span><span class='comma'>,</span> <span class='id identifier rubyid_phimin'>phimin</span><span class='comma'>,</span> <span class='id identifier rubyid_phimax'>phimax</span><span class='comma'>,</span> <span class='id identifier rubyid_rmin'>rmin</span><span class='comma'>,</span> <span class='id identifier rubyid_rmax'>rmax</span><span class='comma'>,</span> <span class='id identifier rubyid_dimphi'>dimphi</span><span class='comma'>,</span> <span class='id identifier rubyid_dimr'>dimr</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_colors'>colors</span> <span class='op'>=</span> <span class='id identifier rubyid_int'>int</span><span class='lparen'>(</span><span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
@@ -14296,14 +14295,14 @@ coordinates</p></div>
       <pre class="lines">
 
 
+2530
 2531
 2532
 2533
-2534
-2535</pre>
+2534</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2531</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2530</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polygonmesh3d'>polygonmesh3d</span><span class='lparen'>(</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='comma'>,</span> <span class='id identifier rubyid_pz'>pz</span><span class='comma'>,</span> <span class='id identifier rubyid_connections'>connections</span><span class='comma'>,</span> <span class='id identifier rubyid_colors'>colors</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n_points'>n_points</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='comma'>,</span> <span class='id identifier rubyid_pz'>pz</span><span class='rparen'>)</span>
@@ -14407,17 +14406,17 @@ linewidth and color index.</p>
       <pre class="lines">
 
 
+223
 224
 225
 226
 227
 228
 229
-230
-231</pre>
+230</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 224</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 223</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polyline'>polyline</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_linewidth'>linewidth</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_line_z'>line_z</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -14506,13 +14505,13 @@ index.</p>
       <pre class="lines">
 
 
+1296
 1297
 1298
-1299
-1300</pre>
+1299</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1297</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1296</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polyline3d'>polyline3d</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
@@ -14614,17 +14613,17 @@ marker size scale factor and color index.</p>
       <pre class="lines">
 
 
+243
 244
 245
 246
 247
 248
 249
-250
-251</pre>
+250</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 244</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 243</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polymarker'>polymarker</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_markersize'>markersize</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='comma'>,</span> <span class='id identifier rubyid_marker_z'>marker_z</span> <span class='op'>=</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -14712,13 +14711,13 @@ scale factor and color index.</p>
       <pre class="lines">
 
 
+1311
 1312
 1313
-1314
-1315</pre>
+1314</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1312</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1311</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_polymarker3d'>polymarker3d</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
@@ -14857,6 +14856,7 @@ the current colormap</p></div>
       <pre class="lines">
 
 
+2037
 2038
 2039
 2040
@@ -14864,11 +14864,10 @@ the current colormap</p></div>
 2042
 2043
 2044
-2045
-2046</pre>
+2045</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2038</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2037</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_quiver'>quiver</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_u'>u</span><span class='comma'>,</span> <span class='id identifier rubyid_v'>v</span><span class='comma'>,</span> <span class='id identifier rubyid_color'>color</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -14924,6 +14923,7 @@ the current colormap</p></div>
       <pre class="lines">
 
 
+1808
 1809
 1810
 1811
@@ -14932,11 +14932,10 @@ the current colormap</p></div>
 1814
 1815
 1816
-1817
-1818</pre>
+1817</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1809</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1808</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_readimage'>readimage</span><span class='lparen'>(</span><span class='id identifier rubyid_path'>path</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_width'>width</span><span class='comma'>,</span> <span class='id identifier rubyid_height'>height</span><span class='comma'>,</span> <span class='id identifier rubyid_pixels'>pixels</span> <span class='op'>=</span> <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>pointer</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_w'>w</span><span class='comma'>,</span> <span class='id identifier rubyid_h'>h</span><span class='comma'>,</span> <span class='id identifier rubyid_data'>data</span><span class='op'>|</span>
@@ -14971,7 +14970,7 @@ the current colormap</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 954</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 953</span>
 
 </pre>
     </td>
@@ -15063,6 +15062,7 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
       <pre class="lines">
 
 
+1981
 1982
 1983
 1984
@@ -15080,11 +15080,10 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
 1996
 1997
 1998
-1999
-2000</pre>
+1999</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1982</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1981</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_reducepoints'>reducepoints</span><span class='lparen'>(</span><span class='id identifier rubyid_xd'>xd</span><span class='comma'>,</span> <span class='id identifier rubyid_yd'>yd</span><span class='comma'>,</span> <span class='id identifier rubyid_n'>n</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nd'>nd</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_xd'>xd</span><span class='comma'>,</span> <span class='id identifier rubyid_yd'>yd</span><span class='rparen'>)</span>
@@ -15125,14 +15124,14 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
       <pre class="lines">
 
 
+1932
 1933
 1934
 1935
-1936
-1937</pre>
+1936</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1933</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1932</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqbbox'>inqbbox</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -15162,7 +15161,7 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1951</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1950</span>
 
 </pre>
     </td>
@@ -15185,14 +15184,14 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
       <pre class="lines">
 
 
+959
 960
 961
 962
-963
-964</pre>
+963</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 960</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 959</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_samplelocator'>samplelocator</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -15222,7 +15221,7 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1949</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1948</span>
 
 </pre>
     </td>
@@ -15245,12 +15244,12 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
       <pre class="lines">
 
 
+2279
 2280
-2281
-2282</pre>
+2281</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2280</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2279</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipxform'>inqclipxform</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -15278,7 +15277,7 @@ An odd count keeps the final input point after GR's min/max pairs.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1953</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1952</span>
 
 </pre>
     </td>
@@ -15342,7 +15341,7 @@ viewport have the range of 0 to 1</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 885</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 884</span>
 
 </pre>
     </td>
@@ -15399,7 +15398,7 @@ of the volume</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2495</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2494</span>
 
 </pre>
     </td>
@@ -15454,7 +15453,7 @@ The default arrow size is 1.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1786</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1785</span>
 
 </pre>
     </td>
@@ -15529,7 +15528,7 @@ The default arrow style is 1.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1760</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1759</span>
 
 </pre>
     </td>
@@ -15552,12 +15551,12 @@ The default arrow style is 1.</p>
       <pre class="lines">
 
 
+2273
 2274
-2275
-2276</pre>
+2275</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2274</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2273</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqbordercolorind'>inqbordercolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -15582,12 +15581,12 @@ The default arrow style is 1.</p>
       <pre class="lines">
 
 
+2263
 2264
-2265
-2266</pre>
+2265</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2264</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2263</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqborderwidth'>inqborderwidth</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -15647,7 +15646,7 @@ width-to-height ratio</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 653</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 652</span>
 
 </pre>
     </td>
@@ -15703,7 +15702,7 @@ default text height of 0.027 (2.7% of the height of the default window).</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 686</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 685</span>
 
 </pre>
     </td>
@@ -15729,7 +15728,7 @@ default text height of 0.027 (2.7% of the height of the default window).</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 665</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 664</span>
 
 </pre>
     </td>
@@ -15799,7 +15798,7 @@ the baseline.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 707</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 706</span>
 
 </pre>
     </td>
@@ -15863,7 +15862,7 @@ or off.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 896</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 895</span>
 
 </pre>
     </td>
@@ -15886,12 +15885,12 @@ or off.</p></div>
       <pre class="lines">
 
 
+2547
 2548
-2549
-2550</pre>
+2549</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2548</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2547</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipregion'>inqclipregion</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -15916,14 +15915,14 @@ or off.</p></div>
       <pre class="lines">
 
 
+2553
 2554
 2555
 2556
-2557
-2558</pre>
+2557</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2554</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2553</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqclipsector'>inqclipsector</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -15984,7 +15983,7 @@ Using a negative index will use the reverse of the selected colormap.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1484</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1483</span>
 
 </pre>
     </td>
@@ -16091,6 +16090,7 @@ If positions is nil the given colors are evenly distributed in the colormap.</p>
       <pre class="lines">
 
 
+1514
 1515
 1516
 1517
@@ -16098,11 +16098,10 @@ If positions is nil the given colors are evenly distributed in the colormap.</p>
 1519
 1520
 1521
-1522
-1523</pre>
+1522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1515</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1514</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setcolormapfromrgb'>setcolormapfromrgb</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='comma'>,</span> <span class='label'>positions:</span> <span class='kw'>nil</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_r'>r</span><span class='comma'>,</span> <span class='id identifier rubyid_g'>g</span><span class='comma'>,</span> <span class='id identifier rubyid_b'>b</span><span class='rparen'>)</span>
@@ -16206,7 +16205,7 @@ triplet.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 819</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 818</span>
 
 </pre>
     </td>
@@ -16269,15 +16268,15 @@ triplet.</p>
       <pre class="lines">
 
 
+1876
 1877
 1878
 1879
 1880
-1881
-1882</pre>
+1881</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1877</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1876</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_setcoordxform'>setcoordxform</span><span class='lparen'>(</span><span class='id identifier rubyid_mat'>mat</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_mat'>mat</span> <span class='op'>=</span> <span class='id identifier rubyid_mat'>mat</span><span class='period'>.</span><span class='id identifier rubyid_flatten'>flatten</span> <span class='kw'>if</span> <span class='id identifier rubyid_mat'>mat</span><span class='period'>.</span><span class='id identifier rubyid_is_a?'>is_a?</span><span class='lparen'>(</span><span class='const'>Array</span><span class='rparen'>)</span>
@@ -16338,7 +16337,7 @@ fill area color index.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 796</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 795</span>
 
 </pre>
     </td>
@@ -16400,7 +16399,7 @@ primitives. The default interior style is HOLLOW.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 751</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 750</span>
 
 </pre>
     </td>
@@ -16459,7 +16458,7 @@ style, the fill style index is unused.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 774</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 773</span>
 
 </pre>
     </td>
@@ -16482,12 +16481,12 @@ style, the fill style index is unused.</p>
       <pre class="lines">
 
 
+520
 521
-522
-523</pre>
+522</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 521</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 520</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinecolorind'>inqlinecolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16512,12 +16511,12 @@ style, the fill style index is unused.</p>
       <pre class="lines">
 
 
+495
 496
-497
-498</pre>
+497</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 496</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 495</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinetype'>inqlinetype</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16542,12 +16541,12 @@ style, the fill style index is unused.</p>
       <pre class="lines">
 
 
+510
 511
-512
-513</pre>
+512</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 511</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 510</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqlinewidth'>inqlinewidth</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16572,12 +16571,12 @@ style, the fill style index is unused.</p>
       <pre class="lines">
 
 
+596
 597
-598
-599</pre>
+598</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 597</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 596</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmarkercolorind'>inqmarkercolorind</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16634,7 +16633,7 @@ graphics device multiplied by the marker size scale factor.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 574</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 573</span>
 
 </pre>
     </td>
@@ -16657,12 +16656,12 @@ graphics device multiplied by the marker size scale factor.</p>
       <pre class="lines">
 
 
+569
 570
-571
-572</pre>
+571</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 570</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 569</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmarkertype'>inqmarkertype</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16687,12 +16686,12 @@ graphics device multiplied by the marker size scale factor.</p>
       <pre class="lines">
 
 
+2541
 2542
-2543
-2544</pre>
+2543</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2542</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2541</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqmathfont'>inqmathfont</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -16818,7 +16817,7 @@ Switches projection type to orthographic.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2346</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2345</span>
 
 </pre>
     </td>
@@ -16902,7 +16901,7 @@ input must be between 0 and 180 degrees</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2305</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2304</span>
 
 </pre>
     </td>
@@ -16971,7 +16970,7 @@ The default values are 1000 for both.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2474</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2473</span>
 
 </pre>
     </td>
@@ -17030,7 +17029,7 @@ The available options are:</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2290</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2289</span>
 
 </pre>
     </td>
@@ -17056,7 +17055,7 @@ The available options are:</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1944</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1943</span>
 
 </pre>
     </td>
@@ -17273,7 +17272,7 @@ horizontal or vertical upsampling or downsampling:</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2150</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2149</span>
 
 </pre>
     </td>
@@ -17356,7 +17355,7 @@ system assumes that the axes limits are greater than zero.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 995</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 994</span>
 
 </pre>
     </td>
@@ -17438,7 +17437,7 @@ The scaling factors must not be zero. .</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2397</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2396</span>
 
 </pre>
     </td>
@@ -17464,7 +17463,7 @@ The scaling factors must not be zero. .</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 956</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 955</span>
 
 </pre>
     </td>
@@ -17549,7 +17548,7 @@ is offset from the object</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1848</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1847</span>
 
 </pre>
     </td>
@@ -17572,14 +17571,14 @@ is offset from the object</p></div>
       <pre class="lines">
 
 
+988
 989
 990
 991
-992
-993</pre>
+992</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 989</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 988</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqspace'>inqspace</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>int</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -17606,14 +17605,14 @@ is offset from the object</p></div>
       <pre class="lines">
 
 
+2430
 2431
 2432
 2433
-2434
-2435</pre>
+2434</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2431</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2430</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqspace3d'>inqspace3d</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>int</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='op'>*</span><span class='id identifier rubyid_pts'>pts</span><span class='op'>|</span>
@@ -17685,7 +17684,7 @@ indicates horizontal left alignment and vertical baseline alignment.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 733</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 732</span>
 
 </pre>
     </td>
@@ -17741,7 +17740,7 @@ index.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 667</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 666</span>
 
 </pre>
     </td>
@@ -17764,14 +17763,14 @@ index.</p>
       <pre class="lines">
 
 
+2446
 2447
 2448
 2449
-2450
-2451</pre>
+2450</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2447</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2446</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtextencoding'>inqtextencoding</span>
   <span class='id identifier rubyid_inquiry_int'>inquiry_int</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_encoding'>encoding</span><span class='op'>|</span>
@@ -17889,7 +17888,7 @@ functions to draw individual glyphs and produces the highest quality output.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 601</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 600</span>
 
 </pre>
     </td>
@@ -17948,7 +17947,7 @@ functions to draw individual glyphs and produces the highest quality output.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 718</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 717</span>
 
 </pre>
     </td>
@@ -18002,7 +18001,7 @@ The default value is the number of threads the cpu has.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2467</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2466</span>
 
 </pre>
     </td>
@@ -18168,7 +18167,7 @@ focus point of the shown volume.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2323</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2322</span>
 
 </pre>
     </td>
@@ -18191,12 +18190,12 @@ focus point of the shown volume.</p>
       <pre class="lines">
 
 
+1868
 1869
-1870
-1871</pre>
+1870</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1869</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1868</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtransparency'>inqtransparency</span>
   <span class='id identifier rubyid_inquiry_double'>inquiry_double</span> <span class='lbrace'>{</span> <span class='op'>|</span><span class='id identifier rubyid_pt'>pt</span><span class='op'>|</span> <span class='kw'>super</span><span class='lparen'>(</span><span class='id identifier rubyid_pt'>pt</span><span class='rparen'>)</span> <span class='rbrace'>}</span>
@@ -18303,7 +18302,7 @@ in device coordinates.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 858</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 857</span>
 
 </pre>
     </td>
@@ -18364,7 +18363,7 @@ The available options are:</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2483</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2482</span>
 
 </pre>
     </td>
@@ -18471,7 +18470,7 @@ world coordinates, as the normalization transformation window.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 829</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 828</span>
 
 </pre>
     </td>
@@ -18595,7 +18594,7 @@ Only used for perspective and orthographic projection.</p>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2378</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2377</span>
 
 </pre>
     </td>
@@ -18698,7 +18697,7 @@ viewport.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 932</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 931</span>
 
 </pre>
     </td>
@@ -18803,7 +18802,7 @@ window (0 &lt;= <code>ymin</code> &lt; <code>ymax</code> &lt;= 1).</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 912</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 911</span>
 
 </pre>
     </td>
@@ -18846,7 +18845,7 @@ The yard document will show the method name after evacuation.</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2086</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2085</span>
 
 </pre>
     </td>
@@ -18953,14 +18952,14 @@ The available transformation types are:</p>
       <pre class="lines">
 
 
+2130
 2131
 2132
 2133
-2134
-2135</pre>
+2134</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2131</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2130</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shadelines'>shadelines</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='label'>dims:</span> <span class='lbracket'>[</span><span class='int'>1200</span><span class='comma'>,</span> <span class='int'>1200</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>xform:</span> <span class='int'>1</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -19070,14 +19069,14 @@ The available transformation types are:</p>
       <pre class="lines">
 
 
+2107
 2108
 2109
 2110
-2111
-2112</pre>
+2111</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2108</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2107</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_shadepoints'>shadepoints</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='label'>dims:</span> <span class='lbracket'>[</span><span class='int'>1200</span><span class='comma'>,</span> <span class='int'>1200</span><span class='rbracket'>]</span><span class='comma'>,</span> <span class='label'>xform:</span> <span class='int'>1</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -19183,13 +19182,13 @@ drawn (<code>m</code> &gt; len(<code>x</code>))</p></div>
       <pre class="lines">
 
 
+455
 456
 457
-458
-459</pre>
+458</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 456</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 455</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_spline'>spline</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_m'>m</span><span class='comma'>,</span> <span class='id identifier rubyid_method'>method</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -19240,7 +19239,7 @@ drawn (<code>m</code> &gt; len(<code>x</code>))</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2537</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2536</span>
 
 </pre>
     </td>
@@ -19366,16 +19365,16 @@ array containing the Z coordinates</p></div>
       <pre class="lines">
 
 
+1388
 1389
 1390
 1391
 1392
 1393
-1394
-1395</pre>
+1394</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1389</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1388</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_surface'>surface</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_option'>option</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_nx'>nx</span> <span class='op'>=</span> <span class='id identifier rubyid_x'>x</span><span class='period'>.</span><span class='id identifier rubyid_length'>length</span>
@@ -19468,7 +19467,7 @@ string</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 253</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 252</span>
 
 </pre>
     </td>
@@ -19491,14 +19490,14 @@ string</p></div>
       <pre class="lines">
 
 
+2438
 2439
 2440
 2441
-2442
-2443</pre>
+2442</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2439</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2438</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtext3d'>inqtext3d</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='comma'>,</span> <span class='id identifier rubyid_axis'>axis</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>16</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>16</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -19528,7 +19527,7 @@ string</p></div>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1942</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1941</span>
 
 </pre>
     </td>
@@ -19667,7 +19666,7 @@ function.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1025</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1024</span>
 
 </pre>
     </td>
@@ -19690,14 +19689,14 @@ function.</li>
       <pre class="lines">
 
 
+287
 288
 289
 290
-291
-292</pre>
+291</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 288</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 287</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_inqtext'>inqtext</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_string'>string</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='lbracket'>[</span><span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='comma'>,</span> <span class='lbrace'>{</span> <span class='label'>double:</span> <span class='int'>4</span> <span class='rbrace'>}</span><span class='rbracket'>]</span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_tbx'>tbx</span><span class='comma'>,</span> <span class='id identifier rubyid_tby'>tby</span><span class='op'>|</span>
@@ -19749,7 +19748,7 @@ function.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1568</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1567</span>
 
 </pre>
     </td>
@@ -19830,7 +19829,7 @@ function.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1357</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1356</span>
 
 </pre>
     </td>
@@ -19890,6 +19889,7 @@ function.</li>
       <pre class="lines">
 
 
+2243
 2244
 2245
 2246
@@ -19901,11 +19901,10 @@ function.</li>
 2252
 2253
 2254
-2255
-2256</pre>
+2255</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2244</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2243</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_to_rgb_color'>to_rgb_color</span><span class='lparen'>(</span><span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_zmin'>zmin</span><span class='comma'>,</span> <span class='id identifier rubyid_zmax'>zmax</span> <span class='op'>=</span> <span class='id identifier rubyid_z'>z</span><span class='period'>.</span><span class='id identifier rubyid_minmax'>minmax</span>
@@ -20009,14 +20008,14 @@ function.</li>
       <pre class="lines">
 
 
+1459
 1460
 1461
 1462
-1463
-1464</pre>
+1463</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1460</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1459</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_tricontour'>tricontour</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='comma'>,</span> <span class='id identifier rubyid_levels'>levels</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_npoints'>npoints</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
@@ -20098,13 +20097,13 @@ function.</li>
       <pre class="lines">
 
 
+2007
 2008
 2009
-2010
-2011</pre>
+2010</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2008</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2007</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_trisurface'>trisurface</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='lbracket'>[</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rbracket'>]</span><span class='period'>.</span><span class='id identifier rubyid_map'>map</span><span class='lparen'>(</span><span class='op'>&amp;</span><span class='symbol'>:length</span><span class='rparen'>)</span><span class='period'>.</span><span class='id identifier rubyid_min'>min</span>
@@ -20133,7 +20132,7 @@ function.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 968</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 967</span>
 
 </pre>
     </td>
@@ -20168,7 +20167,7 @@ function.</li>
 </pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 208</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 207</span>
 
 </pre>
     </td>
@@ -20191,6 +20190,7 @@ function.</li>
       <pre class="lines">
 
 
+1959
 1960
 1961
 1962
@@ -20203,11 +20203,10 @@ function.</li>
 1969
 1970
 1971
-1972
-1973</pre>
+1972</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1960</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1959</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_delaunay'>delaunay</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_npoints'>npoints</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
@@ -20243,16 +20242,16 @@ function.</li>
       <pre class="lines">
 
 
+1573
 1574
 1575
 1576
 1577
 1578
-1579
-1580</pre>
+1579</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1574</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1573</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_adjustlimits'>adjustlimits</span><span class='lparen'>(</span><span class='id identifier rubyid_amin'>amin</span><span class='comma'>,</span> <span class='id identifier rubyid_amax'>amax</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_pamin'>pamin</span><span class='comma'>,</span> <span class='id identifier rubyid_pamax'>pamax</span><span class='op'>|</span>
@@ -20350,13 +20349,13 @@ function.</li>
       <pre class="lines">
 
 
+1268
 1269
 1270
-1271
-1272</pre>
+1271</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1269</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1268</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_verrorbars'>verrorbars</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_e1'>e1</span><span class='comma'>,</span> <span class='id identifier rubyid_e2'>e2</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_n'>n</span> <span class='op'>=</span> <span class='id identifier rubyid_equal_length'>equal_length</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_e1'>e1</span><span class='comma'>,</span> <span class='id identifier rubyid_e2'>e2</span><span class='rparen'>)</span>
@@ -20404,12 +20403,12 @@ function.</li>
       <pre class="lines">
 
 
+2081
 2082
-2083
-2084</pre>
+2083</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2082</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 2081</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_version'>version</span>
   <span class='kw'>super</span><span class='period'>.</span><span class='id identifier rubyid_to_s'>to_s</span>
@@ -20434,17 +20433,17 @@ function.</li>
       <pre class="lines">
 
 
+1680
 1681
 1682
 1683
 1684
 1685
 1686
-1687
-1688</pre>
+1687</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1681</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1680</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_wc3towc'>wc3towc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='comma'>,</span> <span class='id identifier rubyid_z'>z</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='comma'>,</span> <span class='id identifier rubyid_pz'>pz</span><span class='op'>|</span>
@@ -20474,16 +20473,16 @@ function.</li>
       <pre class="lines">
 
 
+1672
 1673
 1674
 1675
 1676
 1677
-1678
-1679</pre>
+1678</pre>
     </td>
     <td>
-      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1673</span>
+      <pre class="code"><span class="info file"># File 'lib/gr.rb', line 1672</span>
 
 <span class='kw'>def</span> <span class='id identifier rubyid_wctondc'>wctondc</span><span class='lparen'>(</span><span class='id identifier rubyid_x'>x</span><span class='comma'>,</span> <span class='id identifier rubyid_y'>y</span><span class='rparen'>)</span>
   <span class='id identifier rubyid_inquiry'>inquiry</span> <span class='qsymbols_beg'>%i[</span><span class='tstring_content'>double</span><span class='words_sep'> </span><span class='tstring_content'>double</span><span class='tstring_end'>]</span></span> <span class='kw'>do</span> <span class='op'>|</span><span class='id identifier rubyid_px'>px</span><span class='comma'>,</span> <span class='id identifier rubyid_py'>py</span><span class='op'>|</span>
@@ -20502,7 +20501,7 @@ function.</li>
 </div>
 
       <div id="footer">
-  Generated on Wed Dec 30 08:31:35 2026 by
+  Generated on Wed Dec 30 08:43:46 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>

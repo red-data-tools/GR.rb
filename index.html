@@ -89,6 +89,10 @@ install <a href="https://github.com/red-data-tools/gr-plot"><code>gr-plot</code>
 <code>ruby-gr</code> gem directly.</p>
 <pre class="code sh"><code class="sh">gem install ruby-gr
 </code></pre>
+<p>GR, GR3, and GRM accept Ruby arrays without a Numo dependency. To pass Numo
+arrays, include either <code>numo-narray</code> or <code>numo-narray-alt</code> in your application
+and load it with <code>require 'numo/narray'</code>. Both gems expose the same namespace,
+so select one per application.</p>
 <p><a href="https://github.com/ruby-gnome/pkg-config">pkg-config</a> will detect the location of the shared library. Otherwise, you need to specify the environment variable.</p>
 <pre class="code sh"><code class="sh">export GRDIR=&quot;/your/path/to/gr&quot;
 </code></pre>
@@ -210,7 +214,7 @@ If so, please feel free to contact us.
 <p>We would like to thank Josef Heinen, the creator of <a href="https://github.com/sciapp/gr">GR</a> and <a href="https://github.com/jheinen/GR.jl">GR.jl</a>, Florian Rhiem, the creator of <a href="https://github.com/sciapp/python-gr">python-gr</a>, and all <a href="https://github.com/sciapp/gr">GR</a> developers.</p></div></div>
 
       <div id="footer">
-  Generated on Wed Dec 30 08:31:34 2026 by
+  Generated on Wed Dec 30 08:43:45 2026 by
   <a href="https://yardoc.org" title="Yay! A Ruby Documentation Tool" target="_parent">yard</a>
   0.9.49 (ruby-4.1.0).
 </div>
