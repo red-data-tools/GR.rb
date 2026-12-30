@@ -158,6 +158,28 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [0.0, 1.0], read_double_array(args, 'theta', 2)
     end
 
+    def test_kind_change_does_not_restore_replaced_color_values
+      args = GRM::Args.new(c: [2, 3])
+      args.push(:c, true)
+      args.push(:kind, 'scatter')
+
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_INT, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'c', 'i', :voidp, output)
+        assert_equal 1, output[0, output.size].unpack1('i')
+      end
+    end
+
+    def test_bin_counts_change_does_not_restore_replaced_angles
+      args = GRM::Args.new(theta: [1, 2])
+      args.push(:theta, 'replacement')
+      args.push(:bin_counts, true)
+
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'theta', 's', :voidp, output)
+        assert_equal 'replacement', output.ptr.to_s
+      end
+    end
+
     def test_series_color_data_follows_plot_kind
       scatter = GRM::Args.new(c: [2, 3])
       bars = GRM::Args.new(c: [4, 5])

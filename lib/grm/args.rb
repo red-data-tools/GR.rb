@@ -48,6 +48,7 @@ module GRM
       # Keep Ruby objects that back pointers passed to GRM alive.
       @references = []
       @children = {}
+      @numeric_inputs = {}
       # Resolve the series format before packing c, regardless of keyword order.
       @kind = (args[:kind] || args['kind'])&.dup
       @series_kind = args[:series_kind] || args['series_kind']
@@ -92,8 +93,7 @@ module GRM
       @children.clear
       @kind = nil
       @series_kind = nil
-      @integer_color_data = nil
-      @theta_values = nil
+      @numeric_inputs.clear
       @references.clear
     end
 
@@ -113,6 +113,7 @@ module GRM
       @children.each_value { |children| children.each { |child| child.invalidate } }
       @children.clear
       @references.clear
+      @numeric_inputs.clear
       @args = nil
       @parent = nil
     end
@@ -122,7 +123,8 @@ module GRM
       return if @kind == kind
 
       @kind = kind
-      write_numeric_array('c', @integer_color_data) if @integer_color_data
+      colors = @numeric_inputs['c']
+      write_numeric_array('c', colors) if colors
       apply_series_kinds(@children.fetch('series', []))
     end
 
@@ -141,7 +143,8 @@ module GRM
       when 'series_kind'
         if @series_kind != value
           @series_kind = value.dup
-          write_numeric_array('c', @integer_color_data) if @integer_color_data
+          colors = @numeric_inputs['c']
+          write_numeric_array('c', colors) if colors
         end
       end
 
@@ -193,15 +196,18 @@ module GRM
 
     # GRM selects the integer format for theta by the presence of bin_counts.
     def push_bin_counts(value)
+      theta = @numeric_inputs['theta']
       if [false, 0].include?(value)
+        return 0 if theta && write_numeric_array('theta', theta, as_double: true) != 1
+
         GRM.args_remove(@args, 'bin_counts')
         release_children('bin_counts')
-        write_numeric_array('theta', @theta_values) if @theta_values
         return 1
       end
 
       count = value == true ? 1 : checked_integer('bin_counts', value)
-      push_integers('theta', @theta_values) if @theta_values
+      return 0 if theta && write_numeric_array('theta', theta, as_double: false) != 1
+
       store('bin_counts', 'i', :int, count)
     end
 
@@ -219,8 +225,6 @@ module GRM
     end
 
     def push_number(key, value)
-      @integer_color_data = nil if key == 'c'
-      @theta_values = nil if key == 'theta'
       if DOUBLE_KEYS.include?(key) || (%w[x y].include?(key) && GRM.args_contains(@args, 'text') == 1)
         return store(key, 'd', :double, value.to_f)
       end
@@ -260,15 +264,7 @@ module GRM
 
     def push_numeric_array(key, values)
       validate_numbers(key, values)
-      result = write_numeric_array(key, values)
-      # Keep these values so we can repack them when kind or bin_counts changes.
-      case key
-      when 'c'
-        @integer_color_data = values.all?(Integer) ? values.dup : nil
-      when 'theta'
-        @theta_values = values.dup
-      end
-      result
+      write_numeric_array(key, values)
     end
 
     def push_string_array(key, values)
@@ -309,14 +305,19 @@ module GRM
       raise ArgumentError, "Expected numeric values for key '#{key}'"
     end
 
-    def write_numeric_array(key, values)
+    def write_numeric_array(key, values, as_double: double_array?(key, values))
       raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key) && values.size != 3
 
-      if double_array?(key, values)
-        push_buffer(key, 'nD', values.size, values.pack('d*'))
-      else
-        push_integers(key, values)
+      result = if as_double
+                 push_buffer(key, 'nD', values.size, values.pack('d*'))
+               else
+                 push_integers(key, values)
+               end
+      # These arrays may need a different format when kind or bin_counts changes.
+      if result == 1 && (key == 'theta' || (key == 'c' && values.all?(Integer)))
+        @numeric_inputs[key] = values.dup
       end
+      result
     end
 
     def double_array?(key, values)
@@ -347,6 +348,7 @@ module GRM
       result = GRM.args_push(@args, key, format, *values)
       return result unless result == 1
 
+      @numeric_inputs.delete(key)
       release_children(key)
       unless children.empty?
         # GRM frees these containers when the argument is replaced or cleared.
