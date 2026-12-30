@@ -1,0 +1,32 @@
+name: Release gem
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ruby
+          bundler-cache: true
+      - name: Verify release tag
+        run: |
+          ruby -rrubygems -e '
+            spec = Gem::Specification.load("ruby-gr.gemspec")
+            expected = "v#{spec.version}"
+            actual = ENV.fetch("GITHUB_REF_NAME")
+            abort "Expected tag #{expected}, got #{actual}" unless actual == expected
+          '
+          test "$(git rev-parse "refs/tags/$GITHUB_REF_NAME^{commit}")" = "$(git rev-parse HEAD)"
+      - uses: rubygems/release-gem@v1
