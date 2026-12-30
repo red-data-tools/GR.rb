@@ -708,13 +708,14 @@ module GR3
     # Returns meshes for the yz-slice, the xz-slice and the xy-slice.
     #
     # @param grid   [Array, NArray] 3D voxel grid, in the format used by createisosurfacemesh
-    # @param x      [Numeric]       the position of the slice through the xz-plane (0 to 1)
+    # @param x      [Numeric]       the position of the slice through the yz-plane (0 to 1)
     # @param y      [Numeric]       the position of the slice through the xz-plane (0 to 1)
-    # @param z      [Numeric]       the position of the slice through the xz-plane (0 to 1)
+    # @param z      [Numeric]       the position of the slice through the xy-plane (0 to 1)
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
     #
-    def createslicemeshes(grid, x = nil, y = nil, z = nil, step = nil, offset = nil)
+    def createslicemeshes(grid, legacy_x = nil, legacy_y = nil, legacy_z = nil, legacy_step = nil, legacy_offset = nil,
+                          x: legacy_x, y: legacy_y, z: legacy_z, step: legacy_step, offset: legacy_offset)
       if [x, y, z].all?(&:nil?)
         x = 0.5
         y = 0.5
@@ -735,10 +736,10 @@ module GR3
     # Returns a mesh for the yz-slice.
     #
     # @param grid   [Array, NArray] 3D voxel grid
-    # @param x      [Numeric]       the position of the slice through the xz-plane (0 to 1)
+    # @param x      [Numeric]       the position of the slice through the yz-plane (0 to 1)
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
-    def createxslicemesh(grid, x = 0.5, step = nil, offset = nil)
+    def createxslicemesh(grid, x = 0.5, legacy_step = nil, legacy_offset = nil, step: legacy_step, offset: legacy_offset)
       voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
       index = (x.clamp(0, 1) * geometry[0]).floor
       inquiry_int do |mesh|
@@ -756,7 +757,7 @@ module GR3
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
     #
-    def createyslicemesh(grid, y = 0.5, step = nil, offset = nil)
+    def createyslicemesh(grid, y = 0.5, legacy_step = nil, legacy_offset = nil, step: legacy_step, offset: legacy_offset)
       voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
       index = (y.clamp(0, 1) * geometry[1]).floor
       inquiry_int do |mesh|
@@ -774,7 +775,7 @@ module GR3
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
     #
-    def createzslicemesh(grid, z = 0.5, step = nil, offset = nil)
+    def createzslicemesh(grid, z = 0.5, legacy_step = nil, legacy_offset = nil, step: legacy_step, offset: legacy_offset)
       voxels, *geometry = _preprocess_createslicemesh(grid, step, offset)
       index = (z.clamp(0, 1) * geometry[2]).floor
       inquiry_int do |mesh|
@@ -795,9 +796,11 @@ module GR3
     #                                  it will be multiplied with each vertex color
     # @param scale     [Array, NArray] the scaling factors
     #
-    def drawxslicemesh(grid, x = 0.5, step = nil, offset = nil,
-                       position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
-                       color = [1, 1, 1], scale = [1, 1, 1])
+    def drawxslicemesh(grid, x = 0.5, legacy_step = nil, legacy_offset = nil,
+                       legacy_position = [0, 0, 0], legacy_direction = [0, 0, 1], legacy_up = [0, 1, 0],
+                       legacy_color = [1, 1, 1], legacy_scale = [1, 1, 1],
+                       step: legacy_step, offset: legacy_offset, position: legacy_position, direction: legacy_direction,
+                       up: legacy_up, color: legacy_color, scale: legacy_scale)
       draw_slice_mesh(position, direction, up, color, scale) do
         createxslicemesh(grid, x, step, offset)
       end
@@ -816,9 +819,11 @@ module GR3
     #                                  it will be multiplied with each vertex color
     # @param scale     [Array, NArray] the scaling factors
     #
-    def drawyslicemesh(grid, y = 0.5, step = nil, offset = nil,
-                       position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
-                       color = [1, 1, 1], scale = [1, 1, 1])
+    def drawyslicemesh(grid, y = 0.5, legacy_step = nil, legacy_offset = nil,
+                       legacy_position = [0, 0, 0], legacy_direction = [0, 0, 1], legacy_up = [0, 1, 0],
+                       legacy_color = [1, 1, 1], legacy_scale = [1, 1, 1],
+                       step: legacy_step, offset: legacy_offset, position: legacy_position, direction: legacy_direction,
+                       up: legacy_up, color: legacy_color, scale: legacy_scale)
       draw_slice_mesh(position, direction, up, color, scale) do
         createyslicemesh(grid, y, step, offset)
       end
@@ -837,9 +842,11 @@ module GR3
     #                                  it will be multiplied with each vertex color
     # @param scale     [Array, NArray] the scaling factors
     #
-    def drawzslicemesh(grid, z = 0.5, step = nil, offset = nil,
-                       position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
-                       color = [1, 1, 1], scale = [1, 1, 1])
+    def drawzslicemesh(grid, z = 0.5, legacy_step = nil, legacy_offset = nil,
+                       legacy_position = [0, 0, 0], legacy_direction = [0, 0, 1], legacy_up = [0, 1, 0],
+                       legacy_color = [1, 1, 1], legacy_scale = [1, 1, 1],
+                       step: legacy_step, offset: legacy_offset, position: legacy_position, direction: legacy_direction,
+                       up: legacy_up, color: legacy_color, scale: legacy_scale)
       draw_slice_mesh(position, direction, up, color, scale) do
         createzslicemesh(grid, z, step, offset)
       end
@@ -863,11 +870,14 @@ module GR3
     #                                  it will be multiplied with each vertex color
     # @param scale     [Array, NArray] the scaling factors
     #
-    def drawslicemeshes(grid, x = nil, y = nil, z = nil, step = nil,
-                        offset = nil, position = [0, 0, 0], direction = [0, 0, 1], up = [0, 1, 0],
-                        color = [1, 1, 1], scale = [1, 1, 1])
+    def drawslicemeshes(grid, legacy_x = nil, legacy_y = nil, legacy_z = nil, legacy_step = nil, legacy_offset = nil,
+                        legacy_position = [0, 0, 0], legacy_direction = [0, 0, 1], legacy_up = [0, 1, 0],
+                        legacy_color = [1, 1, 1], legacy_scale = [1, 1, 1],
+                        x: legacy_x, y: legacy_y, z: legacy_z, step: legacy_step, offset: legacy_offset,
+                        position: legacy_position, direction: legacy_direction, up: legacy_up,
+                        color: legacy_color, scale: legacy_scale)
       color = slice_draw_color(color)
-      meshes = createslicemeshes(grid, x, y, z, step, offset)
+      meshes = createslicemeshes(grid, x: x, y: y, z: z, step: step, offset: offset)
       meshes.each { |mesh| drawmesh(mesh, 1, position, direction, up, color, scale) if mesh }
     ensure
       meshes&.compact&.each { |mesh| deletemesh(mesh) }

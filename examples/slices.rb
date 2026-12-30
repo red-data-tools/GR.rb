@@ -15,7 +15,7 @@ data = Numo::UInt16.cast((data / 2000.0 * Numo::UInt16::MAX).floor)
 def draw(mesh, x: nil, y: nil, z: nil, d: nil)
   GR3.clear
   GR3.drawmesh(mesh, 1, [0, 0, 0], [0, 0, 1], [0, 1, 0], [1, 1, 1], [1, 1, 1])
-  GR3.drawslicemeshes(d, x, y, z)
+  GR3.drawslicemeshes(d, x: x, y: y, z: z)
   GR.clearws
   GR3.drawimage(0, 1, 0, 1, 500, 500, GR3::DRAWABLE_GKS)
   GR.updatews

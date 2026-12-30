@@ -312,6 +312,25 @@ class GR3Test < Test::Unit::TestCase
     end
   end
 
+  def test_slice_helpers_accept_grjl_keyword_options
+    meshes = GR3.createslicemeshes(voxel_grid, y: 0.25, step: [1, 1, 1])
+    assert_nil meshes[0]
+    assert_kind_of Integer, meshes[1]
+    assert_nil meshes[2]
+
+    draw_calls = []
+    draw = lambda do |_mesh, _count, position, _direction, _up, color, _scale|
+      draw_calls << [position.unpack('f*'), color.unpack('f*')]
+    end
+    with_ffi_stub(:gr3_drawmesh, draw) do
+      GR3.drawslicemeshes(voxel_grid, z: 0.25, position: [1, 0, 0], color: [1, 0, 0])
+      GR3.drawxslicemesh(voxel_grid, 0.25, step: [1, 1, 1], position: [0, 1, 0], color: [0, 1, 0])
+    end
+    assert_equal [[[1, 0, 0], [1, 0, 0]], [[0, 1, 0], [0, 1, 0]]], draw_calls
+  ensure
+    meshes&.compact&.each { |mesh| GR3.deletemesh(mesh) }
+  end
+
   def test_draw_slice_helpers_supply_color_components_for_the_active_alpha_mode
     colors = []
     draw = ->(_mesh, _count, _position, _direction, _up, color, _scale) { colors << color.unpack('f*') }
