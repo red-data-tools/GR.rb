@@ -49,12 +49,7 @@ module GRM
       @references = []
       @children = {}
       @numeric_inputs = {}
-      # Resolve the series format before packing c, regardless of keyword order.
-      @kind = (args[:kind] || args['kind'])&.dup
-      @series_kind = args[:series_kind] || args['series_kind']
-      args.each do |key, value|
-        push(key, value)
-      end
+      push_initial_values(args)
     end
 
     def push(key, value)
@@ -109,6 +104,13 @@ module GRM
 
     attr_accessor :parent
 
+    def push_initial_values(args, inherited_kind: nil)
+      # Resolve the series format before packing c, regardless of keyword order.
+      @kind = (args[:kind] || args['kind'] || inherited_kind)&.dup
+      @series_kind = (args[:series_kind] || args['series_kind'])&.dup
+      args.each { |key, value| push(key, value) }
+    end
+
     def invalidate
       @children.each_value { |children| children.each { |child| child.invalidate } }
       @children.clear
@@ -159,7 +161,7 @@ module GRM
     end
 
     def push_args(key, value)
-      child = value.is_a?(Args) ? value : Args.new(**value)
+      child = build_child(key, value, 0)
       prepare_children(key, [child])
       store(key, 'a', :voidp, child.address, children: [child])
     end
@@ -169,10 +171,20 @@ module GRM
         raise ArgumentError, "Expected argument containers for key '#{key}'"
       end
 
-      children = values.map { |value| value.is_a?(Args) ? value : Args.new(**value) }
+      children = values.map.with_index { |value, index| build_child(key, value, index) }
       prepare_children(key, children)
       packed = children.map(&:address).pack('J*')
       store(key, 'nA', :int, children.size, :voidp, packed, children: children)
+    end
+
+    def build_child(key, value, index)
+      return value if value.is_a?(Args)
+      return Args.new(**value) unless key == 'series'
+
+      kinds = Array(@kind)
+      Args.new.tap do |child|
+        child.push_initial_values(value, inherited_kind: kinds[index] || kinds.first)
+      end
     end
 
     def prepare_children(key, children)

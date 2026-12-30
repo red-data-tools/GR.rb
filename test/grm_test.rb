@@ -189,6 +189,23 @@ class GRMTest < Test::Unit::TestCase
       assert_equal [4, 5], read_integer_array(bars, 'c', 2)
     end
 
+    def test_nested_hash_colors_are_packed_using_the_parent_kind
+      series = { x: [1, 2], y: [3, 4], c: [2**31, 2**32] }
+      args = GRM::Args.new(series: series, kind: 'scatter')
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'series', 'a', :voidp, output)
+        assert_equal [2**31, 2**32].map(&:to_f), read_double_array(output.ptr, 'c', 2)
+      end
+
+      args = GRM::Args.new(series: [{ c: [2, 3] }, series], kind: %w[barplot scatter])
+      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |output|
+        assert_equal 1, GRM.args_values(args, 'series', 'A', :voidp, output)
+        bar, scatter = output.ptr[0, 2 * Fiddle::SIZEOF_VOIDP].unpack('J*')
+        assert_equal [2, 3], read_integer_array(bar, 'c', 2)
+        assert_equal [2**31, 2**32].map(&:to_f), read_double_array(scatter, 'c', 2)
+      end
+    end
+
     def test_annotation_coordinates
       args = GRM::Args.new(x: 1, text: 'label', y: 2)
       assert_equal 1.0, read_double(args, 'x')
