@@ -203,6 +203,10 @@ module GR3
 
     # @return [Array<Integer>] packed RGB or RGBA pixels
     def getimage(width, height, use_alpha = true)
+      unless width.is_a?(Integer) && width.positive? && height.is_a?(Integer) && height.positive?
+        raise ArgumentError, 'Expected positive integer image dimensions'
+      end
+
       # GR3's software renderer always writes four channels per pixel.
       pixels = inquiry(uint8: width * height * 4) do |bitmap|
         super(width, height, 1, bitmap)

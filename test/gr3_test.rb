@@ -37,6 +37,12 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [0, 0, 0, 0, 0, 0], GR3.getimage(2, 1, false)
   end
 
+  def test_getimage_requires_positive_integer_dimensions
+    [[-1, -1], [-1, 1], [0, 1], [1, 0], [1.0, 1]].each do |width, height|
+      assert_raise(ArgumentError) { GR3.getimage(width, height) }
+    end
+  end
+
   def test_alphamode
     GR3.setalphamode(1)
     assert_equal 1, GR3.getalphamode
