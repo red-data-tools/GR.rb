@@ -222,6 +222,20 @@ class GR3Test < Test::Unit::TestCase
     GR3.deletemesh(mesh) if mesh
   end
 
+  def test_surface_rejects_short_coordinate_buffers
+    native = ->(*) { flunk 'The native surface renderer received a short coordinate buffer' }
+    with_ffi_stub(:gr3_surface, native) do
+      assert_raise(ArgumentError) { GR3.surface([0, 1], [0, 1], [[0, 1], [1]], 3) }
+      assert_raise(ArgumentError) { GR3.gr3_surface(2, 2, [0], [0, 1], [0, 1, 1, 0], 3) }
+    end
+
+    mesh = GRCommons::Fiddley::MemoryPointer.new(:int)
+    with_ffi_stub(:gr3_createsurfacemesh, native) do
+      assert_raise(ArgumentError) { GR3.createsurfacemesh(2, 2, [0, 1], Numo::SFloat[0], [0, 1, 1, 0]) }
+      assert_raise(ArgumentError) { GR3.gr3_createsurfacemesh(mesh, 2, 2, [0, 1], [0, 1], [0].pack('f*'), 0) }
+    end
+  end
+
   def test_tube_mesh_lifecycle
     points = [0, 0, 0, 0, 0, 1]
     colors = [1, 0, 0, 0, 1, 0]

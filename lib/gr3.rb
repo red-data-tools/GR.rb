@@ -491,9 +491,14 @@ module GR3
     #
     # @return [Integer]
     def createsurfacemesh(nx, ny, x, y, z, option = 0)
+      x, y, z = surface_buffers(nx, ny, x, y, z)
       inquiry_int do |mesh|
         super(mesh, nx, ny, x, y, z, option)
       end
+    end
+
+    def gr3_createsurfacemesh(mesh, nx, ny, x, y, z, option)
+      super(mesh, nx, ny, *surface_buffers(nx, ny, x, y, z), option)
     end
 
     # Draw a mesh with the projection of gr. It uses the current
@@ -531,8 +536,11 @@ module GR3
     def surface(x, y, z, option)
       nx = x.length
       ny = y.length
-      # TODO: Check out_of_bounds
-      super(nx, ny, x, y, z, option)
+      super(nx, ny, *surface_buffers(nx, ny, x, y, z), option)
+    end
+
+    def gr3_surface(nx, ny, x, y, z, option)
+      super(nx, ny, *surface_buffers(nx, ny, x, y, z), option)
     end
 
     # Draw a tube following a path given by a list of points. The colors and
@@ -909,6 +917,28 @@ module GR3
     end
 
     private
+
+    def surface_buffers(nx, ny, x, y, z)
+      unless [nx, ny].all? { |size| size.is_a?(Integer) && size.positive? }
+        raise ArgumentError, 'Expected positive integer surface dimensions'
+      end
+
+      [pack_float_buffer(x, nx, 'x'), pack_float_buffer(y, ny, 'y'), pack_float_buffer(z, nx * ny, 'z')]
+    end
+
+    def pack_float_buffer(buffer, count, name)
+      if buffer.is_a?(Array) || narray?(buffer)
+        buffer = float(buffer)
+      elsif buffer.respond_to?(:to_gr)
+        buffer = buffer.to_gr
+      end
+
+      if buffer.is_a?(String) && buffer.bytesize < count * Fiddle::SIZEOF_FLOAT
+        raise ArgumentError, "#{name} must have at least #{count} elements"
+      end
+
+      buffer
+    end
 
     def pack_init_attributes(attributes)
       return attributes unless attributes.is_a?(Array) || narray?(attributes)
