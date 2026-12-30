@@ -727,6 +727,9 @@ module GR3
       mesh_y = (createyslicemesh(grid, y, step, offset) if y)
       mesh_z = (createzslicemesh(grid, z, step, offset) if z)
       [mesh_x, mesh_y, mesh_z]
+    rescue StandardError
+      [mesh_x, mesh_y, mesh_z].compact.each { |mesh| deletemesh(mesh) }
+      raise
     end
 
     # Creates a meshes for a slices through the yz-plane of the given data,
@@ -804,7 +807,8 @@ module GR3
       color = slice_draw_color(color)
       mesh = createxslicemesh(grid, x, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
-      deletemesh(mesh)
+    ensure
+      deletemesh(mesh) if mesh
     end
 
     # Draw a xz-slice through the given data, using the current GR colormap.
@@ -826,7 +830,8 @@ module GR3
       color = slice_draw_color(color)
       mesh = createyslicemesh(grid, y, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
-      deletemesh(mesh)
+    ensure
+      deletemesh(mesh) if mesh
     end
 
     # Draw a xy-slice through the given data, using the current GR colormap.
@@ -848,7 +853,8 @@ module GR3
       color = slice_draw_color(color)
       mesh = createzslicemesh(grid, z, step, offset)
       drawmesh(mesh, 1, position, direction, up, color, scale)
-      deletemesh(mesh)
+    ensure
+      deletemesh(mesh) if mesh
     end
 
     # raw slices through the given data, using the current GR colormap.
@@ -874,12 +880,9 @@ module GR3
                         color = [1, 1, 1], scale = [1, 1, 1])
       color = slice_draw_color(color)
       meshes = createslicemeshes(grid, x, y, z, step, offset)
-      meshes.each do |mesh|
-        if mesh
-          drawmesh(mesh, 1, position, direction, up, color, scale)
-          deletemesh(mesh)
-        end
-      end
+      meshes.each { |mesh| drawmesh(mesh, 1, position, direction, up, color, scale) if mesh }
+    ensure
+      meshes&.compact&.each { |mesh| deletemesh(mesh) }
     end
 
     def volume(data, algorithm)

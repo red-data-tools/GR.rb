@@ -267,6 +267,37 @@ class GR3Test < Test::Unit::TestCase
                   [1, 1, 1, 1, 1, 1], [1, 1, 1, 1, 1, 1]], colors
   end
 
+  def test_draw_slice_helpers_release_every_mesh_after_a_draw_error
+    deleted = []
+    delete_mesh = GR3::FFI.method(:gr3_deletemesh)
+    delete = ->(mesh) { deleted << mesh; delete_mesh.call(mesh) }
+    draw = ->(*) { raise ArgumentError, 'draw failed' }
+
+    with_ffi_stub(:gr3_drawmesh, draw) do
+      with_ffi_stub(:gr3_deletemesh, delete) do
+        assert_raise(ArgumentError) { GR3.drawxslicemesh(voxel_grid) }
+        assert_equal 1, deleted.size
+        deleted.clear
+        assert_raise(ArgumentError) { GR3.drawslicemeshes(voxel_grid) }
+        assert_equal 3, deleted.uniq.size
+      end
+    end
+  end
+
+  def test_createslicemeshes_releases_completed_meshes_after_a_creation_error
+    deleted = []
+    delete_mesh = GR3::FFI.method(:gr3_deletemesh)
+    delete = ->(mesh) { deleted << mesh; delete_mesh.call(mesh) }
+    create = ->(*) { raise ArgumentError, 'creation failed' }
+
+    with_ffi_stub(:gr3_createyslicemesh, create) do
+      with_ffi_stub(:gr3_deletemesh, delete) do
+        assert_raise(ArgumentError) { GR3.createslicemeshes(voxel_grid) }
+        assert_equal 1, deleted.size
+      end
+    end
+  end
+
   def test_surface_and_isosurface_helpers
     assert_nil GR3.surface([0, 1], [0, 1], [0, 1, 1, 0], 3)
 
