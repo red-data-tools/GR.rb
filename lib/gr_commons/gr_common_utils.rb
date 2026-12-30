@@ -103,18 +103,16 @@ module GRCommons
     end
 
     def inquiry(types)
-      case types
-      when Hash, Symbol
-        ptr = create_ffi_pointer(types)
-        yield(ptr)
-        read_ffi_pointer(ptr, types)
-      when Array
-        pts = types.map { |type| create_ffi_pointer(type) }
-        yield(*pts)
-        pts.zip(types).map { |pt, type| read_ffi_pointer(pt, type) }
-      else
+      multiple = types.is_a?(Array)
+      unless multiple || types.is_a?(Hash) || types.is_a?(Symbol)
         raise ArgumentError, 'Expected a type, an array descriptor, or a list of descriptors'
       end
+
+      descriptors = (multiple ? types : [types]).map { |descriptor| inquiry_type(descriptor) }
+      pointers = descriptors.map { |type, count, _| Fiddley::MemoryPointer.new(type, count || 1) }
+      yield(*pointers)
+      values = pointers.zip(descriptors).map { |pointer, (_, count, reader)| read_inquiry_value(pointer, count, reader) }
+      multiple ? values : values.first
     end
 
     def create_ffi_pointer(descriptor)
@@ -124,8 +122,13 @@ module GRCommons
 
     def read_ffi_pointer(pointer, descriptor)
       _, count, reader = inquiry_type(descriptor)
+      read_inquiry_value(pointer, count, reader)
+    end
+
+    def read_inquiry_value(pointer, count, reader)
       count ? pointer.public_send(reader, count) : pointer.public_send(reader)
     end
+    private_class_method :read_inquiry_value
 
     def inquiry_type(descriptor)
       if descriptor.is_a?(Hash)

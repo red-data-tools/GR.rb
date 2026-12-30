@@ -132,6 +132,18 @@ class GRCommonsTest < Test::Unit::TestCase
     end
   end
 
+  def test_inquiry_uses_the_descriptors_validated_before_yielding
+    counts = { int: 2 }
+    descriptors = [counts, :double]
+    result = @utils.send(:inquiry, descriptors) do |ints, double|
+      ints.write_array_of_int([1, 2])
+      double.write_double(2.5)
+      counts[:int] = 3
+      descriptors.pop
+    end
+    assert_equal [[1, 2], 2.5], result
+  end
+
   def test_inquiry_with_empty_output_array
     result = @utils.send(:inquiry, int: 0) do |pointer|
       assert_equal 0, pointer.size
