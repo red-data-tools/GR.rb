@@ -680,15 +680,28 @@ module GR3
     # @!method getsurfaceoption
     #   @return [Integer]
 
-    # @param data [NArray] 3D narray array containing the voxel data
+    # @param data [NArray] cubic voxel grid with at least two samples per axis
     # @param isovalue [Float] isovalue at which the surface will be created
     # @param color [Array, NArray] the color of the surface
     # @param strides [Array, NArray] the strides in each direction
     def isosurface(data, isovalue = 0.5, color = nil, strides = nil)
-      nx, ny, nz = data.shape
+      shape = data.shape
+      validate_isosurface_dimensions(shape)
       color ||= [1.0, 1.0, 1.0]
-      strides = GRCommons::GRCommonUtils.checked_int(strides) if strides
-      super(nx, ny, nz, data, isovalue, color, strides)
+      if strides
+        strides = GRCommons::GRCommonUtils.checked_int(strides)
+        axis_strides = strides.unpack('l*')
+        if axis_strides.length != 3 || axis_strides.any? { |stride| stride <= 0 } ||
+           (shape.first - 1) * axis_strides.sum >= data.size
+          raise ArgumentError, 'Expected three positive strides within the voxel buffer'
+        end
+      end
+      super(*shape, data, isovalue, color, strides)
+    end
+
+    def gr3_isosurface(nx, ny, nz, data, isovalue, color, strides)
+      validate_isosurface_dimensions([nx, ny, nz])
+      super
     end
 
     # Creates meshes for slices through the given data, using the current GR
@@ -876,6 +889,13 @@ module GR3
     end
 
     private
+
+    def validate_isosurface_dimensions(shape)
+      # gr3_isosurface uses nx as the loop bound for all three axes.
+      if shape.length != 3 || shape.uniq.length != 1 || !shape.first.is_a?(Integer) || shape.first < 2
+        raise ArgumentError, 'Expected a cubic grid with at least two voxels per axis'
+      end
+    end
 
     # GR3 frees the buffers passed to its no-copy functions.
     def ruby_mesh_buffers?(*buffers)

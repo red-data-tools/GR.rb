@@ -246,6 +246,17 @@ class GR3Test < Test::Unit::TestCase
     assert(default_image == explicit_image, 'Default and explicit contiguous strides should render the same image')
   end
 
+  def test_isosurface_rejects_shapes_and_strides_the_native_renderer_cannot_read
+    draw = ->(*) { flunk 'The native isosurface renderer received an unsupported grid' }
+    with_ffi_stub(:gr3_isosurface, draw) do
+      assert_raise(ArgumentError) { GR3.isosurface(Numo::SFloat.zeros(2, 3, 4)) }
+      assert_raise(ArgumentError) { GR3.isosurface(Numo::SFloat.zeros(2, 2, 2, 2)) }
+      assert_raise(ArgumentError) { GR3.isosurface(Numo::SFloat.zeros(1, 1, 1)) }
+      assert_raise(ArgumentError) { GR3.isosurface(Numo::SFloat.zeros(2, 2, 2), 0.5, nil, [8, 2, 1]) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 3, 4, Numo::SFloat.zeros(2, 3, 4), 0.5, nil, nil) }
+    end
+  end
+
   def test_draw_molecule_with_default_and_explicit_attributes
     positions = [[-1, 0, 0], [1, 0, 1]]
     assert_nil GR3.drawmolecule(positions, nil, nil, nil, nil, nil, nil, true, 30, 45)

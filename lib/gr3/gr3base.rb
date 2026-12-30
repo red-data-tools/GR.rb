@@ -9,6 +9,7 @@ module GR3
     ARRAY_TYPES = {
       gr3_init: { 0 => :checked_int },
       gr3_createindexedmesh: { 6 => :checked_int },
+      gr3_isosurface: { 6 => :checked_int },
       gr_volume: VOLUME_ARRAY_TYPES,
       gr_volume_2pass: VOLUME_ARRAY_TYPES
     }.freeze
