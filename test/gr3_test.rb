@@ -110,6 +110,24 @@ class GR3Test < Test::Unit::TestCase
     assert_equal 0, GR3.init(attributes)
   end
 
+  def test_init_terminates_ruby_attribute_lists_before_calling_gr3
+    lists = []
+    init = ->(attributes) { lists << attributes.unpack('l*'); 0 }
+    width = GR3::IA_FRAMEBUFFER_WIDTH
+    last = GR3::IA_END_OF_LIST
+    with_ffi_stub(:gr3_init, init) do
+      assert_equal 0, GR3.init([])
+      assert_equal 0, GR3.init([width, 128])
+      assert_equal 0, GR3.gr3_init(Numo::Int32[width, 128, last])
+      assert_equal 0, GR3.init([width, 0])
+      assert_raise(ArgumentError) { GR3.init([width]) }
+    end
+    assert_equal [[last], [width, 128, last], [width, 128, last], [width, 0, last]], lists
+
+    GR3.terminate
+    assert_equal 0, GR3.init([width, 128])
+  end
+
   def test_indexed_mesh_lifecycle
     mesh = GR3.createindexedmesh(
       3, triangle_vertices, triangle_normals, triangle_colors, 3, [0, 1, 2]

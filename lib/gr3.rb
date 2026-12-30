@@ -121,9 +121,15 @@ module GR3
   class << self
     # This method initializes the gr3 context.
     #
-    # @!method init(attributes)
-    #   @param attributes [Array, NArray, Fiddle::Pointer, nil] initialization attributes
-    #   @return [Integer]
+    # @param attributes [Array, NArray, Fiddle::Pointer, nil] initialization attributes
+    # @return [Integer]
+    def init(attributes)
+      super(pack_init_attributes(attributes))
+    end
+
+    def gr3_init(attributes)
+      super(pack_init_attributes(attributes))
+    end
 
     # @!method free
 
@@ -898,6 +904,17 @@ module GR3
     end
 
     private
+
+    def pack_init_attributes(attributes)
+      return attributes unless attributes.is_a?(Array) || narray?(attributes)
+
+      packed = GRCommons::GRCommonUtils.checked_int(attributes)
+      packed.unpack('l*').each_slice(2) do |attribute, value|
+        return packed if attribute == IA_END_OF_LIST
+        raise ArgumentError, "Missing value for GR3 initialization attribute #{attribute}" if value.nil?
+      end
+      packed + [IA_END_OF_LIST].pack('l')
+    end
 
     def slice_draw_color(color)
       return color unless color.is_a?(Array) || narray?(color)
