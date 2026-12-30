@@ -222,30 +222,12 @@ module GR
     # linewidth and color index.
     #
     def polyline(x, y, linewidth = nil, line_z = nil)
-      # GR.jl - Multiple dispatch
       n = equal_length(x, y)
-      if linewidth.nil? && line_z.nil?
-        super(n, x, y)
-      else
-        linewidth ||= GR.inqlinewidth
-        linewidth = if linewidth.is_a?(Numeric)
-                      Array.new(n, (linewidth * 100).round)
-                    else
-                      raise ArgumentError if n != linewidth.length
+      return super(n, x, y) if linewidth.nil? && line_z.nil?
 
-                      linewidth.to_a.flatten.map { |i| (100 * i).round }
-                    end
-        line_z ||= inqcolor(inqlinecolorind)
-        color = if line_z.is_a?(Numeric)
-                  Array.new(n, line_z)
-                else
-                  raise ArgumentError if n != line_z.length
-
-                  to_rgb_color(line_z)
-                end
-        z = linewidth.to_a.zip(color).flatten # to_a : NArray
-        gdp(x, y, GDP_DRAW_LINES, z)
-      end
+      widths = gdp_sizes(linewidth || inqlinewidth, n)
+      colors = gdp_colors(line_z || inqcolor(inqlinecolorind), n)
+      gdp(x, y, GDP_DRAW_LINES, widths.zip(colors).flatten)
     end
 
     # Draw marker symbols centered at the given data points.
@@ -260,30 +242,12 @@ module GR
     # marker size scale factor and color index.
     #
     def polymarker(x, y, markersize = nil, marker_z = nil)
-      # GR.jl - Multiple dispatch
       n = equal_length(x, y)
-      if markersize.nil? && marker_z.nil?
-        super(n, x, y)
-      else
-        markersize ||= GR.inqmarkersize
-        markersize = if markersize.is_a?(Numeric)
-                       Array.new(n, (markersize * 100).round)
-                     else
-                       raise ArgumentError if n != markersize.length
+      return super(n, x, y) if markersize.nil? && marker_z.nil?
 
-                       markersize.to_a.flatten.map { |i| (100 * i).round }
-                     end
-        marker_z ||= inqcolor(inqmarkercolorind)
-        color = if marker_z.is_a?(Numeric)
-                  Array.new(n, marker_z)
-                else
-                  raise ArgumentError if n != marker_z.length
-
-                  to_rgb_color(marker_z)
-                end
-        z = markersize.to_a.zip(color).flatten # to_a : NArray
-        gdp(x, y, GDP_DRAW_MARKERS, z)
-      end
+      sizes = gdp_sizes(markersize || inqmarkersize, n)
+      colors = gdp_colors(marker_z || inqcolor(inqmarkercolorind), n)
+      gdp(x, y, GDP_DRAW_MARKERS, sizes.zip(colors).flatten)
     end
 
     # Draw a text at position `x`, `y` using the current text attributes.
@@ -2620,6 +2584,20 @@ module GR
     end
 
     private
+
+    def gdp_sizes(size, count)
+      return Array.new(count, (size * 100).round) if size.is_a?(Numeric)
+      raise ArgumentError unless size.length == count
+
+      size.to_a.flatten.map { |value| (100 * value).round }
+    end
+
+    def gdp_colors(color, count)
+      return Array.new(count, color) if color.is_a?(Numeric)
+      raise ArgumentError unless color.length == count
+
+      to_rgb_color(color)
+    end
 
     def with_gr_buffer(buffer)
       yield
