@@ -58,8 +58,11 @@ class JupyterSupportTest < Test::Unit::TestCase
   end
 
   def test_show_can_return_data_without_displaying_it
-    with_output('png', 'png', 'raw-png') do
-      assert_equal 'raw-png', @host.show(false)
+    png = "\x89PNG\r\n\x1a\n".b
+    with_output('png', 'png', png) do
+      output = @host.show(false)
+      assert_equal png, output
+      assert_equal Encoding::BINARY, output.encoding
       assert_empty IRuby.displays
     end
   end

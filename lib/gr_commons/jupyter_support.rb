@@ -30,7 +30,8 @@ module GRCommons
       return unless File.file?(path)
 
       if mime
-        data = File.read(path)
+        data = File.binread(path)
+        data.force_encoding(Encoding::UTF_8) if extension == 'svg'
         IRuby.display(data, mime: mime) if display
       else
         require 'base64'
