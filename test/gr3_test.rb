@@ -71,6 +71,13 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [1, [position], [color.to_a]], GR3.getlightsources(1)
   end
 
+  def test_getlightsources_can_count_lights_without_reading_them
+    GR3.setlightsources(2, [0, 0, 1, 0, 1, 0], [1, 0, 0, 0, 1, 0])
+
+    assert_equal [2, [], []], GR3.getlightsources(0)
+    assert_equal [1, [[0, 0, 1]], [[1, 0, 0]]], GR3.getlightsources(1)
+  end
+
   def test_cameraprojectionparameters
     GR3.setcameraprojectionparameters(45.0, 0.1, 100.0)
     vfov, znear, zfar = GR3.getcameraprojectionparameters

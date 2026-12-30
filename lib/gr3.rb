@@ -656,8 +656,11 @@ module GR3
 
     # @!method setlightsources
 
-    # @return [Integer]
+    # @param max_num_lights [Integer] maximum number of lights to read, or zero to count them
+    # @return [Array] light count, positions, and colors
     def getlightsources(max_num_lights = 16)
+      return [super(0, nil, nil), [], []] if 0.eql?(max_num_lights)
+
       positions = GRCommons::Fiddley::MemoryPointer.new(:float, max_num_lights * 3)
       colors = GRCommons::Fiddley::MemoryPointer.new(:float, max_num_lights * 3)
       num_lights = super(max_num_lights, positions, colors)
