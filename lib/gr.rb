@@ -2555,11 +2555,7 @@ module GR
     end
 
     # @return [Integer]
-    def startlistener
-      inquiry_int do |ret|
-        super(ret)
-      end
-    end
+    # @!method startlistener
 
     # @!method setmathfont
 
