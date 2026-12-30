@@ -308,6 +308,9 @@ class GRTest < Test::Unit::TestCase
     GR.setcolormap(3)
     assert_equal [0, 1_081_558, 16_514_815], GR.to_rgb_color([1, 2, 3])
     assert_equal Numo::Int32[0, 1_081_558, 16_514_815], GR.to_rgb_color(Numo::Int32[1, 2, 3])
+    colors = GR.to_rgb_color(Numo::UInt8[1, 2, 3])
+    assert_equal [0, 1_081_558, 16_514_815], colors.to_a
+    assert_equal [[0, 1_081_558, 16_514_815]], GR.to_rgb_color(Numo::UInt8[[1, 2, 3]]).to_a
   end
 
   def test_polyline_variants
@@ -351,6 +354,24 @@ class GRTest < Test::Unit::TestCase
       end
       attributes = File.read(path).scan(/datrec="([^"]*)"/).flatten
       assert_equal ["200 #{line_rgb} 200 #{line_rgb}", "200 #{marker_rgb} 200 #{marker_rgb}"], attributes
+    end
+  end
+
+  def test_gdp_sizes_keep_their_precision_across_input_types
+    Dir.mktmpdir do |directory|
+      path = File.join(directory, 'sizes.xml')
+      x = y = [0, 1]
+      GR.begingraphics(path)
+      begin
+        GR.polyline(x, y, Numo::UInt8[2, 3], 0)
+        GR.polymarker(x, y, Numo::UInt8[2, 3], 0)
+        GR.polyline(x, y, 0.019, 0)
+        GR.polymarker(x, y, 0.019, 0)
+      ensure
+        GR.endgraphics
+      end
+      attributes = File.read(path).scan(/datrec="([^"]*)"/).flatten
+      assert_equal ['200 0 300 0', '200 0 300 0', '2 0 2 0', '2 0 2 0'], attributes
     end
   end
 

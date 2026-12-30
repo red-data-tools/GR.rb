@@ -229,11 +229,11 @@ module GR
       else
         linewidth ||= GR.inqlinewidth
         linewidth = if linewidth.is_a?(Numeric)
-                      Array.new(n, linewidth * 100)
+                      Array.new(n, (linewidth * 100).round)
                     else
                       raise ArgumentError if n != linewidth.length
 
-                      linewidth.map { |i| (100 * i).round }
+                      linewidth.to_a.flatten.map { |i| (100 * i).round }
                     end
         line_z ||= inqcolor(inqlinecolorind)
         color = if line_z.is_a?(Numeric)
@@ -267,11 +267,11 @@ module GR
       else
         markersize ||= GR.inqmarkersize
         markersize = if markersize.is_a?(Numeric)
-                       Array.new(n, markersize * 100)
+                       Array.new(n, (markersize * 100).round)
                      else
                        raise ArgumentError if n != markersize.length
 
-                       markersize.map { |i| (100 * i).round }
+                       markersize.to_a.flatten.map { |i| (100 * i).round }
                      end
         marker_z ||= inqcolor(inqmarkercolorind)
         color = if marker_z.is_a?(Numeric)
@@ -2291,10 +2291,14 @@ module GR
       zmin, zmax = z.minmax
       return Array.new(z.length, 0) if zmax == zmin
 
-      z.map  do |i|
+      values = narray?(z) ? z.to_a.flatten : z
+      colors = values.map do |i|
         zi = (i - zmin) / (zmax - zmin).to_f
         inqcolor(1000 + (zi * 255).round)
       end
+      return colors unless narray?(z)
+
+      Numo::Int32.cast(colors).reshape(*z.shape)
     end
 
     # Define the border width of subsequent path output primitives.
