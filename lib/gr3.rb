@@ -686,7 +686,7 @@ module GR3
     # @param data [Array, NArray] cubic voxel grid with at least two samples per axis
     # @param isovalue [Float] isovalue at which the surface will be created
     # @param color [Array, NArray] the color of the surface
-    # @param strides [Array, NArray] the strides in each direction
+    # @param strides [Array, NArray] voxel strides within the cubic grid (no padding)
     def isosurface(data, isovalue = 0.5, color = nil, strides = nil)
       shape = grid_shape(data, 3)
       validate_isosurface_dimensions(shape)
@@ -1064,21 +1064,37 @@ module GR3
     end
 
     def isosurface_buffers(size, data, color, strides)
-      strides = checked_int(strides) if strides.is_a?(Array) || narray?(strides)
-      voxel_count = case strides
-                    when nil then size**3
-                    when String
-                      axis_strides = strides.unpack('i!*')
-                      unless strides.bytesize == 3 * Fiddle::SIZEOF_INT && axis_strides.all?(&:positive?)
-                        raise ArgumentError, 'Expected three positive strides'
-                      end
+      strides = pack_isosurface_strides(strides)
+      voxel_count = size**3
+      if strides
+        axis_strides = strides.unpack('i!*')
+        unless strides.bytesize == 3 * Fiddle::SIZEOF_INT && axis_strides.all?(&:positive?)
+          raise ArgumentError, 'Expected three positive strides'
+        end
 
-                      (size - 1) * axis_strides.sum + 1
-                    else
-                      # A caller supplying a native stride pointer must size the voxel buffer.
-                      0
-                    end
+        # GR3 applies these strides to its own unpadded voxel buffer as well.
+        used_voxels = (size - 1) * axis_strides.sum + 1
+        raise ArgumentError, 'Isosurface strides exceed the cubic grid size' if used_voxels > voxel_count
+
+        voxel_count = used_voxels
+      end
       [pack_float_buffer(data, voxel_count, 'data'), pack_float_buffer(color, 3, 'color'), strides]
+    end
+
+    def pack_isosurface_strides(strides)
+      return checked_int(strides) if strides.is_a?(Array) || narray?(strides)
+
+      strides = strides.to_gr if strides.respond_to?(:to_gr)
+      return strides if strides.nil? || strides.is_a?(String)
+
+      pointer = strides.respond_to?(:to_ptr) ? strides.to_ptr : strides
+      pointer = Fiddle::Pointer[pointer] unless pointer.is_a?(Fiddle::Pointer)
+      return if pointer.null?
+
+      bytes = 3 * Fiddle::SIZEOF_INT
+      raise ArgumentError, 'Expected three positive strides' if pointer.size.positive? && pointer.size < bytes
+
+      pointer[0, bytes]
     end
 
     # GR3 frees the buffers passed to its no-copy functions.

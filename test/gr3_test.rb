@@ -417,6 +417,11 @@ class GR3Test < Test::Unit::TestCase
 
     assert(explicit_image.each_slice(4).any? { |_, _, _, alpha| alpha.positive? })
     assert(default_image == explicit_image, 'Default and explicit contiguous strides should render the same image')
+
+    strides = GRCommons::Fiddley::MemoryPointer.new(:int, 3)
+    strides.write_array_of_int([4, 2, 1])
+    GR3.gr3_isosurface(2, 2, 2, data, 0.5, [1, 1, 1], strides)
+    assert_equal explicit_image, GR3.getimage(32, 32)
   end
 
   def test_isosurface_rejects_shapes_and_strides_the_native_renderer_cannot_read
@@ -440,6 +445,18 @@ class GR3Test < Test::Unit::TestCase
       assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, [1].pack('f*'), nil) }
       assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, nil, [4, 2].pack('i!*')) }
       assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, grid, 0.5, nil, [8, 2, 1]) }
+    end
+  end
+
+  def test_isosurface_rejects_strides_that_overrun_the_native_buffer_even_with_padded_data
+    draw = ->(*) { flunk 'The native isosurface renderer received strides for a padded grid' }
+    padded_data = Array.new(12, 0.0)
+    strides = GRCommons::Fiddley::MemoryPointer.new(:int, 3)
+    strides.write_array_of_int([8, 2, 1])
+
+    with_ffi_stub(:gr3_isosurface, draw) do
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, padded_data, 0.5, nil, [8, 2, 1]) }
+      assert_raise(ArgumentError) { GR3.gr3_isosurface(2, 2, 2, padded_data, 0.5, nil, strides) }
     end
   end
 
