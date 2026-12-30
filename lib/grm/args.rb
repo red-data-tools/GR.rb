@@ -33,10 +33,7 @@ module GRM
 
     class << self
       def try_convert(value)
-        case value
-        when Hash
-          new(**value)
-        end
+        new(**value) if value.is_a?(Hash)
       end
     end
 
@@ -83,11 +80,7 @@ module GRM
 
     def clear
       GRM.args_clear(to_gr)
-      @children.each_value { |children| children.each { |child| child.invalidate } }
-      @children.clear
-      @kind = nil
-      @series_kind = nil
-      @numeric_inputs.clear
+      reset_values
       nil
     end
 
@@ -117,18 +110,15 @@ module GRM
     def inherit_bin_counts(enabled)
       return 1 if @inherited_bin_counts == enabled
 
-      theta = @numeric_inputs['theta']
       as_double = !enabled && GRM.args_contains(@args, 'bin_counts') == 0
-      return 0 if theta && write_numeric_array('theta', theta, as_double: as_double) != 1
+      return 0 unless repack_theta(as_double: as_double) == 1
 
       @inherited_bin_counts = enabled
       1
     end
 
     def invalidate
-      @children.each_value { |children| children.each { |child| child.invalidate } }
-      @children.clear
-      @numeric_inputs.clear
+      reset_values
       @args = nil
       @parent = nil
     end
@@ -138,8 +128,7 @@ module GRM
       return if @kind == kind
 
       @kind = kind
-      colors = @numeric_inputs['c']
-      write_numeric_array('c', colors) if colors
+      repack_colors
       apply_series_kinds(@children.fetch('series', []))
     end
 
@@ -147,6 +136,14 @@ module GRM
 
     def initialize_copy(_other)
       raise TypeError, 'GRM::Args cannot be copied'
+    end
+
+    def reset_values
+      @children.each_value { |children| children.each { |child| child.invalidate } }
+      @children.clear
+      @numeric_inputs.clear
+      @kind = nil
+      @series_kind = nil
     end
 
     def push_string(key, value)
@@ -158,8 +155,7 @@ module GRM
       when 'series_kind'
         if @series_kind != value
           @series_kind = value.dup
-          colors = @numeric_inputs['c']
-          write_numeric_array('c', colors) if colors
+          repack_colors
         end
       end
 
@@ -167,10 +163,14 @@ module GRM
     end
 
     def apply_series_kinds(series)
-      kinds = Array(@kind)
       series.each_with_index do |child, index|
-        child.plot_kind = kinds[index] || kinds.first
+        child.plot_kind = series_kind_at(index)
       end
+    end
+
+    def series_kind_at(index)
+      kinds = Array(@kind)
+      kinds[index] || kinds.first
     end
 
     def push_args(key, value)
@@ -196,9 +196,8 @@ module GRM
       return value if value.is_a?(Args)
       return Args.new(**value) unless key == 'series'
 
-      kinds = Array(@kind)
       Args.new.tap do |child|
-        child.push_initial_values(value, inherited_kind: kinds[index] || kinds.first)
+        child.push_initial_values(value, inherited_kind: series_kind_at(index))
       end
     end
 
@@ -232,8 +231,7 @@ module GRM
       series = @children.fetch('series', [])
       enabled = !count.nil? || @inherited_bin_counts
       series.each { |child| child.validate_bin_counts } if enabled
-      theta = @numeric_inputs['theta']
-      return 0 if theta && write_numeric_array('theta', theta, as_double: !enabled) != 1
+      return 0 unless repack_theta(as_double: !enabled) == 1
       return 0 unless series.all? { |child| child.inherit_bin_counts(enabled) == 1 }
 
       if count
@@ -340,6 +338,18 @@ module GRM
       raise ArgumentError, "Expected numeric values for key '#{key}'"
     end
 
+    def repack_colors
+      colors = @numeric_inputs['c']
+      write_numeric_array('c', colors) if colors
+    end
+
+    def repack_theta(as_double:)
+      theta = @numeric_inputs['theta']
+      return 1 unless theta
+
+      write_numeric_array('theta', theta, as_double: as_double)
+    end
+
     def write_numeric_array(key, values, as_double: double_array?(key, values))
       raise ArgumentError, "Expected an RGB triplet for key '#{key}'" if COLOR_KEYS.include?(key) && values.size != 3
 
@@ -362,7 +372,7 @@ module GRM
 
       # Bar and pie charts also accept integer color indices in c.
       if key == 'c'
-        kind = @series_kind || Array(@kind).first
+        kind = @series_kind || series_kind_at(0)
         return true if %w[imshow isosurface volume scatter scatter3].include?(kind)
       end
 
