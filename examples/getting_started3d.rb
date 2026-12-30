@@ -13,7 +13,6 @@ z = []
   y << i**2 * Math.cos(i * Math::PI / 10.0) / 100.0
 
   GR.plot3(x, y, z, title: "i = #{i}")
-  GR.updatews
   sleep 0.005
 end
 gets

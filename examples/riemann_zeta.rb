@@ -6,8 +6,8 @@
 # by (c)sikino
 
 require 'cmath'
+ENV['GKS_WSTYPE'] ||= 'gksqt'
 require 'gr/plot'
-ENV['GKS_WSTYPE'] = 'gksqt'
 
 PI       = Math::PI
 Q        = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
@@ -63,18 +63,16 @@ def combinations(n, k)
 end
 
 def zeta_binomial(z)
-  n = 1
-  prev = Complex(0)
+  n = 0
   sum = Complex(0)
   loop do
-    add = (1..n).inject(Complex(n)) do |s, k|
+    add = (1..n).inject(Complex(1)) do |s, k|
       s + combinations(n, k) * ((-1)**k) / ((k + 1.0)**z)
     end / (2**(n + 1))
     sum += add
-    break if (add - prev).abs2 < EPSILON
+    break if add.abs2 < EPSILON
 
     n += 1
-    prev = add
   end
   sum / (1.0 - (2**(1.0 - z)))
 end
@@ -85,7 +83,7 @@ def zeta(z)
   when Complex(1.0)
     Float::NAN
   when Complex(0.0)
-    Complex(0.5)
+    Complex(-0.5)
   when Complex(-1.0)
     Complex(-1.0 / 12.0)
   else
@@ -99,19 +97,13 @@ end
 
 # ζ(z): Re(z)[-15.0,  5.0], Im(z)[-20.0, 20.0]
 
-xs = []
-ys = []
-zs = []
-
--15.step(5, 0.1) do |r|
-  -20.step(20, 0.1) do |i|
+xs = (-150..50).map { |i| i / 10.0 }
+ys = (-200..200).map { |i| i / 10.0 }
+zs = ys.map do |i|
+  xs.map do |r|
     z = zeta(Complex(r, i))
     puts format("%.1f\t%.1f\t%e\t%e\t%e\n", r, i, z.real, z.imag, z.abs)
-    next if z.real.nan?
-
-    xs << r
-    ys << i
-    zs << z
+    z
   end
 end
 
@@ -120,11 +112,17 @@ end
   [:imag, 'Im\(\zeta\(s\)\)'],
   [:abs, '|\zeta\(s\)|']
 ].each do |part, zlabel|
+  lower = part == :abs ? 0 : -2
+  values = zs.map do |row|
+    row.map do |z|
+      z.real.nan? ? Float::NAN : z.public_send(part).clamp(lower, 2)
+    end
+  end
   %i[contour contourf wireframe surface].each do |type|
     print "[#{part}] Now creating #{type} plot. Please wait..."
     time = Time.now
     GR.public_send(
-      type, xs, ys, zs.map { |z| z.public_send(part).clamp(0, 2) },
+      type, xs, ys, values,
       { title: "Riemann zeta function - #{type}",
         figsize: [8, 6],
         rotation: 45,

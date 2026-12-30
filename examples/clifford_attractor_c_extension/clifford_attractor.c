@@ -25,7 +25,7 @@ VALUE calc(VALUE self, VALUE m)
   x_arr = rb_ary_new2(n);
   y_arr = rb_ary_new2(n);
 
-  for(int i = 0; i++, i < n;){
+  for (int i = 0; i < n; i++) {
     x_new = (sin(a * y_old) + c * cos(a * x_old)) * cos(s);
     y_new = (sin(b * x_old) + d * cos(b * y_old)) * cos(s);
     rb_ary_push(x_arr, DBL2NUM(x_old));

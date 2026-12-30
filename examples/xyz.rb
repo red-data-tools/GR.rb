@@ -3,9 +3,6 @@
 
 # ruby xyz.rb -o dna.mov -r2 -s 100 -t DNA assets/dna.xyz
 
-require 'gr'
-require 'gr3'
-require 'numo/narray'
 require 'optparse'
 
 # command line options
@@ -21,21 +18,26 @@ OptionParser.new do |opt|
   opt.on('-r', '--radius VALUE', Float) { |v| options[:radius] = v }
   opt.on('-s', '--size VALUE', Integer) { |v| options[:size] = v }
   opt.on('-t', '--title TITLE', String) { |v| options[:title] = v }
-  if ARGV.empty?
+  opt.parse!(ARGV)
+  unless ARGV.size == 1
     warn opt.help
     exit 1
   end
-  opt.parse!(ARGV)
-  options[:title] ||= ARGV[0]
 end
+
+path = ARGV.fetch(0)
+options[:title] ||= path
+ENV['GKS_WSTYPE'] ||= '100' if options[:save_path]
+require 'gr'
+require 'gr3'
 
 # read xyz file format
 
-data = readlines
-nrows = data.shift.to_i
-puts data.shift
-data = data.take(nrows)
-data.map! { |row| row.split(/\s+/) }
+data = File.open(path) do |file|
+  nrows = Integer(file.readline, 10)
+  puts file.readline
+  Array.new(nrows) { file.readline.split }
+end
 
 positions = data.map { |row| row[1..3].map(&:to_f) }
 atoms     = data.map { |row| row[0] }.map { |a| GR3::ATOM_NUMBERS[a.upcase] }

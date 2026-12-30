@@ -3,12 +3,12 @@
 require 'gr/plot'
 require 'numo/narray'
 
-x = Numo::DComplex.new(314).seq / 100
+x = Numo::DFloat.linspace(0, Math::PI, 315)
 w = x * Numo::NMath.exp(-2 * x * 1i)
 
-GR.plot(w.real, w.imag, nil, x.abs, linewidth: 10,
-                                    title: "\$f(x) = xe^{-2xi} \\forall x \\in [0,\\pi]\$",
-                                    xlabel: "\$\\Re e\\{f(x)\\}\$",
-                                    ylabel: "\$\\Im e\\{f(x)\\}\$")
+GR.plot(w.real, w.imag, nil, x.to_a, linewidth: 10,
+                                   title: 'f(x) = xe^{-2xi}, 0 ≤ x ≤ π',
+                                   xlabel: 'Re f(x)',
+                                   ylabel: 'Im f(x)')
 
 gets

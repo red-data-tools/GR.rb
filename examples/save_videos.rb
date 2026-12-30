@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
-# configure video
-ENV['GKS_WSTYPE']     = 'mp4'
-ENV['GKS_VIDEO_OPTS'] = '600x450@25@2x' # video size
+# The output workstations are opened by beginprint.
+ENV['GKS_WSTYPE'] = '100'
+ENV['GKS_VIDEO_OPTS'] = '600x450@25'
 
 require 'gr/plot'
 require 'fileutils'
@@ -27,20 +27,18 @@ GR.beginprint('savefig/video.mov')
 
 epoch.times do |i|
   GR.plot3(x[0..i], y[0..i], z[0..i], title: "i = #{i}")
-  GR.updatews
 end
 
 # stop
 GR.endprint
 
 # configure video size
-ENV['GKS_VIDEO_OPTS'] = '360x240@25@2x'
+ENV['GKS_VIDEO_OPTS'] = '360x240@25'
 
 # You can use block
 GR.beginprint('savefig/video.mp4') do
   epoch.times do |j|
     i = epoch - j - 1
     GR.plot3(x[0..i], y[0..i], z[0..i], title: "i = #{i}")
-    GR.updatews
   end
 end

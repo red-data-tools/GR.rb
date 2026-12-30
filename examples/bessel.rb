@@ -10,7 +10,7 @@ sz = 150
 x = Numo::DFloat.new(sz).seq(1) / sz * 30
 
 [
-  ['Regular Cylindrical Bessel Functions', :bessel_Jn, 'bessel K', {}],
+  ['Regular Cylindrical Bessel Functions', :bessel_Jn, 'bessel J', {}],
   ['Irregular Cylindrical Bessel Functions', :bessel_Yn, 'bessel Y', { ylim: [-2, 1] }],
   ['Regular Modified Cylindrical Bessel Functions', :bessel_In, 'bessel I', { xlog: true, ylog: true }],
   ['Irregular Modified Cylindrical Bessel Functions', :bessel_Kn, 'bessel K', { xlog: true, ylog: true }],

@@ -4,7 +4,7 @@ require 'gr'
 require 'numo/narray'
 
 def mandel(c, iters)
-  output = Numo::UInt8.zeros(c.shape)
+  output = Numo::UInt32.zeros(c.shape)
   z = Numo::DComplex.zeros(c.shape)
   iters.times do |i|
     notdone = (z.real * z.real + z.imag * z.imag < 4.0)
@@ -12,7 +12,7 @@ def mandel(c, iters)
     z[notdone] = z[notdone]**2 + c[notdone]
   end
   output[output.eq(iters - 1)] = 0
-  output
+  Numo::UInt8.cast(output * 255 / (iters - 1))
 end
 
 def create_fractal(min_x, max_x, min_y, max_y, image, iters)
