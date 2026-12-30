@@ -238,7 +238,6 @@ module GRM
         store('bin_counts', 'i', :int, count)
       else
         GRM.args_remove(@args, 'bin_counts')
-        release_children('bin_counts')
         1
       end
     end
