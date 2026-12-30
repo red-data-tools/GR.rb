@@ -907,21 +907,24 @@ module GR3
     end
 
     def _preprocess_createslicemesh(grid, step, offset)
+      unless narray?(grid) && grid.ndim == 3 && grid.size.positive?
+        raise ArgumentError, 'Expected a nonempty three-dimensional voxel grid'
+      end
+
       grid = voxel_grid_to_uint16(grid)
 
       # step & offset
       nx, ny, nz = grid.shape
+      intervals = grid.shape.map { |size| size - 1 }
+      step = step.to_a if step
+      offset = offset.to_a if offset
       if step.nil? && offset.nil?
-        step = [2.0 / (nx - 1), 2.0 / (ny - 1), 2.0 / (nz - 1)]
-        offset = [-1.0, -1.0, -1.0]
+        step = intervals.map { |count| count.zero? ? 0.0 : 2.0 / count }
+        offset = intervals.map { |count| count.zero? ? 0.0 : -1.0 }
       elsif offset.nil?
-        offset = [-step[0] * (nx - 1) / 2.0,
-                  -step[1] * (ny - 1) / 2.0,
-                  -step[2] * (nz - 1) / 2.0]
+        offset = intervals.zip(step).map { |count, spacing| -spacing * count / 2.0 }
       elsif step.nil?
-        step = [-offset[0] * 2.0 / (nx - 1),
-                -offset[1] * 2.0 / (ny - 1),
-                -offset[2] * 2.0 / (nz - 1)]
+        step = intervals.zip(offset).map { |count, origin| count.zero? ? 0.0 : -2.0 * origin / count }
       end
 
       step_x, step_y, step_z = step

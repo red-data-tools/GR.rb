@@ -304,6 +304,28 @@ class GR3Test < Test::Unit::TestCase
     assert_equal [2.0, 4.0, 6.0], with_offset[7, 3]
   end
 
+  def test_slice_preprocessing_keeps_geometry_finite_for_a_singleton_axis
+    grid = Numo::UInt16.zeros(1, 2, 3)
+    values = GR3.send(:_preprocess_createslicemesh, grid, nil, nil)
+    assert_equal [0.0, 2.0, 1.0, 0.0, -1.0, -1.0], values.last(6)
+
+    values = GR3.send(:_preprocess_createslicemesh, grid, nil, Numo::DFloat[-2, -1, -1])
+    assert_equal [0.0, 2.0, 1.0, -2.0, -1.0, -1.0], values.last(6)
+
+    mesh = GR3.createxslicemesh(grid)
+    assert_kind_of Integer, mesh
+  ensure
+    GR3.deletemesh(mesh) if mesh
+  end
+
+  def test_slice_preprocessing_requires_a_nonempty_three_dimensional_grid
+    [[2, 2], [2, 2, 2, 2], [0, 2, 2]].each do |shape|
+      assert_raise(ArgumentError) do
+        GR3.send(:_preprocess_createslicemesh, Numo::UInt16.zeros(*shape), nil, nil)
+      end
+    end
+  end
+
   def test_slice_preprocessing_scales_float_values_without_mutating_the_grid
     grid = Numo::DFloat[[[-0.5, 0.5], [1, 2]], [[0, 0.25], [0.75, 1]]]
     original = grid.to_a
