@@ -40,8 +40,7 @@
 #
 # Fiddley is Ruby-FFI compatible API layer for Fiddle.
 #
-# The GR module works without Numo::NArray.
-# GR3 and GR::Plot depends on numo-narray.
+# GR accepts Ruby arrays and optionally accepts Numo::NArray inputs.
 #
 # This is a procedural interface to the GR plotting library,
 # https://github.com/sciapp/gr

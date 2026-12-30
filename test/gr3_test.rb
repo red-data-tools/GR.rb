@@ -2,6 +2,7 @@
 
 require_relative 'test_helper'
 require_relative '../lib/gr3'
+require 'open3'
 
 class GR3Test < Test::Unit::TestCase
   def setup
@@ -372,6 +373,7 @@ class GR3Test < Test::Unit::TestCase
       [[2, 2], [2, 2, 2, 2], [0, 2, 2]].each do |shape|
         assert_raise(ArgumentError) { GR3.volume(Numo::SFloat.zeros(*shape), GR3::VOLUME_MIP) }
       end
+      assert_raise(ArgumentError) { GR3.volume([[[0, 1], [1]]], GR3::VOLUME_MIP) }
     end
 
     volume = lambda do |nx, ny, nz, values, algorithm, dmin, dmax|
@@ -383,6 +385,26 @@ class GR3Test < Test::Unit::TestCase
     with_ffi_stub(:gr_volume, volume) do
       assert_equal [0, 5], GR3.volume([[[0, 1, 2], [3, 4, 5]]], GR3::VOLUME_MIP)
     end
+  end
+
+  def test_gr3_runs_with_ruby_arrays_without_loading_numo
+    script = <<~'RUBY'
+      require 'gr3'
+
+      grid = [[[0, 0], [0, 0]], [[1, 1], [1, 1]]]
+      GR3.init(nil)
+      GR3.volume(grid, GR3::VOLUME_MIP)
+      GR3.isosurface(grid)
+      GR3.drawslicemeshes(grid)
+      GR3.drawmolecule([[0, 0, 0], [1, 0, 0]])
+      GR3.terminate
+
+      abort 'GR3 loaded Numo' if defined?(Numo)
+    RUBY
+
+    lib = File.expand_path('../lib', __dir__)
+    stdout, stderr, status = Open3.capture3(RbConfig.ruby, '-I', lib, '-e', script)
+    assert_predicate status, :success?, stdout + stderr
   end
 
   def test_isosurface_defaults_to_contiguous_voxel_strides

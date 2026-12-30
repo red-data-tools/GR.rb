@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'gr/plot'
+require 'numo/narray'
+
 DFloat = Numo::DFloat
 NMath = Numo::NMath
 

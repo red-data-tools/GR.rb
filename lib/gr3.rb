@@ -46,13 +46,6 @@
 #   * kojix2 did not want to write `GR3 = GR::GR3` or something.
 #   * This is a opinion of kojix2 and may be changed by future maintainers.
 #
-# @note
-#   GR3 uses Numo::NArray.
-#   * It is difficult to write GR3 modules with only Ruby arrays.
-#   * Numo::NArray has better performance and is easier to read.
-#   * Numo::NArray does not work with JRuby.
-#     * https://github.com/ruby-numo/numo-narray/issues/147
-#
 # This is a procedural interface to the GR3 in GR plotting library,
 # https://github.com/sciapp/gr
 module GR3
@@ -65,7 +58,6 @@ module GR3
   end
 
   require_relative 'gr_commons/gr_commons'
-  require 'numo/narray'
 
   # Platforms |  path
   # Windows   |  bin/libGR3.dll
@@ -462,7 +454,8 @@ module GR3
     # marching cubes algorithm.
     # Returns a mesh.
     #
-    # @param grid     [NArray]        3D narray array containing the voxel data
+    # @param grid     [Array, NArray] 3D voxel grid
+    #   Ruby grids use either unsigned 16-bit integers or real values normalized to 0–1.
     # @param step     [Array, NArray] voxel sizes in each direction
     # @param offset   [Array, NArray] coordinate origin in each direction
     # @param isolevel [Integer]       isovalue at which the surface will be created
@@ -596,11 +589,11 @@ module GR3
     def drawspins(positions, directions, colors = nil,
                   cone_radius = 0.4, cylinder_radius = 0.2,
                   cone_height = 1.0, cylinder_height = 1.0)
-      positions = Numo::SFloat.cast(positions)
-      directions = Numo::SFloat.cast(directions)
-      n, remainder = positions.size.divmod(3)
-      colors = colors.nil? ? Numo::SFloat.ones(n, 3) : Numo::SFloat.cast(colors)
-      unless remainder.zero? && directions.size == positions.size && colors.size == positions.size
+      positions = float(positions)
+      directions = float(directions)
+      n, remainder = positions.bytesize.divmod(3 * Fiddle::SIZEOF_FLOAT)
+      colors = float(colors || Array.new(n * 3, 1.0))
+      unless remainder.zero? && directions.bytesize == positions.bytesize && colors.bytesize == positions.bytesize
         raise ArgumentError, 'Expected three position, direction, and color components per spin'
       end
       return if n.zero?
@@ -616,24 +609,12 @@ module GR3
       # Setting default values later for now.
 
       positions = molecule_positions(positions)
-      return if positions.size.zero?
+      return if positions.empty?
 
-      n = positions.shape.first
-
-      colors = if colors.nil?
-                 Numo::SFloat.ones(n, 3)
-               else
-                 Numo::SFloat.cast(colors).reshape(n, 3)
-               end
-
-      radii = if radii.nil?
-                Numo::SFloat.new(n).fill(0.3)
-              else
-                Numo::SFloat.cast(radii).reshape(n)
-              end
-
-      bond_color ||= [0.8, 0.8, 0.8]
-      bond_color = Numo::SFloat.cast(bond_color).reshape(3)
+      n = positions.length
+      colors = molecule_components(colors || Array.new(3 * n, 1.0), 3 * n, 'color')
+      radii = molecule_components(radii || Array.new(n, 0.3), n, 'radius')
+      bond_color = molecule_components(bond_color || [0.8, 0.8, 0.8], 3, 'bond color')
       bond_delta ||= 1.0
       bond_radius ||= 0.1
 
@@ -646,7 +627,6 @@ module GR3
 
       return unless spins
 
-      spins = Numo::SFloat.cast(spins).reshape(n, 3)
       drawspins(positions, spins, colors)
     end
 
@@ -703,12 +683,12 @@ module GR3
     # @!method getsurfaceoption
     #   @return [Integer]
 
-    # @param data [NArray] cubic voxel grid with at least two samples per axis
+    # @param data [Array, NArray] cubic voxel grid with at least two samples per axis
     # @param isovalue [Float] isovalue at which the surface will be created
     # @param color [Array, NArray] the color of the surface
     # @param strides [Array, NArray] the strides in each direction
     def isosurface(data, isovalue = 0.5, color = nil, strides = nil)
-      shape = data.shape
+      shape = grid_shape(data, 3)
       validate_isosurface_dimensions(shape)
       color ||= [1.0, 1.0, 1.0]
       data, color, strides = isosurface_buffers(shape.first, data, color, strides)
@@ -727,7 +707,7 @@ module GR3
     # x nor y nor z are set, 0.5 will be used for all three.
     # Returns meshes for the yz-slice, the xz-slice and the xy-slice.
     #
-    # @param grid   [NArray]        3D narray array containing the voxel data
+    # @param grid   [Array, NArray] 3D voxel grid, in the format used by createisosurfacemesh
     # @param x      [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param y      [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param z      [Numeric]       the position of the slice through the xz-plane (0 to 1)
@@ -754,7 +734,7 @@ module GR3
     # the yz-slice.
     # Returns a mesh for the yz-slice.
     #
-    # @param grid   [NArray]        3D narray array containing the voxel data
+    # @param grid   [Array, NArray] 3D voxel grid
     # @param x      [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
@@ -771,7 +751,7 @@ module GR3
     # the xz-slice.
     # Returns a mesh for the xz-slice.
     #
-    # @param grid   [NArray]        3D narray array containing the voxel data
+    # @param grid   [Array, NArray] 3D voxel grid
     # @param y      [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
@@ -789,7 +769,7 @@ module GR3
     # the xy-slice.
     # Returns a mesh for the xy-slice.
     #
-    # @param grid   [NArray]        3D narray array containing the voxel data
+    # @param grid   [Array, NArray] 3D voxel grid
     # @param z      [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param step   [Array, NArray] voxel sizes in each direction
     # @param offset [Array, NArray] coordinate origin in each direction
@@ -804,7 +784,7 @@ module GR3
 
     # Draw a yz-slice through the given data, using the current GR colormap.
     #
-    # @param grid      [NArray]        3D narray array containing the voxel data
+    # @param grid      [Array, NArray] 3D voxel grid
     # @param x         [Numeric]       the position of the slice through the yz-plane (0 to 1)
     # @param step      [Array, NArray] voxel sizes in each direction
     # @param offset    [Array, NArray] coordinate origin in each direction
@@ -825,7 +805,7 @@ module GR3
 
     # Draw a xz-slice through the given data, using the current GR colormap.
     #
-    # @param grid      [NArray]        3D narray array containing the voxel data
+    # @param grid      [Array, NArray] 3D voxel grid
     # @param y         [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param step      [Array, NArray] voxel sizes in each direction
     # @param offset    [Array, NArray] coordinate origin in each direction
@@ -846,7 +826,7 @@ module GR3
 
     # Draw a xy-slice through the given data, using the current GR colormap.
     #
-    # @param grid      [NArray]        3D narray array containing the voxel data
+    # @param grid      [Array, NArray] 3D voxel grid
     # @param z         [Numeric]       the position of the slice through the xy-plane (0 to 1)
     # @param step      [Array, NArray] voxel sizes in each direction
     # @param offset    [Array, NArray] coordinate origin in each direction
@@ -870,7 +850,7 @@ module GR3
     # which positions they should go through the data. If neither x nor y nor
     # z are set, 0.5 will be used for all three.
     #
-    # @param grid [NArray] 3D narray array containing the voxel data
+    # @param grid [Array, NArray] 3D voxel grid
     # @param x         [Numeric]       the position of the slice through the yz-plane (0 to 1)
     # @param y         [Numeric]       the position of the slice through the xz-plane (0 to 1)
     # @param z         [Numeric]       the position of the slice through the xy-plane (0 to 1)
@@ -894,20 +874,42 @@ module GR3
     end
 
     def volume(data, algorithm)
-      data = Numo::DFloat.cast(data) if data.is_a? Array
-      unless narray?(data) && data.ndim == 3 && data.size.positive?
-        raise ArgumentError, 'Expected a nonempty three-dimensional volume'
-      end
+      shape = grid_shape(data, 3)
+      raise ArgumentError, 'Expected a nonempty three-dimensional volume' unless shape
 
-      nx, ny, nz = data.shape
       inquiry %i[double double] do |dmin, dmax|
         dmin.write_double(-1)
         dmax.write_double(-1)
-        super(nx, ny, nz, data, algorithm, dmin, dmax)
+        super(*shape, data, algorithm, dmin, dmax)
       end
     end
 
     private
+
+    def grid_shape(data, dimensions)
+      if narray?(data)
+        return data.shape if data.ndim == dimensions && !data.empty?
+
+        return
+      end
+
+      entry = data
+      shape = Array.new(dimensions) do
+        return unless entry.is_a?(Array) && !entry.empty?
+
+        length = entry.length
+        entry = entry.first
+        length
+      end
+      shape if grid_shape_matches?(data, shape, 0)
+    end
+
+    def grid_shape_matches?(entry, shape, axis)
+      return !entry.is_a?(Array) && !narray?(entry) if axis == shape.length
+
+      entry.is_a?(Array) && entry.length == shape[axis] &&
+        entry.all? { |child| grid_shape_matches?(child, shape, axis + 1) }
+    end
 
     def surface_buffers(nx, ny, x, y, z)
       unless [nx, ny].all? { |size| size.is_a?(Integer) && size.positive? }
@@ -944,26 +946,30 @@ module GR3
 
     def molecule_positions(positions)
       error = 'Expected three position components per atom'
-      if positions.is_a?(Array) && positions.any?(Array) &&
-         !positions.all? { |position| position.is_a?(Array) && position.length == 3 }
-        raise ArgumentError, error
+      if narray?(positions)
+        unless positions.ndim == 1 || (positions.ndim == 2 && positions.shape.last == 3)
+          raise ArgumentError, error
+        end
+      elsif positions.is_a?(Array) && positions.any?(Array)
+        raise ArgumentError, error unless grid_shape(positions, 2)&.last == 3
       end
 
-      positions = Numo::SFloat.cast(positions)
-      return positions if positions.ndim == 2 && positions.shape.last == 3
+      components = float(positions).unpack('f*')
+      raise ArgumentError, error unless (components.length % 3).zero?
 
-      if positions.ndim == 1 && (positions.size % 3).zero?
-        return positions if positions.size.zero?
+      components.each_slice(3).to_a
+    end
 
-        return positions.reshape(positions.size / 3, 3)
-      end
+    def molecule_components(data, count, name)
+      components = float(data).unpack('f*')
+      raise ArgumentError, "Expected #{count} #{name} components" unless components.length == count
 
-      raise ArgumentError, error
+      components
     end
 
     def molecule_has_bonds?(positions, bond_delta)
       bond_delta = [bond_delta].pack('f').unpack1('f')
-      return false unless bond_delta.positive? && positions.shape.first >= 2
+      return false unless bond_delta.positive? && positions.length >= 2
 
       # Match the tolerance used by GR3 when comparing squared distances.
       max_distance_squared = [bond_delta**2].pack('f').unpack1('f') - 0.001
@@ -971,7 +977,7 @@ module GR3
 
       cells = {}
       neighbor_offsets = [-1, 0, 1].repeated_permutation(3).to_a
-      positions.to_host.to_a.each do |x, y, z|
+      positions.each do |x, y, z|
         ix, iy, iz = [x, y, z].map { |coordinate| (coordinate / bond_delta).floor }
         neighbor_offsets.each do |dx, dy, dz|
           neighbors = cells[[ix + dx, iy + dy, iz + dz]]
@@ -992,29 +998,37 @@ module GR3
       tilt = tilt * Math::PI / 180
       sin_rotation, cos_rotation = Math.sin(rotation), Math.cos(rotation)
       sin_tilt, cos_tilt = Math.sin(tilt), Math.cos(tilt)
-      towards_camera = Numo::DFloat[sin_tilt * sin_rotation, sin_tilt * cos_rotation, cos_tilt]
+      towards_camera = [sin_tilt * sin_rotation, sin_tilt * cos_rotation, cos_tilt]
       up = [cos_tilt * sin_rotation, cos_tilt * cos_rotation, -sin_tilt]
       right = [cos_rotation, -sin_rotation, 0]
 
-      positions = Numo::DFloat.cast(positions)
-      center = (positions.min(axis: 0) + positions.max(axis: 0)) / 2
-      relative = positions - center
-      depth = (relative * towards_camera).sum(axis: 1)
-      horizontal = (relative * right).sum(axis: 1).abs
-      vertical = (relative * up).sum(axis: 1).abs
+      center = positions.transpose.map { |axis| axis.minmax.sum / 2.0 }
 
       fov = 45
       half_fov = fov * Math::PI / 360
       padding = 3.0
       # Keep each atom's sphere inside the horizontal and vertical planes of a square view.
-      radius_margin = radii / Math.sin(half_fov)
-      distance = [horizontal, vertical].map do |extent|
-        (depth + extent / Math.tan(half_fov) + radius_margin).max
-      end.max + padding
-      near = [distance - (depth + radii).max - padding, 0.1].max
-      far = distance - (depth - radii).min + padding
+      sin_half_fov = Math.sin(half_fov)
+      tan_half_fov = Math.tan(half_fov)
+      distance = -Float::INFINITY
+      closest = -Float::INFINITY
+      farthest = Float::INFINITY
+      positions.each_with_index do |position, i|
+        relative = position.zip(center).map { |coordinate, origin| coordinate - origin }
+        depth, horizontal, vertical = [towards_camera, right, up].map do |axis|
+          relative.zip(axis).sum { |coordinate, component| coordinate * component }
+        end
+        radius = radii[i]
+        extent = [horizontal.abs, vertical.abs].max
+        distance = [distance, depth + extent / tan_half_fov + radius / sin_half_fov].max
+        closest = [closest, depth + radius].max
+        farthest = [farthest, depth - radius].min
+      end
+      distance += padding
+      near = [distance - closest - padding, 0.1].max
+      far = distance - farthest + padding
 
-      camera = center + towards_camera * distance
+      camera = center.zip(towards_camera).map { |origin, component| origin + component * distance }
       cameralookat(*camera, *center, *up)
       setcameraprojectionparameters(fov, near, far)
     end
@@ -1044,7 +1058,7 @@ module GR3
 
     def validate_isosurface_dimensions(shape)
       # gr3_isosurface uses nx as the loop bound for all three axes.
-      if shape.length != 3 || shape.uniq.length != 1 || !shape.first.is_a?(Integer) || shape.first < 2
+      if !shape || shape.length != 3 || shape.uniq.length != 1 || !shape.first.is_a?(Integer) || shape.first < 2
         raise ArgumentError, 'Expected a cubic grid with at least two voxels per axis'
       end
     end
@@ -1087,15 +1101,14 @@ module GR3
     end
 
     def _preprocess_createslicemesh(grid, step, offset)
-      unless narray?(grid) && grid.ndim == 3 && grid.size.positive?
-        raise ArgumentError, 'Expected a nonempty three-dimensional voxel grid'
-      end
+      shape = grid_shape(grid, 3)
+      raise ArgumentError, 'Expected a nonempty three-dimensional voxel grid' unless shape
 
-      grid = voxel_grid_to_uint16(grid)
+      voxels = voxel_grid_to_uint16(grid)
 
       # step & offset
-      nx, ny, nz = grid.shape
-      intervals = grid.shape.map { |size| size - 1 }
+      nx, ny, nz = shape
+      intervals = shape.map { |size| size - 1 }
       step = step.to_a if step
       offset = offset.to_a if offset
       if step.nil? && offset.nil?
@@ -1115,10 +1128,20 @@ module GR3
       stride_y = nz
       stride_z = 1
 
-      [grid, nx, ny, nz, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z]
+      [voxels, nx, ny, nz, stride_x, stride_y, stride_z, step_x, step_y, step_z, offset_x, offset_y, offset_z]
     end
 
     def voxel_grid_to_uint16(grid)
+      if grid.is_a?(Array)
+        values = grid.flatten
+        return uint16(values) if values.all?(Integer)
+        unless values.all? { |value| value.is_a?(Numeric) && value.real? && value.finite? }
+          raise ArgumentError, 'Expected a voxel grid containing finite real numbers'
+        end
+
+        return uint16(values.map { |value| (value.clamp(0, 1) * 65_535).to_i })
+      end
+
       return grid if grid.is_a?(Numo::UInt16)
 
       if grid.is_a?(Numo::SFloat) || grid.is_a?(Numo::DFloat)

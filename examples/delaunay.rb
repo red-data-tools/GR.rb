@@ -3,6 +3,7 @@
 # https://github.com/jheinen/GR.jl/blob/master/examples/delaunay.jl
 
 require 'gr/plot'
+require 'numo/narray'
 
 def points_from_image(img, npts)
   h, w = img.shape

@@ -39,6 +39,11 @@ For low-level access to the GR, GR3, and GRM native libraries, install the
 gem install ruby-gr
 ```
 
+GR, GR3, and GRM accept Ruby arrays without a Numo dependency. To pass Numo
+arrays, include either `numo-narray` or `numo-narray-alt` in your application
+and load it with `require 'numo/narray'`. Both gems expose the same namespace,
+so select one per application.
+
 [pkg-config](https://github.com/ruby-gnome/pkg-config) will detect the location of the shared library. Otherwise, you need to specify the environment variable.
 
 ```sh

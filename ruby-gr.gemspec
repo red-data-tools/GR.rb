@@ -21,7 +21,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'base64'
   spec.add_dependency 'fiddle', '>= 1.1.0'
   spec.add_dependency 'logger'
-  spec.add_dependency 'numo-narray-alt'
   spec.add_dependency 'pkg-config'
 
   spec.metadata['msys2_mingw_dependencies'] = 'gr'
