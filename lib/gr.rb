@@ -1845,18 +1845,13 @@ module GR
 
     # @return [Array] Image width, height and pixels, or [0, 0, []] on failure.
     def readimage(path)
-      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |data|
-        width, height = inquiry %i[int int] do |w, h|
-          return [0, 0, []] unless super(path, w, h, data).zero?
-        end
-        pixels = data.ptr
-        return [0, 0, []] if pixels.null?
+      width, height, pixels = inquiry %i[int int pointer] do |w, h, data|
+        return [0, 0, []] unless super(path, w, h, data).zero?
+      end
+      return [0, 0, []] if pixels.null?
 
-        begin
-          [width, height, pixels.to_str(width * height * Fiddle::SIZEOF_INT).unpack('L*')]
-        ensure
-          FFI.free_buffer(pixels)
-        end
+      with_gr_buffer(pixels) do
+        [width, height, pixels.to_str(width * height * Fiddle::SIZEOF_INT).unpack('L*')]
       end
     end
 
@@ -2002,19 +1997,16 @@ module GR
 
     def delaunay(x, y)
       npoints = equal_length(x, y)
-      Fiddle::Pointer.malloc(Fiddle::SIZEOF_VOIDP, Fiddle::RUBY_FREE) do |triangles|
-        count = inquiry_int { |ntri| super(npoints, x, y, ntri, triangles) }
-        indices = triangles.ptr
-        return 0 if indices.null?
+      count, indices = inquiry %i[int pointer] do |ntri, triangles|
+        super(npoints, x, y, ntri, triangles)
+      end
+      return 0 if indices.null?
 
-        begin
-          return 0 unless count.positive?
+      with_gr_buffer(indices) do
+        return 0 unless count.positive?
 
-          vertices = indices.to_str(3 * count * Fiddle::SIZEOF_INT).unpack('l*')
-          [count, vertices.each_slice(3).to_a]
-        ensure
-          FFI.free_buffer(indices)
-        end
+        vertices = indices.to_str(3 * count * Fiddle::SIZEOF_INT).unpack('l*')
+        [count, vertices.each_slice(3).to_a]
       end
     end
 
@@ -2628,6 +2620,12 @@ module GR
     end
 
     private
+
+    def with_gr_buffer(buffer)
+      yield
+    ensure
+      FFI.free_buffer(buffer)
+    end
 
     def check_buffer_size(buffer, count, element_size, name)
       return if buffer.bytesize >= count * element_size
